@@ -1,0 +1,18 @@
+[tool.poetry]
+name = "crawler"
+version = "0.1.0"
+description = ""
+authors = ["Raimi Solorzano <raimi.solorzano@fu-berlin.de>"]
+
+[tool.poetry.dependencies]
+python = "^3.7"
+Scrapy = "^2.5.0"
+
+[tool.poetry.dev-dependencies]
+pytest = "^5.2"
+isort = "^5.8.0"
+black = "^21.4b2"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
