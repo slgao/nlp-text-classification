@@ -34,11 +34,9 @@ PARAMETERS = {
     # Structure:
     # year: { url-parameter: tuple of possible values }
     '2019': {
-        'version':      ('nep', 'o-nep'),
         'organisation': ('org', 'ind'),
     },
     '2017': {
-        'version':      ('nep', 'o-nep'),
         'organisation': ('org', 'ind'),
     },
     '2015': {
