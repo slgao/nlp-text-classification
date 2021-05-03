@@ -124,6 +124,10 @@ class NEPSpider(scrapy.Spider):
     def start_requests(self):
         for url, context in get_urls_and_contexts(self.year):
             yield scrapy.Request(url=url, callback=self.parse, meta=context)
+            return
 
     def parse(self, response, **kwargs):
-        pass
+        yield {
+            'test': 2,
+            'another': 3
+        }
