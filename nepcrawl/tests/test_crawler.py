@@ -1,10 +1,14 @@
 from nepcrawl import __version__
 from nepcrawl.spiders import nep_spider
 from scrapy.crawler import CrawlerProcess
+from nepcrawl.settings import FEEDS, OUTPUT_FIELDS, USER_AGENT, VAR_DIR
 
 process = CrawlerProcess({
-    'USER_AGENT': 'Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 5.1)',
-    'FEED_URI': 'file:///tmp/export.json',
+    'USER_AGENT': USER_AGENT,
+    'FEED_FORMAT': 'csv',
+    'FEED_URI': VAR_DIR / 'nep-%(year)s.csv',
+    'FEED_EXPORT_ENCODING': 'utf8',
+    'FEED_EXPORT_FIELDS': OUTPUT_FIELDS
 })
 
 
@@ -32,5 +36,6 @@ class TestSpider(nep_spider.NEPSpider):
 
 
 if __name__ == '__main__':
-    process.crawl(TestSpider)
+    # process.crawl(TestSpider, year='2015')
+    process.crawl(nep_spider.NEPSpider, year='2015')
     process.start()
