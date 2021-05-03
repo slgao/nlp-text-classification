@@ -3,6 +3,8 @@ import scrapy
 from collections import ChainMap
 from itertools import product
 from urllib import parse
+from nepcrawl.settings import OUTPUT_FIELDS
+from nepcrawl.utils import url_to_local_file
 
 ################################################################################
 # NEP-specific URL parameters and their handling
@@ -109,6 +111,14 @@ def get_urls_and_contexts(year):
         yield url, context
 
 
+def get_context_from_meta(meta):
+    """
+    Returns a dictionary containing only the output-relevant fields in the meta
+    (i.e. the context from the `get_context()` method.
+    """
+    return {k: meta[k] for k in meta if k in OUTPUT_FIELDS}
+
+
 ################################################################################
 # Crawler
 ################################################################################
@@ -124,10 +134,53 @@ class NEPSpider(scrapy.Spider):
     def start_requests(self):
         for url, context in get_urls_and_contexts(self.year):
             yield scrapy.Request(url=url, callback=self.parse, meta=context)
-            return
 
     def parse(self, response, **kwargs):
-        yield {
-            'test': 2,
-            'another': 3
-        }
+        context = get_context_from_meta(response.meta)
+        opinion_rows = response.xpath('//div[@class="view-content"]/div[contains(@class, "views-row")]')
+
+        for row in opinion_rows:
+            op_id = row.xpath('./@id').extract_first()
+            enriched_context = dict(**context, id=op_id)
+
+            details_link = row.xpath(
+                './/div[contains(@class, "views-field-field-nep-statement-body")]//a/@href'
+            ).extract_first()
+
+            if details_link:
+                yield response.follow(details_link, callback=self.parse_details, meta=enriched_context)
+            else:
+                yield from self._parse_opinion(row, response, enriched_context)
+
+    def parse_details(self, response, **kwargs):
+        context = get_context_from_meta(response.meta)
+        opinion = response.xpath('//div[@class="view-content"]/div[contains(@class, "views-row")]')[0]
+        yield from self._parse_opinion(opinion, response, context)
+
+    @classmethod
+    def _parse_opinion(cls, opinion, response, context):
+        # multiple PDF files are possible
+        pdf_hrefs = opinion.xpath(
+            './/span[contains(@class, "file") and contains(@class, "file-pdf")]/a/@href'
+        ).extract()
+        pdf_urls = [response.urljoin(pdf) for pdf in pdf_hrefs]
+        pdf_locations = [url_to_local_file(url) for url in pdf_urls]
+
+        #web_text = views-field-field-nep-statement-body-anonym # TODO
+        web_content = opinion.xpath(
+            '//div[contains(@class, "views-field-field-nep-statement-body-anonym")]/div[@class="field-content"]/node()'
+        ).extract()
+
+        for url, location in zip(pdf_urls, pdf_locations):
+            # TODO: download pdf
+            pass
+
+        yield dict(
+            **context,
+            date=opinion.xpath('.//span[@class="date"]/text()').extract_first(),
+            author=opinion.xpath('.//span[@class="author"]/text()').extract_first(),
+            web_text=''.join(web_content),
+            pdf_url='|'.join(pdf_urls),
+            pdf_location='|'.join([str(path) for path in pdf_locations])
+        )
+

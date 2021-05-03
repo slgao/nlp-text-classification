@@ -4,7 +4,13 @@
 
 from pathlib import Path
 
-VAR_DIR = Path(__file__).resolve().parent.parent / 'var'
+BASE_DIR = Path(__file__).resolve().parent.parent
+VAR_DIR = BASE_DIR / 'var'
+PDF_DIR = VAR_DIR / 'pdf'
+
+# make sure directories exist
+for d in [VAR_DIR, PDF_DIR]:
+    d.mkdir(exist_ok=True, parents=True)
 
 ################################################################################
 # Scrapy settings for nepcrawl project
@@ -101,9 +107,34 @@ COOKIES_ENABLED = False
 LOG_FILE = VAR_DIR / 'crawler.log'
 
 # Output in CSV format
+OUTPUT_FIELDS = [
+    'id',
+    'date',
+    'author',
+    'is_org',
+    'is_onep',
+    'pdf_url',
+    'pdf_location',
+    # placeholder for later to-be-extracted PDF text
+    'pdf_text',
+    'web_text',
+    # keywords for 2013
+    'keyword_Trassenverlauf',
+    'keyword_Energiepolitik_Energiewende',
+    'keyword_Dezentrale_Erzeugung',
+    'keyword_Erdkabel',
+    'keyword_Erneubare_Energien',
+    'keyword_Gesundheit_Elektromagn_Felder',
+    'keyword_Naturschutz',
+    'keyword_Technologien',
+    'keyword_Wirtschaftliche_Folgen',
+    'keyword_Speicher',
+    'keyword_Methodik',
+    'keyword_Beteiligungsverfahren',
+]
 FEEDS = {
     VAR_DIR / 'nep-%(year)s.csv': {
         'format': 'csv',
-        'fields': ['test', 'another']
+        'fields': OUTPUT_FIELDS
     }
 }
