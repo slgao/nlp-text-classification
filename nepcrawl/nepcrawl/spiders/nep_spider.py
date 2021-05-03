@@ -4,7 +4,6 @@ from collections import ChainMap
 from itertools import product
 from urllib import parse
 
-
 ################################################################################
 # NEP-specific URL parameters and their handling
 #
@@ -40,33 +39,39 @@ PARAMETERS = {
         'organisation': ('org', 'ind'),
     },
     '2015': {
-        'version':      ('nep', 'o-nep'),
+        'version': ('nep', 'o-nep'),
         'organisation': ('org', 'ind'),
     },
     '2014': {
-        'version':      ('nep', 'o-nep'),
+        'version': ('nep', 'o-nep'),
         'organisation': ('org', 'ind'),
     },
     '2013': {
-        'version':      ('o-nep', 'nep'),
+        'version': ('o-nep', 'nep'),
         'organisation': ('1', '0'),
-        'tid':          tuple(KEYWORDS),
+        'tid': tuple(KEYWORDS),
     },
     '2012': {
         # no results for O-NEP
-        'version':      ('nep',),
+        'version': ('nep', ),
         'organisation': ('org', 'ind'),
     },
 }
 
 # the urls of all NEP opinion archives
 URLS = {
-    '2019': 'https://www.netzentwicklungsplan.de/de/beteiligung/konsultationsarchiv/stellungnahmen-nep-2030-2019',
-    '2017': 'https://www.netzentwicklungsplan.de/de/beteiligung/konsultationsarchiv/stellungnahmen-nep-o-nep-2030-2017',
-    '2015': 'https://www.netzentwicklungsplan.de/de/beteiligung/konsultationsarchiv/stellungnahmen-nep-o-nep-2015',
-    '2014': 'https://www.netzentwicklungsplan.de/de/beteiligung/konsultationsarchiv/stellungnahmen-2014',
-    '2013': 'https://www.netzentwicklungsplan.de/de/beteiligung/konsultationsarchiv/stellungnahmen-2013',
-    '2012': 'https://www.netzentwicklungsplan.de/de/beteiligung/konsultationsarchiv/stellungnahmen-2012',
+    '2019':
+    'https://www.netzentwicklungsplan.de/de/beteiligung/konsultationsarchiv/stellungnahmen-nep-2030-2019',
+    '2017':
+    'https://www.netzentwicklungsplan.de/de/beteiligung/konsultationsarchiv/stellungnahmen-nep-o-nep-2030-2017',
+    '2015':
+    'https://www.netzentwicklungsplan.de/de/beteiligung/konsultationsarchiv/stellungnahmen-nep-o-nep-2015',
+    '2014':
+    'https://www.netzentwicklungsplan.de/de/beteiligung/konsultationsarchiv/stellungnahmen-2014',
+    '2013':
+    'https://www.netzentwicklungsplan.de/de/beteiligung/konsultationsarchiv/stellungnahmen-2013',
+    '2012':
+    'https://www.netzentwicklungsplan.de/de/beteiligung/konsultationsarchiv/stellungnahmen-2012',
 }
 
 
@@ -98,7 +103,8 @@ def get_urls_and_contexts(year):
         url = f'{URLS[year]}?{parse.urlencode(url_params)}'
 
         # merge all contexts corresponding to ?key=value url parameters
-        context = dict(ChainMap(*[get_context(k, url_params[k]) for k in url_params]))
+        context = dict(
+            ChainMap(*[get_context(k, url_params[k]) for k in url_params]))
 
         yield url, context
 
