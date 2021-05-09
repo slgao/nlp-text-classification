@@ -43,7 +43,7 @@ def fill_pdf_text():
                     if content:
                         chunk.at[row.Index, 'pdf_text'] = content
                     if verbose:
-                        print('Extraction from {row.pdf_location} finished!')
+                        print(f'Extraction from {row.pdf_location} finished!')
             # save chunk back to csv file
             chunk.to_csv(
                 VAR_DIR.joinpath(f'_{csv_f.stem}' + '_filled.csv'),
