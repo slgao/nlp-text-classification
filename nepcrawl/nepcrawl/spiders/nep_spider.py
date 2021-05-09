@@ -137,7 +137,8 @@ class NEPSpider(scrapy.Spider):
 
     def parse(self, response, **kwargs):
         context = get_context_from_meta(response.meta)
-        opinion_rows = response.xpath('//div[@class="view-content"]/div[contains(@class, "views-row")]')
+        opinion_rows = response.xpath(
+            '//div[@class="view-content"]/div[contains(@class, "views-row")]')
 
         for row in opinion_rows:
             op_id = row.xpath('./@id').extract_first()
@@ -146,15 +147,18 @@ class NEPSpider(scrapy.Spider):
             details_link = row.xpath(
                 './/div[contains(@class, "views-field-field-nep-statement-body")]//a/@href'
             ).extract_first()
-
             if details_link:
-                yield response.follow(details_link, callback=self.parse_details, meta=enriched_context)
+                yield response.follow(details_link,
+                                      callback=self.parse_details,
+                                      meta=enriched_context)
             else:
                 yield from self._parse_opinion(row, response, enriched_context)
 
     def parse_details(self, response, **kwargs):
         context = get_context_from_meta(response.meta)
-        opinion = response.xpath('//div[@class="view-content"]/div[contains(@class, "views-row")]')[0]
+        opinion = response.xpath(
+            '//div[@class="view-content"]/div[contains(@class, "views-row")]'
+        )[0]
         yield from self._parse_opinion(opinion, response, context)
 
     @classmethod
@@ -172,15 +176,24 @@ class NEPSpider(scrapy.Spider):
         ).extract()
 
         for url, location in zip(pdf_urls, pdf_locations):
-            # TODO: download pdf
-            pass
+            # download pdf
+            yield response.follow(url,
+                                  callback=cls.parse_pdf,
+                                  meta={'location': location})
 
-        yield dict(
-            **context,
-            date=opinion.xpath('.//span[@class="date"]/text()').extract_first(),
-            author=opinion.xpath('.//span[@class="author"]/text()').extract_first(),
-            web_text=''.join(web_content),
-            pdf_url='|'.join(pdf_urls),
-            pdf_location='|'.join([str(path) for path in pdf_locations])
-        )
+        yield dict(**context,
+                   date=opinion.xpath(
+                       './/span[@class="date"]/text()').extract_first(),
+                   author=opinion.xpath(
+                       './/span[@class="author"]/text()').extract_first(),
+                   web_text=''.join(web_content),
+                   pdf_url='|'.join(pdf_urls),
+                   pdf_location='|'.join([str(path)
+                                          for path in pdf_locations]))
 
+    @classmethod
+    def parse_pdf(cls, response, *kwargs):
+        location = response.meta.get('location')
+        location.parent.mkdir(parents=True, exist_ok=True)
+        with open(location, 'wb') as f:
+            f.write(response.body)
