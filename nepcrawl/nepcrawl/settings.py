@@ -7,9 +7,14 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 VAR_DIR = BASE_DIR / 'var'
 PDF_DIR = VAR_DIR / 'pdf'
+# This is a scrapy parameter, defining a job persistence directory. It allows
+# crawling to continue from where it was last interrupted.
+# TODO: parameter should somehow be year specific, perhaps it's easiest with another
+# shell script, scrapy doesn't support dynamic parameters.
+JOBDIR = VAR_DIR / 'job-persistence'
 
 # make sure directories exist
-for d in [VAR_DIR, PDF_DIR]:
+for d in [VAR_DIR, PDF_DIR, JOBDIR]:
     d.mkdir(exist_ok=True, parents=True)
 
 ################################################################################
@@ -137,4 +142,7 @@ FEEDS = {
         'format': 'csv',
         'fields': OUTPUT_FIELDS
     }
+}
+FEED_EXPORTERS = {
+    'csv': 'nepcrawl.exporters.HeadlessCsvItemExporter',
 }
