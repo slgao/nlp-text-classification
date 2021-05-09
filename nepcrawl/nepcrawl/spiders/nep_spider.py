@@ -3,8 +3,9 @@ import scrapy
 from collections import ChainMap
 from itertools import product
 from urllib import parse
-from nepcrawl.settings import OUTPUT_FIELDS
+from nepcrawl.settings import OUTPUT_FIELDS, VAR_DIR
 from nepcrawl.utils import url_to_local_file
+from pathlib import Path
 
 ################################################################################
 # NEP-specific URL parameters and their handling
@@ -152,6 +153,11 @@ class NEPSpider(scrapy.Spider):
             else:
                 yield from self._parse_opinion(row, response, enriched_context)
 
+        # go to next page
+        next_page = response.xpath('//ul[@class="pager"]/li[@class="pager-next"]/a/@href').extract_first()
+        if next_page:
+            yield response.follow(next_page, callback=self.parse, meta=context)
+
     def parse_details(self, response, **kwargs):
         context = get_context_from_meta(response.meta)
         opinion = response.xpath('//div[@class="view-content"]/div[contains(@class, "views-row")]')[0]
@@ -160,21 +166,27 @@ class NEPSpider(scrapy.Spider):
     @classmethod
     def _parse_opinion(cls, opinion, response, context):
         # multiple PDF files are possible
+        # extract their urls and compute the hash-based location they should be stored in
         pdf_hrefs = opinion.xpath(
             './/span[contains(@class, "file") and contains(@class, "file-pdf")]/a/@href'
         ).extract()
         pdf_urls = [response.urljoin(pdf) for pdf in pdf_hrefs]
         pdf_locations = [url_to_local_file(url) for url in pdf_urls]
 
-        #web_text = views-field-field-nep-statement-body-anonym # TODO
+        # extract web content of opinion, if available (details page only)
         web_content = opinion.xpath(
             '//div[contains(@class, "views-field-field-nep-statement-body-anonym")]/div[@class="field-content"]/node()'
         ).extract()
 
+        # download PDFs
         for url, location in zip(pdf_urls, pdf_locations):
-            # TODO: download pdf
-            pass
+            yield scrapy.Request(
+                url=url,
+                callback=cls.store_pdf,
+                meta={'location': location}
+            )
 
+        # store opinion
         yield dict(
             **context,
             date=opinion.xpath('.//span[@class="date"]/text()').extract_first(),
@@ -183,4 +195,13 @@ class NEPSpider(scrapy.Spider):
             pdf_url='|'.join(pdf_urls),
             pdf_location='|'.join([str(path) for path in pdf_locations])
         )
+
+    @classmethod
+    def store_pdf(cls, response):
+        """Stores the PDF from the response in the location given in meta.location"""
+        location: Path = VAR_DIR / response.meta['location']
+        location.parent.mkdir(parents=True, exist_ok=True)
+
+        with open(location, 'wb') as f:
+            f.write(response.body)
 
