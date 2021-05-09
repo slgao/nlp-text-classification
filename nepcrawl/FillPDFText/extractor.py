@@ -13,7 +13,8 @@
 
 from pathlib import Path
 from tika import parser
-from settings import headers, save_txt, debug
+
+from settings import debug, headers, save_txt
 
 
 def extract_text(pdf_location):

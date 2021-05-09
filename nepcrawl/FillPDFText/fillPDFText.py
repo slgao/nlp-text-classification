@@ -13,11 +13,12 @@
 
 import pandas as pd
 import tika
-from tika import parser
-from utils import get_csv_files
-from settings import chunksize, verbose
-from extractor import extract_text
 from nepcrawl.settings import VAR_DIR
+from tika import parser
+
+from extractor import extract_text
+from settings import chunksize, verbose
+from utils import get_csv_files
 
 
 def fill_pdf_text():
@@ -44,9 +45,10 @@ def fill_pdf_text():
                     if verbose:
                         print('Extraction from {row.pdf_location} finished!')
             # save chunk back to csv file
-            chunk.to_csv(VAR_DIR.joinpath(f'_{csv_f.stem}' + '_filled.csv'),
-                         header=header,
-                         mode='a')
+            chunk.to_csv(
+                VAR_DIR.joinpath(f'_{csv_f.stem}' + '_filled.csv'),
+                header=header,
+                mode='a')
             header = False
 
 
