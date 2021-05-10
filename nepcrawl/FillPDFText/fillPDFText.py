@@ -7,18 +7,18 @@
 #   File name   : read_PDF.py
 #   Author      : YT
 #   Created date: So Apr 25 2021 16:49:58
-#   Description : This script extract textual contents from PDF documents.
+#   Description : This file fills textual contents from PDF to csv files.
 #
 # ================================================================
 
 import pandas as pd
 import tika
-from nepcrawl.settings import VAR_DIR
-from tika import parser
-
 from extractor import extract_text
 from settings import chunksize, verbose
+from tika import parser
 from utils import get_csv_files
+
+from nepcrawl.settings import VAR_DIR
 
 
 def fill_pdf_text():
@@ -38,7 +38,11 @@ def fill_pdf_text():
                     if verbose:
                         print(f'Extracting text from {row.pdf_location}...')
                     # extract text from PDF documents
-                    content = extract_text(VAR_DIR.joinpath(row.pdf_location))
+                    pdf_locations = [
+                        VAR_DIR.joinpath(l)
+                        for l in row.pdf_location.split('|')
+                    ]
+                    content = extract_text(pdf_locations)
                     # fill table with the extracted text and save to new csv file.
                     if content:
                         chunk.at[row.Index, 'pdf_text'] = content

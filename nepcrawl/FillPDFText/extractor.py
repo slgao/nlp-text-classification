@@ -12,26 +12,50 @@
 # ================================================================
 
 from pathlib import Path
+from settings import (Strategy, debug, headers, ocr_strategy, request_opt,
+                      save_txt)
 from tika import parser
 
-from settings import debug, headers, save_txt
 
-
-def extract_text(pdf_location):
-    # TODO: make it work with multiple pdf locations.
-    if debug:
-        return 'test'
-    try:
-        parsed = parser.from_file(pdf_location.as_posix(), headers=headers)
-    except FileNotFoundError:
-        print("File not found")
-        return ''
-    if save_txt:
-        res_folder = './plain_text_out'
-        Path(res_folder).mkdir(parents=True, exist_ok=True)
-        with open(Path(res_folder).joinpath(f'{pdf_location.stem}.txt'),
-                  'w') as txt_file:
-            txt_file.write(parsed['content'])
-        return ''
-    else:
-        return parsed['content']
+def extract_text(pdf_locations):
+    contents = []
+    for p_l in pdf_locations:
+        if debug:
+            contents.append('test')
+            continue
+        try:
+            headers.update(ocr_strategy(Strategy.no_ocr))
+            parsed = parser.from_file(p_l.as_posix(), headers=headers)
+            # if the ocr is needed.
+            if parsed['metadata'].get('pdf:hasMarkedContent') == 'false':
+                headers.update(ocr_strategy(Strategy.ocr_only))
+                parsed = parser.from_file(
+                    p_l.as_posix(),
+                    headers=headers,
+                    requestOptions=request_opt)
+            # the hasMarkedContent is not always correct.
+            else:
+                # if the parser detects the PDF is a machine created one,
+                # but has no content retrieved, use ocr.
+                if parsed['content'] is not None:
+                    headers.update(ocr_strategy(Strategy.ocr_only))
+                    parsed = parser.from_file(
+                        p_l.as_posix(),
+                        headers=headers,
+                        requestOptions=request_opt)
+        except FileNotFoundError:
+            print(f"File {p_l.as_posix()} not found")
+            contents.append('')
+            continue
+        if save_txt:
+            if parsed['content'] is not None:
+                res_folder = './plain_text_out'
+                Path(res_folder).mkdir(parents=True, exist_ok=True)
+                with open(Path(res_folder).joinpath(f'{p_l.stem}.txt'),
+                          'w') as txt_file:
+                    txt_file.write(parsed['content'])
+                contents.append('')
+        else:
+            if parsed['content'] is not None:
+                contents.append(parsed['content'])
+    return '|'.join(contents)
