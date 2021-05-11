@@ -23,7 +23,7 @@ def main(year='2019'):
 
     # start crawling opinions for a given year
     process = CrawlerProcess(settings)
-    process.crawl(nep_spider.NEPSpider, year='2015')
+    process.crawl(nep_spider.NEPSpider, year=year)
     process.start()
 
 
