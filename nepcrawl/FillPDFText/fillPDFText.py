@@ -11,7 +11,6 @@
 #
 # ================================================================
 
-import ipdb
 import pandas as pd
 import tika
 from extractor import extract_text
@@ -34,9 +33,8 @@ def fill_pdf_text():
         csv_f_filled_basename = f'_{csv_f.stem}' + '_filled.csv'
         csv_f_filled_abs = VAR_DIR.joinpath(csv_f_filled_basename)
         # if file exists, no header needs to be created.
-        # ipdb.set_trace()
         header = needs_header(csv_f_filled_abs)
-        # TODO: checkpoint function should be setup here.
+        # checkpoint function.
         rows_skip = get_checkpoint(csv_f_filled_abs)
         for chunk in pd.read_csv(
                 csv_f.as_posix(),
