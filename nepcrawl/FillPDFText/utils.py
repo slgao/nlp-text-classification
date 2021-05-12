@@ -39,3 +39,15 @@ def get_checkpoint(f_path: Path):
     else:
         df_temp = pd.read_csv(f_path.as_posix(), usecols=['id'])
         return df_temp.shape[0] + 1  # plus the header row
+
+
+def total_num_opinions(f_path: Path):
+    df_temp = pd.read_csv(f_path.as_posix(), usecols=['id'])
+    return df_temp.shape[0]
+
+
+def initial_value_progressbar(num_op, rows_skip):
+    if rows_skip == 0:
+        return 0
+    else:
+        return (rows_skip - 1)

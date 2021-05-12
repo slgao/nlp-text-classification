@@ -35,7 +35,7 @@ request_opt = {'timeout': time}
 save_txt = False
 
 # Verbose setting
-verbose = True
+verbose = False
 
 # Debug mode.
 debug = False
