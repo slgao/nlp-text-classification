@@ -1,0 +1,12 @@
+name: doccano-export
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.8
+  - pip
+  - plac>=1.3.3      # for parsing command line arguments
+  - pandas>=1.1.3    # for retrying PDFs
+  - spacy=2.3.*      # spaCy v3 has some breaking changes, yet not release as conda package
+  - pip:
+      # list of pip dependencies
