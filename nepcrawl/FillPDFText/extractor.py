@@ -58,4 +58,5 @@ def extract_text(pdf_locations):
         else:
             if parsed['content'] is not None:
                 contents.append(parsed['content'])
-    return '|'.join(contents)
+    # Joing with a *very unique* separator
+    return ':__DOCUMENT_SEPARATOR__:'.join(contents)
