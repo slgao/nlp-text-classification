@@ -8,13 +8,34 @@ from tqdm import tqdm
 from spacy.lang.de import German
 from typing import TextIO
 
+BANNED_SENTENCE_SPLITTERS = ('GW', "'", '"', '\n', '\r', '/', '\\')
+
+
+def set_custom_sentence_boundary_rules(doc,
+                                       banned_starts=BANNED_SENTENCE_SPLITTERS,
+                                       banned_ends=BANNED_SENTENCE_SPLITTERS):
+    """
+    Prohibits the provided banned_start and banned_ends from being sentence starts and ends respectively.
+    """
+
+    for token in doc[:-1]:
+        if token.text in banned_starts or not token.text.isalnum():
+            doc[token.i].is_sent_start = False
+        if token.text in banned_ends:
+            doc[token.i + 1].is_sent_start = False
+    return doc
+
+
+def normalize_text(text: str) -> str:
+    """Normalizes text. For now just stripping."""
+    return text.strip()
+
 
 def export_text(nlp: German, id: str, origin: str, text: str, f: TextIO):
-    # parse stripped document
-    text = text.strip()
+    text = normalize_text(text)
     doc = nlp(text)
     # add a sequence annotation for each detected sentence
-    labels = [[s.start_char, s.end_char, "SENTENCE"] for s in doc.sents]
+    labels = [[s.start_char, s.end_char, "SENTENCE"] for s in doc.sents if s.root.pos_ in ['VERB', 'AUX']]
 
     # export in doccano JSONL format
     json_string = json.dumps(dict(
@@ -29,6 +50,7 @@ def export_text(nlp: German, id: str, origin: str, text: str, f: TextIO):
 def export_frame(df: pd.DataFrame, f: TextIO):
     # load nlp
     nlp = spacy.load('de_core_news_md', disable=["ner"])
+    nlp.add_pipe(set_custom_sentence_boundary_rules, before="parser")
 
     # export each row's text
     for _, row in tqdm(df.iterrows(), total=len(df)):
