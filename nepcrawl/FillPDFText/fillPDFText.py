@@ -72,7 +72,8 @@ def fill_pdf_text():
                             )
                     progress.update(1)
                 # save chunk back to csv file
-                chunk.to_csv(csv_f_filled_abs, header=header, mode='a')
+                chunk.to_csv(
+                    csv_f_filled_abs, header=header, mode='a', index=False)
                 header = False
             if verbose:
                 print(f'Finished filling text to {csv_f.name}')
