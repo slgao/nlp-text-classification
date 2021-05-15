@@ -66,10 +66,12 @@ def good_quality_text(content: str):
     l = len(content)
     # select several random characters
     num_checks = 20
-    positions = [randint(0, l) for n in range(num_checks)]
+    positions = [randint(0, l - 1) for n in range(num_checks)]
     # check whether the character is normal alphabets
     # if there is at least one unicode starting with 'f0', for example '\uf0ab',
     # mark the text quality as bad.
+    import ipdb
+    ipdb.set_trace()
     for p in positions:
         if ord(content[p]) >= ord('\uf000'):
             return False
