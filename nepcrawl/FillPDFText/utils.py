@@ -70,8 +70,6 @@ def good_quality_text(content: str):
     # check whether the character is normal alphabets
     # if there is at least one unicode starting with 'f0', for example '\uf0ab',
     # mark the text quality as bad.
-    import ipdb
-    ipdb.set_trace()
     for p in positions:
         if ord(content[p]) >= ord('\uf000'):
             return False
