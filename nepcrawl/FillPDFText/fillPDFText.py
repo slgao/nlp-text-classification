@@ -49,6 +49,7 @@ def fill_pdf_text():
                     chunksize=chunksize,
                     skiprows=range(1, rows_skip)):
                 chunk['pdf_text'].fillna('', inplace=True)
+                chunk['is_ocr'] = None
                 for row in chunk.itertuples():
                     # check if there is PDF for the row selected.
                     if not pd.isnull(row.pdf_location):
@@ -60,10 +61,11 @@ def fill_pdf_text():
                             VAR_DIR.joinpath(l)
                             for l in row.pdf_location.split('|')
                         ]
-                        content = extract_text(pdf_locations)
+                        content, is_ocr = extract_text(pdf_locations)
                         # fill table with the extracted text and save to new csv file.
                         if content:
                             chunk.at[row.Index, 'pdf_text'] = content
+                            chunk.at[row.Index, 'is_ocr'] = is_ocr
                         if verbose:
                             print(
                                 f'Extraction from {row.pdf_location} finished!'

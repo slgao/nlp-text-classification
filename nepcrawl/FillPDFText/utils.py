@@ -11,6 +11,8 @@
 #
 # ================================================================
 
+from random import randint
+
 import pandas as pd
 from pathlib import Path
 
@@ -51,3 +53,24 @@ def initial_value_progressbar(num_op, rows_skip):
         return 0
     else:
         return (rows_skip - 1)
+
+
+def good_quality_text(content: str):
+    """this function checks the quality of the returned content
+
+    :param content: string content extracted from PDF
+    :returns: Boole value
+
+    """
+    # get length of the content
+    l = len(content)
+    # select several random characters
+    num_checks = 20
+    positions = [randint(0, l) for n in range(num_checks)]
+    # check whether the character is normal alphabets
+    # if there is at least one unicode starting with 'f0', for example '\uf0ab',
+    # mark the text quality as bad.
+    for p in positions:
+        if ord(content[p]) >= ord('\uf000'):
+            return False
+    return True
