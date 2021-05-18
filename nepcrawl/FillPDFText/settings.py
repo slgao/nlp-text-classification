@@ -7,7 +7,7 @@
 #   File name   : settings.py
 #   Author      : YT
 #   Created date: So Mai 09 2021 19:46:40
-#   Description :
+#   Description : settings
 #
 # ================================================================
 
