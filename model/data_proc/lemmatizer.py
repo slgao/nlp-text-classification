@@ -1,0 +1,140 @@
+#! /usr/bin/env python
+# coding=utf-8
+# ================================================================
+#   Copyright (C) 2021 * Ltd. All rights reserved.
+#
+#   Editor      : EMACS
+#   File name   : lemmatizer.py
+#   Author      : YT
+#   Created date: Do Mai 27 2021 19:35:37
+#   Description :
+#
+# ================================================================
+from typing import List
+
+import nltk
+import pathlib
+import spacy
+from spacy.language import Language
+from spacy_iwnlp import spaCyIWNLP
+
+
+class Lemmatizer(object):
+    """Lemmatize text
+
+    """
+
+    def __init__(self, nlp=None, stemmer=None):
+        """Initialize Lemmatizer object
+
+        :param nlp: model
+        :returns: Lemmatizer object
+
+        """
+        super(Lemmatizer, self).__init__()
+        # self.args = args
+        self.nlp = nlp
+        self.stemmer = stemmer
+
+    def load_model(self, model='de_core_news_md'):
+        """load default german language model
+
+        :returns: loaded model
+
+        """
+        self.nlp = spacy.load(model)
+        return self.nlp
+
+    def init_stemmer(self):
+        self.stemmer = nltk.stem.snowball.GermanStemmer()
+
+    def init_pipeline(self, spacy_lemmatizer=False, iwnlp_lemmatizer=True):
+        self.nlp.disable_pipe('ner')
+        if not spacy_lemmatizer:
+            self.nlp.disable_pipe('lemmatizer')
+            if iwnlp_lemmatizer:
+                if 'iwnlp' not in self.nlp.pipe_names:
+                    self.nlp.add_pipe('iwnlp')
+        return self.nlp
+
+    def lemmatize(self, text_in: List[str]) -> List[str]:
+        """do lemmatization on string list
+    
+        """
+        for text in text_in:
+            yield self.lemma(text)
+
+    def lemma(self, text: str) -> str:
+        """do lemmatization on single string object
+    
+        :param text: string needs to be lemmatized
+        :returns: lemmatized string
+    
+        """
+        doc = self.nlp(text)
+        # go through lemmatizer and stemmer
+        # Lemmatization and stemming strategy can be changed here.
+        _text = self.iwnlp_lemmatize_stem(doc)
+        # _text = self.stemming_doc(doc)
+        # _text = self.spacy_lemmatize(doc)
+        # _text = self.iwnlp_lemmatize(doc)
+        return _text
+
+    def stemming_token(self, t) -> str:
+        """ use ntlk snowball to get token stem
+
+        :param t: spaCy token
+        :returns: text after stemming for the token
+
+        """
+        return self.stemmer.stem(t.text)
+
+    def stemming_doc(self, doc):
+        """do stemming on the spaCy doc object
+
+        :param doc: spaCy doc object
+        :returns: text after stemming for the doc
+
+        """
+        self.init_stemmer()
+        return ' '.join([self.stemming_token(t) for t in doc])
+
+    def iwnlp_lemmatize_stem(self, doc) -> str:
+        return ' '.join([
+            self.stemming_token(t)
+            if t._.iwnlp_lemmas is None else t._.iwnlp_lemmas[0] for t in doc
+        ])
+
+    def spacy_lemmatize(self, doc) -> str:
+        """do text lemmatization with spacy default lemmatizer
+
+        :param doc: spaCy doc object
+        :returns: string after lemmatization
+
+        """
+        return ' '.join([t.lemma_ for t in doc])
+
+    def iwnlp_lemmatize(self, doc) -> str:
+        """do text lemmatization with iwnlp
+
+        :param doc: spaCy doc object
+        :returns: string after lemmatization
+
+        """
+        return ' '.join([
+            t._.iwnlp_lemmas[0] if t._.iwnlp_lemmas is not None else t.text
+            for t in doc
+        ])
+
+    @staticmethod
+    @Language.component('iwnlp')
+    def iwnlp(doc):
+        """register to pipeline factory
+
+        """
+        current_path = pathlib.Path(__file__).parent.absolute()
+        _iwnlp = spaCyIWNLP(
+            lemmatizer_path=current_path.joinpath(
+                './data/IWNLP.Lemmatizer_20181001.json').as_posix())
+        _iwnlp(doc)
+        return doc
