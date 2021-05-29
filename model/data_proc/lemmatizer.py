@@ -49,6 +49,7 @@ class Lemmatizer(object):
         self.stemmer = nltk.stem.snowball.GermanStemmer()
 
     def init_pipeline(self, spacy_lemmatizer=False, iwnlp_lemmatizer=True):
+        assert(not spacy_lemmatizer==iwnlp_lemmatizer==True)
         self.nlp.disable_pipe('ner')
         if not spacy_lemmatizer:
             self.nlp.disable_pipe('lemmatizer')
@@ -57,27 +58,29 @@ class Lemmatizer(object):
                     self.nlp.add_pipe('iwnlp')
         return self.nlp
 
-    def lemmatize(self, text_in: List[str]) -> List[str]:
+    def lemmatize(self, text_in: List[str], concat: bool = False) -> List[str]:
         """do lemmatization on string list
     
         """
         for text in text_in:
-            yield self.lemma(text)
+            yield self.lemma(text, concat)
 
-    def lemma(self, text: str) -> str:
+    def lemma(self, text: str, concat: bool = False):
         """do lemmatization on single string object
     
         :param text: string needs to be lemmatized
         :returns: lemmatized string
     
         """
+        # import ipdb
+        # ipdb.set_trace()
         doc = self.nlp(text)
         # go through lemmatizer and stemmer
         # Lemmatization and stemming strategy can be changed here.
-        _text = self.iwnlp_lemmatize_stem(doc)
-        # _text = self.stemming_doc(doc)
-        # _text = self.spacy_lemmatize(doc)
-        # _text = self.iwnlp_lemmatize(doc)
+        _text = self.iwnlp_lemmatize_stem(doc, concat)
+        # _text = self.stemming_doc(doc, concat)
+        # _text = self.spacy_lemmatize(doc, concat)
+        # _text = self.iwnlp_lemmatize(doc, concat)
         return _text
 
     def stemming_token(self, t) -> str:
@@ -89,42 +92,57 @@ class Lemmatizer(object):
         """
         return self.stemmer.stem(t.text)
 
-    def stemming_doc(self, doc):
+    def stemming_doc(self, doc, concat=False):
         """do stemming on the spaCy doc object
 
         :param doc: spaCy doc object
         :returns: text after stemming for the doc
 
         """
-        self.init_stemmer()
-        return ' '.join([self.stemming_token(t) for t in doc])
+        tokens = [self.stemming_token(t) for t in doc]
+        if concat:
+            return ' '.join(tokens)
+        else:
+            return tokens
 
-    def iwnlp_lemmatize_stem(self, doc) -> str:
-        return ' '.join([
+    def iwnlp_lemmatize_stem(self, doc, concat=False):
+        tokens = [
             self.stemming_token(t)
             if t._.iwnlp_lemmas is None else t._.iwnlp_lemmas[0] for t in doc
-        ])
+        ]
+        if concat:
+            return ' '.join(tokens)
+        else:
+            return tokens
 
-    def spacy_lemmatize(self, doc) -> str:
+    def spacy_lemmatize(self, doc, concat=False):
         """do text lemmatization with spacy default lemmatizer
 
         :param doc: spaCy doc object
         :returns: string after lemmatization
 
         """
-        return ' '.join([t.lemma_ for t in doc])
+        tokens = [t.lemma_ for t in doc]
+        if concat:
+            return ' '.join(tokens)
+        else:
+            return tokens
 
-    def iwnlp_lemmatize(self, doc) -> str:
+    def iwnlp_lemmatize(self, doc, concat=False):
         """do text lemmatization with iwnlp
 
         :param doc: spaCy doc object
         :returns: string after lemmatization
 
         """
-        return ' '.join([
+        tokens = [
             t._.iwnlp_lemmas[0] if t._.iwnlp_lemmas is not None else t.text
             for t in doc
-        ])
+        ]
+        if concat:
+            return ' '.join(tokens)
+        else:
+            return tokens
 
     @staticmethod
     @Language.component('iwnlp')

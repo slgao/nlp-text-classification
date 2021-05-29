@@ -18,7 +18,7 @@ lemmatizer = Lemmatizer()
 # load model
 lemmatizer.load_model()
 # initialize pipeline
-lemmatizer.init_pipeline(iwnlp_lemmatizer=True)
+lemmatizer.init_pipeline(spacy_lemmatizer=False, iwnlp_lemmatizer=True)
 # initialize stemmer.
 lemmatizer.init_stemmer()
 # do lemmatization
