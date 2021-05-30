@@ -35,6 +35,7 @@ Flexibilisierung des Netzverknüpfungsspunktes Die Bestimmung Netzverknüpfungsp
 sollte weiter flexibilisiert werden. """
 ]
 
+
 def get_text(file_path=json_file):
     df = pd.read_json(file_path, lines=True)
     return df['text']

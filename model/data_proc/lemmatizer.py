@@ -10,6 +10,7 @@
 #   Description :
 #
 # ================================================================
+from collections import defaultdict
 from typing import List
 
 import nltk
@@ -17,7 +18,6 @@ import pathlib
 import spacy
 from spacy.language import Language
 from spacy_iwnlp import spaCyIWNLP
-from collections import defaultdict
 
 
 class Lemmatizer(object):
@@ -66,6 +66,19 @@ class Lemmatizer(object):
         else:
             self.nlp.enable_pipe('lemmatizer')
         return self.nlp
+
+    def token_normalizer(self, t):
+        """Normalize a token for embedding training
+        This normalizer depends on our lemmatize and stemming strategy
+
+        :param t: spaCy Token object
+        :returns: normaized token as string
+
+        """
+        return self.stemming_token(
+            t
+        ) + '_' + t.pos_ if t._.iwnlp_lemmas is None else t._.iwnlp_lemmas[
+            0] + '_' + t.pos_
 
     def lemmatize(self, text_in: List[str], concat: bool = False) -> List[str]:
         """do lemmatization on string list
@@ -159,7 +172,7 @@ class Lemmatizer(object):
     def base_form_dict_stem(self, doc):
         for t in doc:
             self.base_form_dict[self.stemming_token(t)].add(t.text)
-            
+
     def base_form_dict_spcy_stem(self, doc):
         for t in doc:
             key = self.stemming_token(t) if (t.lemma_ == t.text) else t.lemma_
