@@ -12,15 +12,15 @@
 # ================================================================
 
 from data_proc.lemmatizer import Lemmatizer
-from data_proc.text import text_lst_in
+from data_proc.text import get_text
 
 lemmatizer = Lemmatizer()
 # load model
 lemmatizer.load_model()
 # initialize pipeline
-lemmatizer.init_pipeline(spacy_lemmatizer=False, iwnlp_lemmatizer=True)
+lemmatizer.init_pipeline(spacy_lemmatizer=True, iwnlp_lemmatizer=False)
 # initialize stemmer.
 lemmatizer.init_stemmer()
 # do lemmatization
-for text in lemmatizer.lemmatize(text_lst_in):
+for text in lemmatizer.lemmatize(get_text()):
     print(text)

@@ -11,6 +11,11 @@
 #
 # ================================================================
 
+import pandas as pd
+import pathlib
+
+# Doccano annotation jsonl file
+json_file = "doccano-2019-deduplicated.jsonl"
 text_lst_in = [
     """Gegenwärtig befindet sich eine Novelle des Energieleitungsbaurechts im
 Gesetzgebungsverfahren. Nach der darin vorgesehen Änderung des & 18 des
@@ -29,3 +34,7 @@ Stichleitungen zwischen NVP und Konverter als Erdkabel ausge- führt werden soll
 Flexibilisierung des Netzverknüpfungsspunktes Die Bestimmung Netzverknüpfungspunktes „Osterath“ 
 sollte weiter flexibilisiert werden. """
 ]
+
+def get_text(file_path=json_file):
+    df = pd.read_json(file_path, lines=True)
+    return df['text']

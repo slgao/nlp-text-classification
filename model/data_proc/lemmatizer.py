@@ -17,6 +17,7 @@ import pathlib
 import spacy
 from spacy.language import Language
 from spacy_iwnlp import spaCyIWNLP
+from collections import defaultdict
 
 
 class Lemmatizer(object):
@@ -35,6 +36,7 @@ class Lemmatizer(object):
         # self.args = args
         self.nlp = nlp
         self.stemmer = stemmer
+        self.base_form_dict = defaultdict(set)
 
     def load_model(self, model='de_core_news_md'):
         """load default german language model
@@ -49,13 +51,20 @@ class Lemmatizer(object):
         self.stemmer = nltk.stem.snowball.GermanStemmer()
 
     def init_pipeline(self, spacy_lemmatizer=False, iwnlp_lemmatizer=True):
-        assert(not spacy_lemmatizer==iwnlp_lemmatizer==True)
+        assert (not spacy_lemmatizer == iwnlp_lemmatizer == True)
+        # clear the base form dict if reinitialize the pipeline.
+        self.base_form_dict.clear()
         self.nlp.disable_pipe('ner')
+        if not iwnlp_lemmatizer:
+            if 'iwnlp' in self.nlp.pipe_names:
+                self.nlp.disable_pipe('iwnlp')
         if not spacy_lemmatizer:
             self.nlp.disable_pipe('lemmatizer')
             if iwnlp_lemmatizer:
                 if 'iwnlp' not in self.nlp.pipe_names:
                     self.nlp.add_pipe('iwnlp')
+        else:
+            self.nlp.enable_pipe('lemmatizer')
         return self.nlp
 
     def lemmatize(self, text_in: List[str], concat: bool = False) -> List[str]:
@@ -72,15 +81,13 @@ class Lemmatizer(object):
         :returns: lemmatized string
     
         """
-        # import ipdb
-        # ipdb.set_trace()
         doc = self.nlp(text)
         # go through lemmatizer and stemmer
         # Lemmatization and stemming strategy can be changed here.
-        _text = self.iwnlp_lemmatize_stem(doc, concat)
-        # _text = self.stemming_doc(doc, concat)
-        # _text = self.spacy_lemmatize(doc, concat)
+        _text = self.spacy_lemmatize(doc, concat)
         # _text = self.iwnlp_lemmatize(doc, concat)
+        # _text = self.stemming_doc(doc, concat)
+        # _text = self.iwnlp_lemmatize_stem(doc, concat)
         return _text
 
     def stemming_token(self, t) -> str:
@@ -143,6 +150,21 @@ class Lemmatizer(object):
             return ' '.join(tokens)
         else:
             return tokens
+
+    def base_form_dict_spcy(self, doc):
+        for t in doc:
+            self.base_form_dict[t.lemma_].add(t.text)
+
+    def base_form_dict_spcy_stem(self, doc):
+        for t in doc:
+            key = self.stemming_token(t) if (t.lemma_ == t.text) else t.lemma_
+            self.base_form_dict[key].add(t.text)
+
+    def base_form_dict_iwnlp_stem(self, doc):
+        for t in doc:
+            key = self.stemming_token(
+                t) if t._.iwnlp_lemmas is None else t._.iwnlp_lemmas[0]
+            self.base_form_dict[key].add(t.text)
 
     @staticmethod
     @Language.component('iwnlp')
