@@ -40,7 +40,11 @@ class Lemmatizer(object):
         self.available_lemma_strategy = [
             'stemmer', 'iwnlp+stemmer', 'lemma+stemmer', 'lemma'
         ]
-        self.lemma_strategy = lemma_strategy  # ['stemmer', 'iwnlp+stemmer', 'lemma+stemmer', 'lemma']
+        if lemma_strategy is not None:
+            self.load_model()
+            self.init_strategy(
+                lemma_strategy
+            )  # ['stemmer', 'iwnlp+stemmer', 'lemma+stemmer', 'lemma']
 
     def load_model(self, model='de_core_news_md'):
         """load default german language model
