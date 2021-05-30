@@ -129,6 +129,7 @@ class Lemmatizer(object):
         :returns: string after lemmatization
 
         """
+        # tokens = [t.lemma_ + '_' + t.pos_ for t in doc]
         tokens = [t.lemma_ for t in doc]
         if concat:
             return ' '.join(tokens)
@@ -155,6 +156,10 @@ class Lemmatizer(object):
         for t in doc:
             self.base_form_dict[t.lemma_].add(t.text)
 
+    def base_form_dict_stem(self, doc):
+        for t in doc:
+            self.base_form_dict[self.stemming_token(t)].add(t.text)
+            
     def base_form_dict_spcy_stem(self, doc):
         for t in doc:
             key = self.stemming_token(t) if (t.lemma_ == t.text) else t.lemma_
