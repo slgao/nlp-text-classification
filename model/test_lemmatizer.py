@@ -20,9 +20,7 @@ lemmatizer = Lemmatizer()
 # load model
 lemmatizer.load_model()
 # initialize pipeline
-lemmatizer.init_pipeline(spacy_lemmatizer=False, iwnlp_lemmatizer=True)
-# initialize stemmer.
-lemmatizer.init_stemmer()
+lemmatizer.init_strategy('stemmer')
 # do lemmatization
 # for text in lemmatizer.lemmatize(get_text()):
 # show case the normalizer.

@@ -25,7 +25,7 @@ class Lemmatizer(object):
 
     """
 
-    def __init__(self, nlp=None, stemmer=None):
+    def __init__(self, nlp=None, stemmer=None, lemma_strategy=None):
         """Initialize Lemmatizer object
 
         :param nlp: model
@@ -37,6 +37,10 @@ class Lemmatizer(object):
         self.nlp = nlp
         self.stemmer = stemmer
         self.base_form_dict = defaultdict(set)
+        self.available_lemma_strategy = [
+            'stemmer', 'iwnlp+stemmer', 'lemma+stemmer', 'lemma'
+        ]
+        self.lemma_strategy = lemma_strategy  # ['stemmer', 'iwnlp+stemmer', 'lemma+stemmer', 'lemma']
 
     def load_model(self, model='de_core_news_md'):
         """load default german language model
@@ -49,6 +53,25 @@ class Lemmatizer(object):
 
     def init_stemmer(self):
         self.stemmer = nltk.stem.snowball.GermanStemmer()
+
+    def init_strategy(self, lemma_strategy):
+        self.lemma_strategy = lemma_strategy
+        if lemma_strategy not in self.available_lemma_strategy:
+            print(
+                f"Please select the right lemmatization strategy: {self.available_lemma_strategy}"
+            )
+            assert (lemma_strategy in self.available_lemma_strategy)
+        if lemma_strategy == 'stemmer':
+            self.init_pipeline(False, False)
+            self.init_stemmer()
+        elif lemma_strategy == 'iwnlp+stemmer':
+            self.init_pipeline(False, True)
+            self.init_stemmer()
+        elif lemma_strategy == 'lemma+stemmer':
+            self.init_pipeline(True, False)
+            self.init_stemmer()
+        else:
+            self.init_pipeline(True, False)
 
     def init_pipeline(self, spacy_lemmatizer=False, iwnlp_lemmatizer=True):
         assert (not spacy_lemmatizer == iwnlp_lemmatizer == True)
@@ -75,10 +98,18 @@ class Lemmatizer(object):
         :returns: normaized token as string
 
         """
-        return self.stemming_token(
-            t
-        ) + '_' + t.pos_ if t._.iwnlp_lemmas is None else t._.iwnlp_lemmas[
-            0] + '_' + t.pos_
+        if self.lemma_strategy == 'stemmer':
+            return self.stemming_token(t) + '_' + t.pos_
+        if self.lemma_strategy == 'iwnlp+stemmer':
+            return self.stemming_token(
+                t
+            ) + '_' + t.pos_ if t._.iwnlp_lemmas is None else t._.iwnlp_lemmas[
+                0] + '_' + t.pos_
+        if self.lemma_strategy == 'lemma+stemmer':
+            return self.stemming_token(t) + '_' + t.pos_ if (
+                t.lemma_ == t.text) else t.lemma_ + '_' + t.pos_
+        if self.lemma_strategy == 'lemma':
+            return t.lemma_ + '_' + t.pos_
 
     def lemmatize(self, text_in: List[str], concat: bool = False) -> List[str]:
         """do lemmatization on string list
@@ -97,10 +128,14 @@ class Lemmatizer(object):
         doc = self.nlp(text)
         # go through lemmatizer and stemmer
         # Lemmatization and stemming strategy can be changed here.
-        _text = self.spacy_lemmatize(doc, concat)
-        # _text = self.iwnlp_lemmatize(doc, concat)
-        # _text = self.stemming_doc(doc, concat)
-        # _text = self.iwnlp_lemmatize_stem(doc, concat)
+        if self.lemma_strategy == 'lemma':
+            _text = self.spacy_lemmatize(doc, concat)
+        elif self.lemma_strategy == 'iwnlp+stemmer':
+            _text = self.iwnlp_lemmatize_stem(doc, concat)
+        elif self.lemma_strategy == 'stemmer':
+            _text = self.stemming_doc(doc, concat)
+        else:
+            _text = self.spacy_lemmatize_stem(doc, concat)
         return _text
 
     def stemming_token(self, t) -> str:
@@ -142,8 +177,23 @@ class Lemmatizer(object):
         :returns: string after lemmatization
 
         """
-        # tokens = [t.lemma_ + '_' + t.pos_ for t in doc]
         tokens = [t.lemma_ for t in doc]
+        if concat:
+            return ' '.join(tokens)
+        else:
+            return tokens
+
+    def spacy_lemmatize_stem(self, doc, concat=False):
+        """do text lemmatization with spacy default lemmatizer and nltk snowball stemmer
+
+        :param doc: spaCy doc object
+        :returns: string after lemmatization
+
+        """
+        tokens = [
+            self.stemming_token(t) if (t.lemma_ == t.text) else t.lemma_
+            for t in doc
+        ]
         if concat:
             return ' '.join(tokens)
         else:
