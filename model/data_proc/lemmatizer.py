@@ -165,24 +165,45 @@ class Lemmatizer(object):
         else:
             return tokens
 
-    def base_form_dict_spcy(self, doc):
+    def base_form_dict_spcy(self, doc, filter_noun=False):
         for t in doc:
-            self.base_form_dict[t.lemma_].add(t.text)
+            if filter_noun:
+                if t.pos_ == 'NOUN':
+                    self.base_form_dict[t.lemma_].add(t.text)
+            else:
+                self.base_form_dict[t.lemma_].add(t.text)
 
-    def base_form_dict_stem(self, doc):
+    def base_form_dict_stem(self, doc, filter_noun=False):
         for t in doc:
-            self.base_form_dict[self.stemming_token(t)].add(t.text)
+            if filter_noun:
+                if t.pos_ == 'NOUN':
+                    self.base_form_dict[self.stemming_token(t)].add(t.text)
+            else:
+                self.base_form_dict[self.stemming_token(t)].add(t.text)
 
-    def base_form_dict_spcy_stem(self, doc):
+    def base_form_dict_spcy_stem(self, doc, filter_noun=False):
         for t in doc:
-            key = self.stemming_token(t) if (t.lemma_ == t.text) else t.lemma_
-            self.base_form_dict[key].add(t.text)
+            if filter_noun:
+                if t.pos_ == 'NOUN':
+                    key = self.stemming_token(t) if (t.lemma_
+                                                     == t.text) else t.lemma_
+                    self.base_form_dict[key].add(t.text)
+            else:
+                key = self.stemming_token(t) if (t.lemma_
+                                                 == t.text) else t.lemma_
+                self.base_form_dict[key].add(t.text)
 
-    def base_form_dict_iwnlp_stem(self, doc):
+    def base_form_dict_iwnlp_stem(self, doc, filter_noun=False):
         for t in doc:
-            key = self.stemming_token(
-                t) if t._.iwnlp_lemmas is None else t._.iwnlp_lemmas[0]
-            self.base_form_dict[key].add(t.text)
+            if filter_noun:
+                if t.pos_ == 'NOUN':
+                    key = self.stemming_token(
+                        t) if t._.iwnlp_lemmas is None else t._.iwnlp_lemmas[0]
+                    self.base_form_dict[key].add(t.text)
+            else:
+                key = self.stemming_token(
+                    t) if t._.iwnlp_lemmas is None else t._.iwnlp_lemmas[0]
+                self.base_form_dict[key].add(t.text)
 
     @staticmethod
     @Language.component('iwnlp')
