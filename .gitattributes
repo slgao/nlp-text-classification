@@ -1,2 +1,7 @@
 corpora/raw_statements.txt filter=lfs diff=lfs merge=lfs -text
 corpora/preprocessed_corpus.txt filter=lfs diff=lfs merge=lfs -text
+models/ds-downsampled-part.z02 filter=lfs diff=lfs merge=lfs -text
+models/ds-downsampled-part.z03 filter=lfs diff=lfs merge=lfs -text
+models/ds-downsampled-part.z04 filter=lfs diff=lfs merge=lfs -text
+models/ds-downsampled-part.zip filter=lfs diff=lfs merge=lfs -text
+models/ds-downsampled-part.z01 filter=lfs diff=lfs merge=lfs -text
