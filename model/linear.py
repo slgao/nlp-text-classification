@@ -23,6 +23,8 @@ class WordEmbeddingSVMClassifier:
                  embeddings_path: Path = None,
                  kernel='linear',
                  normalize_tokens=True,
+                 nlp=None,
+                 embeddings=None,
                  **kwargs
                  ):
         assert topic is not None, 'No topic provided!'
@@ -32,16 +34,16 @@ class WordEmbeddingSVMClassifier:
         self.embeddings_path = embeddings_path
         self.kernel = kernel
         self.normalize_tokens = normalize_tokens
-        self.nlp = spacy.load('de_core_news_md', disable=['ner'])
+        self.nlp = nlp if nlp else spacy.load('de_core_news_md', disable=['ner'])
         self.stemmer = nltk.stem.snowball.GermanStemmer()
-        self.embeddings = self._load_embeddings(embeddings_path)
+        self.embeddings = embeddings if embeddings else self.load_embeddings(embeddings_path)
         self.normalize_tokens = normalize_tokens
 
         self.clf = SVC(kernel=kernel, probability=True)
         self.threshold = .5
 
     @classmethod
-    def _load_embeddings(cls, embeddings_path: Path):
+    def load_embeddings(cls, embeddings_path: Path):
         if embeddings_path.suffix == '.bin':
             return fasttext.load_facebook_vectors(str(embeddings_path))
 
@@ -97,11 +99,11 @@ class WordEmbeddingSVMClassifier:
         return np.array(self.clf.predict_proba(features)[:, 1] >= self.threshold, dtype=np.float)
 
     @classmethod
-    def load(cls, path: Path):
+    def load(cls, path: Path, nlp=None, embeddings=None):
         clf = joblib.load(str(path / 'clf.joblib'))
         meta = joblib.load(str(path / 'clf-meta.joblib'))
 
-        instance = cls(**meta)
+        instance = cls(**meta, nlp=nlp, embeddings=embeddings)
         instance.clf = clf
         instance.threshold = meta['threshold']
 
@@ -118,3 +120,32 @@ class WordEmbeddingSVMClassifier:
             normalize_tokens=self.normalize_tokens,
             threshold=self.threshold,
         ), str(model_dir / 'clf-meta.joblib'))
+
+
+class WESEnsemble:
+    def __init__(self, *, classifier_dir: Path, embeddings_path: Path = None):
+        self.nlp = spacy.load('de_core_news_md', disable=['ner'])
+        self.embeddings = WordEmbeddingSVMClassifier.load_embeddings(embeddings_path)
+        self.classifiers = []
+
+        for path in classifier_dir.iterdir():
+            self.classifiers.append(WordEmbeddingSVMClassifier.load(path, nlp=self.nlp, embeddings=self.embeddings))
+
+    def predict(self, text: str):
+        doc = self.nlp(text)
+        sentences = [s for s in doc.sents if s.root.pos_ in ['VERB', 'AUX']]
+        labels = []
+
+        if not sentences:
+            return labels
+
+        sentence_texts = [s.text for s in sentences]
+        sentence_predictions = [clf.predict(sentence_texts) for clf in self.classifiers]
+
+        for i, sentence in enumerate(sentences):
+            sentence_labels = [clf.topic for j, clf in enumerate(self.classifiers) if sentence_predictions[j][i] == 1]
+
+            if sentence_labels:
+                labels.append([sentence.start_char, sentence.end_char, ','.join(sentence_labels)])
+
+        return labels
