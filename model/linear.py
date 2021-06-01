@@ -1,0 +1,89 @@
+import spacy
+import joblib
+import nltk
+import numpy as np
+import math
+
+from pathlib import Path
+from typing import List
+from gensim.models import fasttext
+from gensim.models import KeyedVectors
+from sklearn.svm import SVC
+from sklearn.metrics import precision_recall_fscore_support
+
+# plotting
+from sklearn.metrics import plot_precision_recall_curve
+import matplotlib.pyplot as plt
+
+
+class WordEmbeddingSVMClassifier:
+    def __init__(self, topic: str, embeddings_path: Path, kernel='linear', normalize_tokens=True):
+        self.topic = topic
+        self.nlp = spacy.load('de_core_news_md', disable=['ner'])
+        self.stemmer = nltk.stem.snowball.GermanStemmer()
+        self.embeddings = self._load_embeddings(embeddings_path)
+        self.normalize_tokens = normalize_tokens
+
+        self.clf = SVC(kernel=kernel, probability=True)
+        self.threshold = .5
+
+    @classmethod
+    def _load_embeddings(cls, embeddings_path: Path):
+        if embeddings_path.suffix == '.bin':
+            return fasttext.load_facebook_vectors(str(embeddings_path))
+
+        return KeyedVectors.load_word2vec_format(str(embeddings_path))
+
+    def _featurize_doc(self, doc):
+        filtered_tokens = [t for t in doc if t.pos_ in ['NOUN', 'PROPN', 'ADJ', 'VERB']]
+
+        if self.normalize_tokens:
+            normalized_tokens = [f"{self.stemmer.stem(t.text).lower()}_{t.pos_}" for t in filtered_tokens]
+        else:
+            normalized_tokens = [t.text for t in filtered_tokens]
+
+        vectors = [self.embeddings[t] for t in normalized_tokens if t in self.embeddings]
+
+        return np.mean(vectors, axis=0)
+
+    def _featurize_sentences(self, sentences: List[str]):
+        for doc in self.nlp.pipe(sentences, batch_size=16):
+            yield self._featurize_doc(doc)
+
+    def fit(self, X: List[str], y: np.ndarray):
+        X_features = list(self._featurize_sentences(X))
+        self.clf.fit(X_features, y)
+
+    def adjust_for_precision(self, X, y, precision):
+        X_features = list(self._featurize_sentences(X))
+
+        # get positive samples
+        pos_idx = np.where(y == 1)[0]
+        positives = np.array(X_features)[pos_idx]
+        # get the sorted scores for the positive class
+        scores_sorted = sorted(self.clf.predict_proba(positives)[:, 1])
+        # find the index of the score to match precision target
+        idx_target_precision = math.ceil(precision * len(scores_sorted))
+        # adjust threshold
+        self.threshold = scores_sorted[idx_target_precision]
+
+    def plot_precision_recall(self, X_test, y_test):
+        X_features = list(self._featurize_sentences(X_test))
+        curve = plot_precision_recall_curve(self.clf, X_features, y_test)
+        curve.ax_.set_title('Precision Recall Curve')
+        plt.show()
+
+    def evaluate(self, X: List[str], y: np.ndarray):
+        y_hat = self.predict(X)
+        return precision_recall_fscore_support(y, y_hat, average='binary')[:3]
+
+    def predict(self, sentences: List[str]):
+        features = list(self._featurize_sentences(sentences))
+        return np.array(self.clf.predict_proba(features)[:, 1] >= self.threshold, dtype=np.float)
+
+    def load(self, path: Path):
+        pass
+
+    def store(self, path: Path):
+        pass
+
