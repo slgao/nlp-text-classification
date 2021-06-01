@@ -17,8 +17,21 @@ import matplotlib.pyplot as plt
 
 
 class WordEmbeddingSVMClassifier:
-    def __init__(self, topic: str, embeddings_path: Path, kernel='linear', normalize_tokens=True):
+    def __init__(self,
+                 *,
+                 topic: str = None,
+                 embeddings_path: Path = None,
+                 kernel='linear',
+                 normalize_tokens=True,
+                 **kwargs
+                 ):
+        assert topic is not None, 'No topic provided!'
+        assert embeddings_path is not None, 'No embeddings provided!'
+
         self.topic = topic
+        self.embeddings_path = embeddings_path
+        self.kernel = kernel
+        self.normalize_tokens = normalize_tokens
         self.nlp = spacy.load('de_core_news_md', disable=['ner'])
         self.stemmer = nltk.stem.snowball.GermanStemmer()
         self.embeddings = self._load_embeddings(embeddings_path)
@@ -43,6 +56,8 @@ class WordEmbeddingSVMClassifier:
             normalized_tokens = [t.text for t in filtered_tokens]
 
         vectors = [self.embeddings[t] for t in normalized_tokens if t in self.embeddings]
+        if len(vectors) == 0:
+            return np.zeros(300)
 
         return np.mean(vectors, axis=0)
 
@@ -81,9 +96,25 @@ class WordEmbeddingSVMClassifier:
         features = list(self._featurize_sentences(sentences))
         return np.array(self.clf.predict_proba(features)[:, 1] >= self.threshold, dtype=np.float)
 
-    def load(self, path: Path):
-        pass
+    @classmethod
+    def load(cls, path: Path):
+        clf = joblib.load(str(path / 'clf.joblib'))
+        meta = joblib.load(str(path / 'clf-meta.joblib'))
+
+        instance = cls(**meta)
+        instance.clf = clf
+        instance.threshold = meta['threshold']
+
+        return instance
 
     def store(self, path: Path):
-        pass
-
+        model_dir = path / self.topic
+        model_dir.mkdir(parents=True, exist_ok=True)
+        joblib.dump(self.clf, str(model_dir / 'clf.joblib'))
+        joblib.dump(dict(
+            topic=self.topic,
+            embeddings_path=self.embeddings_path,
+            kernel=self.kernel,
+            normalize_tokens=self.normalize_tokens,
+            threshold=self.threshold,
+        ), str(model_dir / 'clf-meta.joblib'))
