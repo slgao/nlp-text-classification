@@ -1,0 +1,4936 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Text-Classification</title>
+<style id="applicationStylesheet" type="text/css">
+	.mediaViewInfo {
+		--web-view-name: Text-Classification;
+		--web-view-id: Text-Classification;
+		--web-scale-on-resize: true;
+		--web-enable-deep-linking: true;
+	}
+	:root {
+		--web-view-ids: Text-Classification;
+	}
+	* {
+		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
+		border: none;
+	}
+	#Text-Classification {
+		position: absolute;
+		width: 1920px;
+		height: 1722px;
+		background-color: rgba(255,255,255,1);
+		overflow: hidden;
+		--web-view-name: Text-Classification;
+		--web-view-id: Text-Classification;
+		--web-scale-on-resize: true;
+		--web-enable-deep-linking: true;
+	}
+	@keyframes fadein {
+	
+		0% {
+			opacity: 0;
+		}
+		100% {
+			opacity: 1;
+		}
+	
+	}
+	#background {
+		opacity: 0.248;
+		fill: rgba(96,158,211,1);
+	}
+	.background {
+		position: absolute;
+		overflow: visible;
+		width: 1920px;
+		height: 632px;
+		left: 0px;
+		top: 274px;
+	}
+	#navi {
+		position: absolute;
+		width: 1920.061px;
+		height: 193px;
+		left: 0px;
+		top: 34px;
+		overflow: visible;
+	}
+	#head_navi_logo {
+		position: absolute;
+		width: 1920.061px;
+		height: 185.268px;
+		left: 0px;
+		top: 7.732px;
+		overflow: visible;
+	}
+	#home {
+		position: absolute;
+		width: 209.911px;
+		height: 69.471px;
+		left: 1161px;
+		top: 115.797px;
+		overflow: visible;
+	}
+	#_53 {
+		fill: rgba(255,255,255,1);
+		stroke: rgba(26,19,17,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 10;
+		shape-rendering: auto;
+	}
+	._53 {
+		overflow: visible;
+		position: absolute;
+		width: 81.068px;
+		height: 28.483px;
+		left: 120.922px;
+		top: 0px;
+		transform: matrix(1,0,0,1,0,0);
+	}
+	#_54 {
+		fill: rgba(255,255,255,1);
+		stroke: rgba(26,19,17,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 10;
+		shape-rendering: auto;
+	}
+	._54 {
+		overflow: visible;
+		position: absolute;
+		width: 8.019px;
+		height: 29.848px;
+		left: 179.645px;
+		top: 22.714px;
+		transform: matrix(1,0,0,1,0,0);
+	}
+	#_55 {
+		fill: rgba(255,255,255,1);
+		stroke: rgba(26,19,17,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 10;
+		shape-rendering: auto;
+	}
+	._55 {
+		overflow: visible;
+		position: absolute;
+		width: 7.239px;
+		height: 11.7px;
+		left: 174.731px;
+		top: 3.509px;
+		transform: matrix(1,0,0,1,0,0);
+	}
+	#_56 {
+		fill: rgba(255,255,255,1);
+		stroke: rgba(26,19,17,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 10;
+		shape-rendering: auto;
+	}
+	._56 {
+		overflow: visible;
+		position: absolute;
+		width: 92.063px;
+		height: 18.405px;
+		left: 120px;
+		top: 44.827px;
+		transform: matrix(1,0,0,1,0,0);
+	}
+	#_57 {
+		fill: rgba(255,255,255,1);
+		stroke: rgba(26,19,17,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 10;
+		shape-rendering: auto;
+	}
+	._57 {
+		overflow: visible;
+		position: absolute;
+		width: 8.72px;
+		height: 26.529px;
+		left: 134.024px;
+		top: 22.062px;
+		transform: matrix(1,0,0,1,0,0);
+	}
+	#_53_t {
+		fill: rgba(255,255,255,1);
+		stroke: rgba(26,19,17,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 10;
+		shape-rendering: auto;
+	}
+	._53_t {
+		position: absolute;
+		overflow: visible;
+		width: 12.131px;
+		height: 13.324px;
+		left: 155.392px;
+		top: 24.122px;
+	}
+	#Home_u {
+		left: 0px;
+		top: 10.471px;
+		position: absolute;
+		overflow: hidden;
+		width: 123px;
+		height: 59px;
+		text-align: left;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: normal;
+		font-size: 40px;
+		color: rgba(0,0,0,1);
+	}
+	#info {
+		position: absolute;
+		width: 177px;
+		height: 69.471px;
+		left: 1437px;
+		top: 115.797px;
+		overflow: visible;
+	}
+	#_23 {
+		fill: rgba(255,255,255,1);
+		stroke: rgba(26,19,17,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 10;
+		shape-rendering: auto;
+	}
+	._23 {
+		position: absolute;
+		overflow: visible;
+		width: 14.951px;
+		height: 14.951px;
+		left: 99.511px;
+		top: 0px;
+	}
+	#_59 {
+		fill: rgba(255,255,255,1);
+		stroke: rgba(26,19,17,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 10;
+		shape-rendering: auto;
+	}
+	._59 {
+		overflow: visible;
+		position: absolute;
+		width: 27.846px;
+		height: 44.892px;
+		left: 93px;
+		top: 18.311px;
+		transform: matrix(1,0,0,1,0,0);
+	}
+	#Info_y {
+		left: 0px;
+		top: 10.471px;
+		position: absolute;
+		overflow: hidden;
+		width: 178px;
+		height: 59px;
+		text-align: left;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: normal;
+		font-size: 40px;
+		color: rgba(0,0,0,1);
+	}
+	#About_us {
+		position: absolute;
+		width: 241.175px;
+		height: 69.471px;
+		left: 1633px;
+		top: 115.797px;
+		overflow: visible;
+	}
+	#_24 {
+		fill: rgba(255,255,255,1);
+		stroke: rgba(0,0,0,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 4;
+		shape-rendering: auto;
+	}
+	._24 {
+		position: absolute;
+		overflow: visible;
+		width: 24.4px;
+		height: 23.703px;
+		left: 213.294px;
+		top: 0px;
+	}
+	#_25 {
+		fill: rgba(255,255,255,1);
+		stroke: rgba(0,0,0,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 4;
+		shape-rendering: auto;
+	}
+	._25 {
+		position: absolute;
+		overflow: visible;
+		width: 23.703px;
+		height: 24.4px;
+		left: 190.985px;
+		top: 20.217px;
+	}
+	#_60 {
+		fill: rgba(255,255,255,1);
+		stroke: rgba(0,0,0,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 4;
+		shape-rendering: auto;
+	}
+	._60 {
+		overflow: visible;
+		position: absolute;
+		width: 29.469px;
+		height: 19.768px;
+		left: 213.595px;
+		top: 23.47px;
+		transform: matrix(1,0,0,1,0,0);
+	}
+	#_61 {
+		fill: rgba(255,255,255,1);
+		stroke: rgba(0,0,0,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 4;
+		shape-rendering: auto;
+	}
+	._61 {
+		overflow: visible;
+		position: absolute;
+		width: 32.832px;
+		height: 19.731px;
+		left: 186.348px;
+		top: 43.574px;
+		transform: matrix(1,0,0,1,0,0);
+	}
+	#About_Us_ {
+		left: 0px;
+		top: 10.471px;
+		position: absolute;
+		overflow: hidden;
+		width: 178px;
+		height: 59px;
+		text-align: left;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: normal;
+		font-size: 40px;
+		color: rgba(0,0,0,1);
+	}
+	#Navi_ {
+		position: absolute;
+		width: 1920.061px;
+		height: 96.041px;
+		left: 0px;
+		top: 0px;
+		overflow: visible;
+	}
+	#TopBar {
+		filter: blur(0px);
+		fill: rgba(21,112,191,0.678);
+	}
+	.TopBar {
+		overflow: visible;
+		position: absolute;
+		width: 1920.061px;
+		height: 96.041px;
+		left: 0px;
+		top: 0px;
+		transform: matrix(1,0,0,1,0,0);
+	}
+	#T_e_x_t___C_l_a_s_s_i_f_i_c_a_ {
+		left: 154px;
+		top: 0px;
+		position: absolute;
+		overflow: visible;
+		width: 1702px;
+		white-space: nowrap;
+		line-height: 171px;
+		margin-top: -45.5px;
+		text-align: left;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: bold;
+		font-size: 80px;
+		color: rgba(255,255,255,1);
+		letter-spacing: 2px;
+	}
+	#A_Demonstrator_for_AI_Procedur {
+		left: 25px;
+		top: 132px;
+		position: absolute;
+		overflow: hidden;
+		width: 1029px;
+		height: 50px;
+		text-align: left;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: normal;
+		font-size: 35px;
+		color: rgba(124,123,123,1);
+		letter-spacing: 0.3px;
+	}
+	#dropfile {
+		position: absolute;
+		width: 1132px;
+		height: 571px;
+		left: 681px;
+		top: 316px;
+		overflow: visible;
+	}
+	#_56_ba {
+		fill: rgba(255,255,255,1);
+		stroke: rgba(112,112,112,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 4;
+		shape-rendering: auto;
+	}
+	._56_ba {
+		position: absolute;
+		overflow: visible;
+		width: 928px;
+		height: 513px;
+		left: 204px;
+		top: 0px;
+	}
+	#_62 {
+		fill: rgba(255,255,255,1);
+		stroke: rgba(0,0,0,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 4;
+		shape-rendering: auto;
+	}
+	._62 {
+		overflow: visible;
+		position: absolute;
+		width: 88.364px;
+		height: 60.864px;
+		left: 57.504px;
+		top: 90.609px;
+		transform: matrix(1,0,0,1,0,0);
+	}
+	#Drop_a_PDF_file_or_just_some_t {
+		left: 0px;
+		top: 169px;
+		position: absolute;
+		overflow: visible;
+		width: 200px;
+		white-space: nowrap;
+		text-align: left;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: normal;
+		font-size: 20px;
+		color: rgba(124,123,123,1);
+		letter-spacing: 0.3px;
+	}
+	#_1 {
+		fill: transparent;
+		stroke: rgba(112,112,112,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 4;
+		shape-rendering: auto;
+	}
+	._1 {
+		overflow: visible;
+		position: absolute;
+		width: 1px;
+		height: 510px;
+		left: 1110.5px;
+		top: 1.5px;
+		transform: matrix(1,0,0,1,0,0);
+	}
+	#trash {
+		position: absolute;
+		width: 24.429px;
+		height: 28.338px;
+		left: 1071.742px;
+		top: 476.66px;
+		overflow: visible;
+	}
+	#_2 {
+		position: absolute;
+		width: 24.429px;
+		height: 28.338px;
+		left: 0px;
+		top: 0px;
+		overflow: visible;
+	}
+	#_63 {
+		fill: rgba(0,0,0,0);
+		stroke: rgba(46,84,151,1);
+		stroke-width: 0.30000001192092896px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 8;
+		shape-rendering: auto;
+	}
+	._63 {
+		overflow: visible;
+		position: absolute;
+		width: 24.729px;
+		height: 28.638px;
+		left: 0px;
+		top: 0px;
+		transform: matrix(1,0,0,1,0,0);
+	}
+	#_3 {
+		position: absolute;
+		width: 1.466px;
+		height: 15.635px;
+		left: 6.84px;
+		top: 9.283px;
+		overflow: visible;
+	}
+	#_64 {
+		fill: rgba(0,0,0,0);
+		stroke: rgba(46,84,151,1);
+		stroke-width: 0.30000001192092896px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 8;
+		shape-rendering: auto;
+	}
+	._64 {
+		overflow: visible;
+		position: absolute;
+		width: 1.766px;
+		height: 15.935px;
+		left: 0px;
+		top: 0px;
+		transform: matrix(1,0,0,1,0,0);
+	}
+	#_4 {
+		position: absolute;
+		width: 0.977px;
+		height: 15.635px;
+		left: 11.726px;
+		top: 9.283px;
+		overflow: visible;
+	}
+	#_65 {
+		fill: rgba(0,0,0,0);
+		stroke: rgba(46,84,151,1);
+		stroke-width: 0.30000001192092896px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 8;
+		shape-rendering: auto;
+	}
+	._65 {
+		overflow: visible;
+		position: absolute;
+		width: 1.277px;
+		height: 15.935px;
+		left: 0px;
+		top: 0px;
+		transform: matrix(1,0,0,1,0,0);
+	}
+	#_5 {
+		position: absolute;
+		width: 1.466px;
+		height: 15.635px;
+		left: 16.123px;
+		top: 9.283px;
+		overflow: visible;
+	}
+	#_66 {
+		fill: rgba(0,0,0,0);
+		stroke: rgba(46,84,151,1);
+		stroke-width: 0.30000001192092896px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 8;
+		shape-rendering: auto;
+	}
+	._66 {
+		overflow: visible;
+		position: absolute;
+		width: 1.766px;
+		height: 15.935px;
+		left: 0px;
+		top: 0px;
+		transform: matrix(1,0,0,1,0,0);
+	}
+	#file {
+		position: absolute;
+		width: 27.294px;
+		height: 19.562px;
+		left: 1071.742px;
+		top: 444px;
+		overflow: visible;
+	}
+	#_6 {
+		position: absolute;
+		width: 27.294px;
+		height: 19.562px;
+		left: 0px;
+		top: 0px;
+		overflow: visible;
+	}
+	#_67 {
+		fill: rgba(0,0,0,0);
+		stroke: rgba(46,84,151,1);
+		stroke-width: 0.30000001192092896px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 8;
+		shape-rendering: auto;
+	}
+	._67 {
+		overflow: visible;
+		position: absolute;
+		width: 27.599px;
+		height: 19.862px;
+		left: 0px;
+		top: 0px;
+		transform: matrix(1,0,0,1,0,0);
+	}
+	#Der__Raumwiderstand__fr__Grovg {
+		left: 217px;
+		top: 5px;
+		position: absolute;
+		overflow: visible;
+		width: 868px;
+		height: 486px;
+		text-align: left;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: normal;
+		font-size: 20px;
+		color: rgba(108,108,108,1);
+	}
+	#Process {
+		position: absolute;
+		width: 211px;
+		height: 47px;
+		left: 560px;
+		top: 524px;
+		overflow: visible;
+	}
+	#_67_bs {
+		fill: rgba(96,158,211,1);
+	}
+	._67_bs {
+		position: absolute;
+		overflow: visible;
+		width: 211px;
+		height: 47px;
+		left: 0px;
+		top: 0px;
+	}
+	#Process_bt {
+		left: 603px;
+		top: 524px;
+		position: absolute;
+		overflow: hidden;
+		width: 137px;
+		height: 47px;
+		text-align: left;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: bold;
+		font-size: 30px;
+		color: rgba(250,250,250,1);
+		letter-spacing: 1px;
+	}
+	#labels {
+		position: absolute;
+		width: 551px;
+		height: 332px;
+		left: 67px;
+		top: 472px;
+		overflow: visible;
+	}
+	#genrefilter {
+		position: absolute;
+		width: 125px;
+		height: 42px;
+		left: 0px;
+		top: 0px;
+		overflow: visible;
+	}
+	#_109 {
+		fill: rgba(255,255,255,1);
+		stroke: rgba(112,112,112,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 4;
+		shape-rendering: auto;
+	}
+	._109 {
+		overflow: visible;
+		position: absolute;
+		width: 125px;
+		height: 42px;
+		left: 0px;
+		top: 0px;
+		transform: matrix(1,0,0,1,0,0);
+	}
+	#Healthy {
+		left: 11px;
+		top: 3px;
+		position: absolute;
+		overflow: hidden;
+		width: 108px;
+		height: 39px;
+		text-align: center;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: normal;
+		font-size: 24px;
+		color: rgba(0,0,0,1);
+	}
+	#genrefilter_by {
+		position: absolute;
+		width: 197px;
+		height: 45px;
+		left: 0px;
+		top: 195px;
+		overflow: visible;
+	}
+	#_58 {
+		fill: rgba(96,158,211,1);
+		stroke: rgba(112,112,112,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 4;
+		shape-rendering: auto;
+	}
+	._58 {
+		position: absolute;
+		overflow: visible;
+		width: 197px;
+		height: 42px;
+		left: 0px;
+		top: 0px;
+	}
+	#Electromagnetic {
+		left: 11px;
+		top: 3px;
+		position: absolute;
+		overflow: hidden;
+		width: 180px;
+		height: 42px;
+		text-align: center;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: normal;
+		font-size: 24px;
+		color: rgba(255,255,255,1);
+	}
+	#Economy {
+		position: absolute;
+		width: 125px;
+		height: 45px;
+		left: 0px;
+		top: 60px;
+		overflow: visible;
+	}
+	#_58_b {
+		fill: rgba(255,255,255,1);
+		stroke: rgba(112,112,112,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 4;
+		shape-rendering: auto;
+	}
+	._58_b {
+		position: absolute;
+		overflow: visible;
+		width: 125px;
+		height: 42px;
+		left: 0px;
+		top: 0px;
+	}
+	#Economy_b {
+		left: 11px;
+		top: 3px;
+		position: absolute;
+		overflow: hidden;
+		width: 112px;
+		height: 42px;
+		text-align: center;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: normal;
+		font-size: 24px;
+		color: rgba(0,0,0,1);
+	}
+	#Life_Quality {
+		position: absolute;
+		width: 142px;
+		height: 45px;
+		left: 409px;
+		top: 0px;
+		overflow: visible;
+	}
+	#_58_ca {
+		fill: rgba(255,255,255,1);
+		stroke: rgba(112,112,112,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 4;
+		shape-rendering: auto;
+	}
+	._58_ca {
+		position: absolute;
+		overflow: visible;
+		width: 142px;
+		height: 42px;
+		left: 0px;
+		top: 0px;
+	}
+	#Life_Quality_b {
+		left: 11px;
+		top: 3px;
+		position: absolute;
+		overflow: hidden;
+		width: 129px;
+		height: 42px;
+		text-align: center;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: normal;
+		font-size: 24px;
+		color: rgba(0,0,0,1);
+	}
+	#Ecology {
+		position: absolute;
+		width: 125px;
+		height: 45px;
+		left: 0px;
+		top: 123px;
+		overflow: visible;
+	}
+	#_58_cb {
+		fill: rgba(96,158,211,1);
+		stroke: rgba(112,112,112,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 4;
+		shape-rendering: auto;
+	}
+	._58_cb {
+		position: absolute;
+		overflow: visible;
+		width: 125px;
+		height: 42px;
+		left: 0px;
+		top: 0px;
+	}
+	#Ecology_b {
+		left: 11px;
+		top: 3px;
+		position: absolute;
+		overflow: hidden;
+		width: 112px;
+		height: 42px;
+		text-align: center;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: normal;
+		font-size: 24px;
+		color: rgba(255,255,255,1);
+	}
+	#biodiverstiy {
+		position: absolute;
+		width: 145px;
+		height: 45px;
+		left: 174px;
+		top: 0px;
+		overflow: visible;
+	}
+	#_58_cc {
+		fill: rgba(96,158,211,1);
+		stroke: rgba(112,112,112,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 4;
+		shape-rendering: auto;
+	}
+	._58_cc {
+		position: absolute;
+		overflow: visible;
+		width: 145px;
+		height: 42px;
+		left: 0px;
+		top: 0px;
+	}
+	#Biodiversity {
+		left: 11px;
+		top: 3px;
+		position: absolute;
+		overflow: hidden;
+		width: 125px;
+		height: 42px;
+		text-align: center;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: normal;
+		font-size: 24px;
+		color: rgba(255,255,255,1);
+	}
+	#Life_Quality_cd {
+		position: absolute;
+		width: 142px;
+		height: 45px;
+		left: 409px;
+		top: 60px;
+		overflow: visible;
+	}
+	#_58_ce {
+		fill: rgba(255,255,255,1);
+		stroke: rgba(112,112,112,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 4;
+		shape-rendering: auto;
+	}
+	._58_ce {
+		position: absolute;
+		overflow: visible;
+		width: 142px;
+		height: 42px;
+		left: 0px;
+		top: 0px;
+	}
+	#Efficiency {
+		left: 11px;
+		top: 3px;
+		position: absolute;
+		overflow: hidden;
+		width: 129px;
+		height: 42px;
+		text-align: center;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: normal;
+		font-size: 24px;
+		color: rgba(0,0,0,1);
+	}
+	#Economy_cg {
+		position: absolute;
+		width: 145px;
+		height: 45px;
+		left: 174px;
+		top: 60px;
+		overflow: visible;
+	}
+	#_58_ch {
+		fill: rgba(255,255,255,1);
+		stroke: rgba(112,112,112,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 4;
+		shape-rendering: auto;
+	}
+	._58_ch {
+		position: absolute;
+		overflow: visible;
+		width: 145px;
+		height: 42px;
+		left: 0px;
+		top: 0px;
+	}
+	#Process_ci {
+		left: 11px;
+		top: 3px;
+		position: absolute;
+		overflow: hidden;
+		width: 125px;
+		height: 42px;
+		text-align: center;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: normal;
+		font-size: 24px;
+		color: rgba(0,0,0,1);
+	}
+	#Legal {
+		position: absolute;
+		width: 142px;
+		height: 45px;
+		left: 409px;
+		top: 120px;
+		overflow: visible;
+	}
+	#_58_ck {
+		fill: rgba(96,158,211,1);
+		stroke: rgba(112,112,112,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 4;
+		shape-rendering: auto;
+	}
+	._58_ck {
+		position: absolute;
+		overflow: visible;
+		width: 142px;
+		height: 42px;
+		left: 0px;
+		top: 0px;
+	}
+	#Legal_cl {
+		left: 11px;
+		top: 3px;
+		position: absolute;
+		overflow: hidden;
+		width: 129px;
+		height: 42px;
+		text-align: center;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: normal;
+		font-size: 24px;
+		color: rgba(255,255,255,1);
+	}
+	#Economy_cm {
+		position: absolute;
+		width: 145px;
+		height: 45px;
+		left: 174px;
+		top: 123px;
+		overflow: visible;
+	}
+	#_58_cn {
+		fill: rgba(255,255,255,1);
+		stroke: rgba(112,112,112,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 4;
+		shape-rendering: auto;
+	}
+	._58_cn {
+		position: absolute;
+		overflow: visible;
+		width: 145px;
+		height: 42px;
+		left: 0px;
+		top: 0px;
+	}
+	#Social_ {
+		left: 11px;
+		top: 3px;
+		position: absolute;
+		overflow: hidden;
+		width: 132px;
+		height: 42px;
+		text-align: center;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: normal;
+		font-size: 24px;
+		color: rgba(0,0,0,1);
+	}
+	#chooseall {
+		position: absolute;
+		width: 197px;
+		height: 45px;
+		left: 0px;
+		top: 287px;
+		overflow: visible;
+	}
+	#_58_cq {
+		fill: rgba(96,158,211,1);
+		stroke: rgba(112,112,112,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 4;
+		shape-rendering: auto;
+	}
+	._58_cq {
+		position: absolute;
+		overflow: visible;
+		width: 197px;
+		height: 42px;
+		left: 0px;
+		top: 0px;
+	}
+	#Choose_All {
+		left: 11px;
+		top: 3px;
+		position: absolute;
+		overflow: hidden;
+		width: 180px;
+		height: 42px;
+		text-align: center;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: normal;
+		font-size: 24px;
+		color: rgba(255,255,255,1);
+	}
+	#clearall {
+		position: absolute;
+		width: 197px;
+		height: 45px;
+		left: 354px;
+		top: 287px;
+		overflow: visible;
+		--web-animation: fadein 0.3s ease-out;
+		--web-action-type: page;
+		--web-action-target: PDF_Loading.html;
+		cursor: pointer;
+	}
+	#_58_ct {
+		fill: rgba(96,158,211,1);
+		stroke: rgba(112,112,112,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 4;
+		shape-rendering: auto;
+	}
+	._58_ct {
+		position: absolute;
+		overflow: visible;
+		width: 197px;
+		height: 42px;
+		left: 0px;
+		top: 0px;
+	}
+	#Clear_All {
+		left: 11px;
+		top: 3px;
+		position: absolute;
+		overflow: hidden;
+		width: 180px;
+		height: 42px;
+		text-align: center;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: normal;
+		font-size: 24px;
+		color: rgba(255,255,255,1);
+	}
+	#Choosing_the_labels_you_want_t {
+		left: 77px;
+		top: 333px;
+		position: absolute;
+		overflow: visible;
+		width: 552px;
+		white-space: nowrap;
+		text-align: left;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: bold;
+		font-size: 30px;
+		color: rgba(96,157,210,1);
+	}
+	#under_Titel {
+		position: absolute;
+		width: 1920px;
+		height: 130px;
+		left: 0px;
+		top: 1592px;
+		overflow: visible;
+	}
+	#_66_cx {
+		fill: rgba(96,158,211,1);
+	}
+	._66_cx {
+		position: absolute;
+		overflow: visible;
+		width: 1920px;
+		height: 130px;
+		left: 0px;
+		top: 0px;
+	}
+	#text {
+		position: absolute;
+		width: 519px;
+		height: 119px;
+		left: 53px;
+		top: 7px;
+		overflow: visible;
+	}
+	#Impressum_Address_here {
+		left: 0px;
+		top: 9px;
+		position: absolute;
+		overflow: visible;
+		width: 88px;
+		white-space: nowrap;
+		text-align: left;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: normal;
+		font-size: 15px;
+		color: rgba(255,255,255,1);
+	}
+	#Contact_xxxxxxxxxxxxx_xxxxxxxx {
+		left: 196px;
+		top: 7px;
+		position: absolute;
+		overflow: visible;
+		width: 95px;
+		white-space: nowrap;
+		text-align: left;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: normal;
+		font-size: 15px;
+		color: rgba(255,255,255,1);
+	}
+	#FAQ {
+		left: 410px;
+		top: 0px;
+		position: absolute;
+		overflow: visible;
+		width: 39px;
+		white-space: nowrap;
+		text-align: left;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: normal;
+		font-size: 20px;
+		color: rgba(255,255,255,1);
+	}
+	#AGB_Datenschutz {
+		left: 410px;
+		top: 37px;
+		position: absolute;
+		overflow: visible;
+		width: 110px;
+		white-space: nowrap;
+		text-align: left;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: normal;
+		font-size: 20px;
+		color: rgba(255,255,255,1);
+	}
+	#Result {
+		position: absolute;
+		width: 1920px;
+		height: 103px;
+		left: 0px;
+		top: 941px;
+		overflow: visible;
+	}
+	#_68 {
+		fill: rgba(216,231,244,1);
+		stroke: rgba(112,112,112,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 4;
+		shape-rendering: auto;
+	}
+	._68 {
+		position: absolute;
+		overflow: visible;
+		width: 1920px;
+		height: 103px;
+		left: 0px;
+		top: 0px;
+	}
+	#Result_c {
+		left: 0px;
+		top: 10px;
+		position: absolute;
+		overflow: visible;
+		width: 1921px;
+		white-space: nowrap;
+		text-align: center;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: normal;
+		font-size: 50px;
+		color: rgba(0,0,0,1);
+	}
+	#resultlabel {
+		position: absolute;
+		width: 1792px;
+		height: 495px;
+		left: 42px;
+		top: 1077px;
+		overflow: visible;
+	}
+	#back {
+		position: absolute;
+		width: 1507px;
+		height: 475px;
+		left: 285px;
+		top: 1px;
+		overflow: visible;
+	}
+	#_56_c {
+		fill: rgba(255,255,255,1);
+		stroke: rgba(112,112,112,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 4;
+		shape-rendering: auto;
+	}
+	._56_c {
+		position: absolute;
+		overflow: visible;
+		width: 1507px;
+		height: 475px;
+		left: 0px;
+		top: 0px;
+	}
+	#_1_c {
+		fill: transparent;
+		stroke: rgba(112,112,112,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 4;
+		shape-rendering: auto;
+	}
+	._1_c {
+		overflow: visible;
+		position: absolute;
+		width: 1px;
+		height: 473px;
+		left: 1485.828px;
+		top: 0.5px;
+		transform: matrix(1,0,0,1,0,0);
+	}
+	#mainbody {
+		position: absolute;
+		width: 1432px;
+		height: 485px;
+		left: 315px;
+		top: 10px;
+		overflow: visible;
+	}
+	#bio {
+		position: absolute;
+		width: 818px;
+		height: 67px;
+		left: 0px;
+		top: 0px;
+		overflow: visible;
+	}
+	#_70 {
+		fill: rgba(255,255,255,1);
+		stroke: rgba(199,199,31,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 4;
+		shape-rendering: auto;
+	}
+	._70 {
+		position: absolute;
+		overflow: visible;
+		width: 818px;
+		height: 32px;
+		left: 0px;
+		top: 0px;
+	}
+	#_71 {
+		fill: rgba(235,235,128,1);
+		stroke: rgba(112,112,112,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 4;
+		shape-rendering: auto;
+	}
+	._71 {
+		position: absolute;
+		overflow: visible;
+		width: 818px;
+		height: 27px;
+		left: 0px;
+		top: 32px;
+	}
+	#Biodiversity_de {
+		left: 350px;
+		top: 33px;
+		position: absolute;
+		overflow: visible;
+		width: 120px;
+		white-space: nowrap;
+		text-align: center;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: normal;
+		font-size: 18px;
+		color: rgba(13,13,13,1);
+	}
+	#eco {
+		position: absolute;
+		width: 1427px;
+		height: 93px;
+		left: 0px;
+		top: 77px;
+		overflow: visible;
+	}
+	#_70_dg {
+		fill: rgba(255,255,255,1);
+		stroke: rgba(126,224,138,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 4;
+		shape-rendering: auto;
+	}
+	._70_dg {
+		position: absolute;
+		overflow: visible;
+		width: 1427px;
+		height: 60px;
+		left: 0px;
+		top: 0px;
+	}
+	#_113 {
+		fill: rgba(126,224,138,1);
+		stroke: rgba(112,112,112,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 4;
+		shape-rendering: auto;
+	}
+	._113 {
+		overflow: visible;
+		position: absolute;
+		width: 1427px;
+		height: 27px;
+		left: 0px;
+		top: 60px;
+		transform: matrix(1,0,0,1,0,0);
+	}
+	#Ecology_di {
+		left: 350px;
+		top: 59px;
+		position: absolute;
+		overflow: visible;
+		width: 120px;
+		white-space: nowrap;
+		text-align: center;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: normal;
+		font-size: 18px;
+		color: rgba(13,13,13,1);
+	}
+	#legal {
+		position: absolute;
+		width: 1428px;
+		height: 131px;
+		left: 0px;
+		top: 187px;
+		overflow: visible;
+	}
+	#_70_dk {
+		fill: rgba(255,255,255,1);
+		stroke: rgba(247,211,130,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 4;
+		shape-rendering: auto;
+	}
+	._70_dk {
+		position: absolute;
+		overflow: visible;
+		width: 1428px;
+		height: 63px;
+		left: 0px;
+		top: 0px;
+	}
+	#_71_dl {
+		fill: rgba(247,211,130,1);
+		stroke: rgba(112,112,112,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 4;
+		shape-rendering: auto;
+	}
+	._71_dl {
+		position: absolute;
+		overflow: visible;
+		width: 1428px;
+		height: 27px;
+		left: 0px;
+		top: 63px;
+	}
+	#Legal_ {
+		left: 349px;
+		top: 63px;
+		position: absolute;
+		overflow: visible;
+		width: 120px;
+		white-space: nowrap;
+		text-align: center;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: normal;
+		font-size: 18px;
+		color: rgba(13,13,13,1);
+	}
+	#ele {
+		position: absolute;
+		width: 1426px;
+		height: 103px;
+		left: 0px;
+		top: 297px;
+		overflow: visible;
+	}
+	#_70_do {
+		fill: rgba(255,255,255,1);
+		stroke: rgba(128,202,235,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 4;
+		shape-rendering: auto;
+	}
+	._70_do {
+		position: absolute;
+		overflow: visible;
+		width: 1426px;
+		height: 69px;
+		left: 0px;
+		top: 0px;
+	}
+	#_71_dp {
+		fill: rgba(128,202,235,1);
+		stroke: rgba(112,112,112,1);
+		stroke-width: 1px;
+		stroke-linejoin: miter;
+		stroke-linecap: butt;
+		stroke-miterlimit: 4;
+		shape-rendering: auto;
+	}
+	._71_dp {
+		position: absolute;
+		overflow: visible;
+		width: 1426px;
+		height: 27px;
+		left: 0px;
+		top: 69px;
+	}
+	#Electromagnetic_dq {
+		left: 350px;
+		top: 69px;
+		position: absolute;
+		overflow: visible;
+		width: 138px;
+		white-space: nowrap;
+		text-align: center;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: normal;
+		font-size: 18px;
+		color: rgba(13,13,13,1);
+	}
+	#Der__Raumwiderstand__fr__Grovg_dr {
+		left: 0px;
+		top: 0px;
+		position: absolute;
+		overflow: visible;
+		width: 1433px;
+		height: 485px;
+		text-align: left;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: normal;
+		font-size: 20px;
+		color: rgba(108,108,108,1);
+	}
+	#leftside {
+		position: absolute;
+		width: 285px;
+		height: 476px;
+		left: 0px;
+		top: 0px;
+		overflow: visible;
+	}
+	#_69 {
+		fill: rgba(216,231,244,1);
+	}
+	._69 {
+		position: absolute;
+		overflow: visible;
+		width: 285px;
+		height: 476px;
+		left: 0px;
+		top: 0px;
+	}
+	#Process1 {
+		left: 18px;
+		top: 7px;
+		position: absolute;
+		overflow: visible;
+		width: 222px;
+		white-space: nowrap;
+		text-align: center;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: bold;
+		font-size: 30px;
+		color: rgba(95,157,209,1);
+	}
+	#download {
+		position: absolute;
+		width: 203px;
+		height: 53px;
+		left: 25px;
+		top: 73px;
+		overflow: visible;
+	}
+	#_110 {
+		fill: rgba(96,158,211,1);
+	}
+	._110 {
+		overflow: visible;
+		position: absolute;
+		width: 30px;
+		height: 39px;
+		left: 8px;
+		top: 0px;
+		transform: matrix(1,0,0,1,0,0);
+	}
+	#_111 {
+		fill: rgba(96,158,211,1);
+	}
+	._111 {
+		overflow: visible;
+		position: absolute;
+		width: 46px;
+		height: 18px;
+		left: 0px;
+		top: 30px;
+		transform: matrix(1,0,0,1,0,0);
+	}
+	#Download_dy {
+		left: 46px;
+		top: 5px;
+		position: absolute;
+		overflow: visible;
+		width: 158px;
+		white-space: nowrap;
+		text-align: center;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: bold;
+		font-size: 25px;
+		color: rgba(116,116,116,1);
+		text-decoration: underline;
+	}
+	#cancle {
+		position: absolute;
+		width: 203px;
+		height: 53px;
+		left: 25px;
+		top: 152px;
+		overflow: visible;
+	}
+	#_112 {
+		fill: rgba(96,158,211,1);
+	}
+	._112 {
+		overflow: visible;
+		position: absolute;
+		width: 53px;
+		height: 53px;
+		left: 0px;
+		top: 0px;
+		transform: matrix(1,0,0,1,0,0);
+	}
+	#Delete {
+		left: 46px;
+		top: 1px;
+		position: absolute;
+		overflow: visible;
+		width: 158px;
+		white-space: nowrap;
+		text-align: center;
+		font-family: Myanmar Text;
+		font-style: normal;
+		font-weight: bold;
+		font-size: 25px;
+		color: rgba(116,116,116,1);
+		text-decoration: underline;
+	}
+</style>
+<script id="applicationScript">
+///////////////////////////////////////
+// INITIALIZATION
+///////////////////////////////////////
+
+/**
+ * Functionality for scaling, showing by media query, and navigation between multiple pages on a single page. 
+ * Code subject to change.
+ **/
+
+if (window.console==null) { window["console"] = { log : function() {} } }; // some browsers do not set console
+
+var Application = function() {
+	// event constants
+	this.prefix = "--web-";
+	this.NAVIGATION_CHANGE = "viewChange";
+	this.VIEW_NOT_FOUND = "viewNotFound";
+	this.VIEW_CHANGE = "viewChange";
+	this.VIEW_CHANGING = "viewChanging";
+	this.STATE_NOT_FOUND = "stateNotFound";
+	this.APPLICATION_COMPLETE = "applicationComplete";
+	this.APPLICATION_RESIZE = "applicationResize";
+	this.SIZE_STATE_NAME = "data-is-view-scaled";
+	this.STATE_NAME = this.prefix + "state";
+
+	this.lastTrigger = null;
+	this.lastView = null;
+	this.lastState = null;
+	this.lastOverlay = null;
+	this.currentView = null;
+	this.currentState = null;
+	this.currentOverlay = null;
+	this.currentQuery = {index: 0, rule: null, mediaText: null, id: null};
+	this.inclusionQuery = "(min-width: 0px)";
+	this.exclusionQuery = "none and (min-width: 99999px)";
+	this.LastModifiedDateLabelName = "LastModifiedDateLabel";
+	this.viewScaleSliderId = "ViewScaleSliderInput";
+	this.pageRefreshedName = "showPageRefreshedNotification";
+	this.applicationStylesheet = null;
+	this.mediaQueryDictionary = {};
+	this.viewsDictionary = {};
+	this.addedViews = [];
+	this.views = {};
+	this.viewIds = [];
+	this.viewQueries = {};
+	this.overlays = {};
+	this.overlayIds = [];
+	this.numberOfViews = 0;
+	this.verticalPadding = 0;
+	this.horizontalPadding = 0;
+	this.stateName = null;
+	this.viewScale = 1;
+	this.viewLeft = 0;
+	this.viewTop = 0;
+	this.horizontalScrollbarsNeeded = false;
+	this.verticalScrollbarsNeeded = false;
+
+	// view settings
+	this.showUpdateNotification = false;
+	this.showNavigationControls = false;
+	this.scaleViewsToFit = false;
+	this.scaleToFitOnDoubleClick = false;
+	this.actualSizeOnDoubleClick = false;
+	this.scaleViewsOnResize = false;
+	this.navigationOnKeypress = false;
+	this.showViewName = false;
+	this.enableDeepLinking = true;
+	this.refreshPageForChanges = false;
+	this.showRefreshNotifications = true;
+
+	// view controls
+	this.scaleViewSlider = null;
+	this.lastModifiedLabel = null;
+	this.supportsPopState = false; // window.history.pushState!=null;
+	this.initialized = false;
+
+	// refresh properties
+	this.refreshDuration = 250;
+	this.lastModifiedDate = null;
+	this.refreshRequest = null;
+	this.refreshInterval = null;
+	this.refreshContent = null;
+	this.refreshContentSize = null;
+	this.refreshCheckContent = false;
+	this.refreshCheckContentSize = false;
+
+	var self = this;
+
+	self.initialize = function(event) {
+		var view = self.getVisibleView();
+		var views = self.getVisibleViews();
+		if (view==null) view = self.getInitialView();
+		self.collectViews();
+		self.collectOverlays();
+		self.collectMediaQueries();
+
+		for (let index = 0; index < views.length; index++) {
+			var view = views[index];
+			self.setViewOptions(view);
+			self.setViewVariables(view);
+			self.centerView(view);
+		}
+
+		// sometimes the body size is 0 so we call this now and again later
+		if (self.initialized) {
+			window.addEventListener(self.NAVIGATION_CHANGE, self.viewChangeHandler);
+			window.addEventListener("keyup", self.keypressHandler);
+			window.addEventListener("keypress", self.keypressHandler);
+			window.addEventListener("resize", self.resizeHandler);
+			window.document.addEventListener("dblclick", self.doubleClickHandler);
+
+			if (self.supportsPopState) {
+				window.addEventListener('popstate', self.popStateHandler);
+			}
+			else {
+				window.addEventListener('hashchange', self.hashChangeHandler);
+			}
+
+			// we are ready to go
+			window.dispatchEvent(new Event(self.APPLICATION_COMPLETE));
+		}
+
+		if (self.initialized==false) {
+			if (self.enableDeepLinking) {
+				self.syncronizeViewToURL();
+			} 
+	
+			if (self.refreshPageForChanges) {
+				self.setupRefreshForChanges();
+			}
+	
+			self.initialized = true;
+		}
+		
+		if (self.scaleViewsToFit) {
+			self.viewScale = self.scaleViewToFit(view);
+			
+			if (self.viewScale<0) {
+				setTimeout(self.scaleViewToFit, 500, view);
+			}
+		}
+		else if (view) {
+			self.viewScale = self.getViewScaleValue(view);
+			self.centerView(view);
+			self.updateSliderValue(self.viewScale);
+		}
+		else {
+			// no view found
+		}
+	
+		if (self.showUpdateNotification) {
+			self.showNotification();
+		}
+
+		//"addEventListener" in window ? null : window.addEventListener = window.attachEvent;
+		//"addEventListener" in document ? null : document.addEventListener = document.attachEvent;
+	}
+
+
+	///////////////////////////////////////
+	// AUTO REFRESH 
+	///////////////////////////////////////
+
+	self.setupRefreshForChanges = function() {
+		self.refreshRequest = new XMLHttpRequest();
+
+		if (!self.refreshRequest) {
+			return false;
+		}
+
+		// get document start values immediately
+		self.requestRefreshUpdate();
+	}
+
+	/**
+	 * Attempt to check the last modified date by the headers 
+	 * or the last modified property from the byte array (experimental)
+	 **/
+	self.requestRefreshUpdate = function() {
+		var url = document.location.href;
+		var protocol = window.location.protocol;
+		var method;
+		
+		try {
+
+			if (self.refreshCheckContentSize) {
+				self.refreshRequest.open('HEAD', url, true);
+			}
+			else if (self.refreshCheckContent) {
+				self.refreshContent = document.documentElement.outerHTML;
+				self.refreshRequest.open('GET', url, true);
+				self.refreshRequest.responseType = "text";
+			}
+			else {
+
+				// get page last modified date for the first call to compare to later
+				if (self.lastModifiedDate==null) {
+
+					// File system does not send headers in FF so get blob if possible
+					if (protocol=="file:") {
+						self.refreshRequest.open("GET", url, true);
+						self.refreshRequest.responseType = "blob";
+					}
+					else {
+						self.refreshRequest.open("HEAD", url, true);
+						self.refreshRequest.responseType = "blob";
+					}
+
+					self.refreshRequest.onload = self.refreshOnLoadOnceHandler;
+
+					// In some browsers (Chrome & Safari) this error occurs at send: 
+					// 
+					// Chrome - Access to XMLHttpRequest at 'file:///index.html' from origin 'null' 
+					// has been blocked by CORS policy: 
+					// Cross origin requests are only supported for protocol schemes: 
+					// http, data, chrome, chrome-extension, https.
+					// 
+					// Safari - XMLHttpRequest cannot load file:///Users/user/Public/index.html. Cross origin requests are only supported for HTTP.
+					// 
+					// Solution is to run a local server, set local permissions or test in another browser
+					self.refreshRequest.send(null);
+
+					// In MS browsers the following behavior occurs possibly due to an AJAX call to check last modified date: 
+					// 
+					// DOM7011: The code on this page disabled back and forward caching.
+
+					// In Brave (Chrome) error when on the server
+					// index.js:221 HEAD https://www.example.com/ net::ERR_INSUFFICIENT_RESOURCES
+					// self.refreshRequest.send(null);
+
+				}
+				else {
+					self.refreshRequest = new XMLHttpRequest();
+					self.refreshRequest.onreadystatechange = self.refreshHandler;
+					self.refreshRequest.ontimeout = function() {
+						self.log("Couldn't find page to check for updates");
+					}
+					
+					var method;
+					if (protocol=="file:") {
+						method = "GET";
+					}
+					else {
+						method = "HEAD";
+					}
+
+					//refreshRequest.open('HEAD', url, true);
+					self.refreshRequest.open(method, url, true);
+					self.refreshRequest.responseType = "blob";
+					self.refreshRequest.send(null);
+				}
+			}
+		}
+		catch (error) {
+			self.log("Refresh failed for the following reason:")
+			self.log(error);
+		}
+	}
+
+	self.refreshHandler = function() {
+		var contentSize;
+
+		try {
+
+			if (self.refreshRequest.readyState === XMLHttpRequest.DONE) {
+				
+				if (self.refreshRequest.status === 2 || 
+					self.refreshRequest.status === 200) {
+					var pageChanged = false;
+
+					self.updateLastModifiedLabel();
+
+					if (self.refreshCheckContentSize) {
+						var lastModifiedHeader = self.refreshRequest.getResponseHeader("Last-Modified");
+						contentSize = self.refreshRequest.getResponseHeader("Content-Length");
+						//lastModifiedDate = refreshRequest.getResponseHeader("Last-Modified");
+						var headers = self.refreshRequest.getAllResponseHeaders();
+						var hasContentHeader = headers.indexOf("Content-Length")!=-1;
+						
+						if (hasContentHeader) {
+							contentSize = self.refreshRequest.getResponseHeader("Content-Length");
+
+							// size has not been set yet
+							if (self.refreshContentSize==null) {
+								self.refreshContentSize = contentSize;
+								// exit and let interval call this method again
+								return;
+							}
+
+							if (contentSize!=self.refreshContentSize) {
+								pageChanged = true;
+							}
+						}
+					}
+					else if (self.refreshCheckContent) {
+
+						if (self.refreshRequest.responseText!=self.refreshContent) {
+							pageChanged = true;
+						}
+					}
+					else {
+						lastModifiedHeader = self.getLastModified(self.refreshRequest);
+
+						if (self.lastModifiedDate!=lastModifiedHeader) {
+							self.log("lastModifiedDate:" + self.lastModifiedDate + ",lastModifiedHeader:" +lastModifiedHeader);
+							pageChanged = true;
+						}
+
+					}
+
+					
+					if (pageChanged) {
+						clearInterval(self.refreshInterval);
+						self.refreshUpdatedPage();
+						return;
+					}
+
+				}
+				else {
+					self.log('There was a problem with the request.');
+				}
+
+			}
+		}
+		catch( error ) {
+			//console.log('Caught Exception: ' + error);
+		}
+	}
+
+	self.refreshOnLoadOnceHandler = function(event) {
+
+		// get the last modified date
+		if (self.refreshRequest.response) {
+			self.lastModifiedDate = self.getLastModified(self.refreshRequest);
+
+			if (self.lastModifiedDate!=null) {
+
+				if (self.refreshInterval==null) {
+					self.refreshInterval = setInterval(self.requestRefreshUpdate, self.refreshDuration);
+				}
+			}
+			else {
+				self.log("Could not get last modified date from the server");
+			}
+		}
+	}
+
+	self.refreshUpdatedPage = function() {
+		if (self.showRefreshNotifications) {
+			var date = new Date().setTime((new Date().getTime()+10000));
+			document.cookie = encodeURIComponent(self.pageRefreshedName) + "=true" + "; max-age=6000;" + " path=/";
+		}
+
+		document.location.reload(true);
+	}
+
+	self.showNotification = function(duration) {
+		var notificationID = self.pageRefreshedName+"ID";
+		var notification = document.getElementById(notificationID);
+		if (duration==null) duration = 4000;
+
+		if (notification!=null) {return;}
+
+		notification = document.createElement("div");
+		notification.id = notificationID;
+		notification.textContent = "PAGE UPDATED";
+		var styleRule = ""
+		styleRule = "position: fixed; padding: 7px 16px 6px 16px; font-family: Arial, sans-serif; font-size: 10px; font-weight: bold; left: 50%;";
+		styleRule += "top: 20px; background-color: rgba(0,0,0,.5); border-radius: 12px; color:rgb(235, 235, 235); transition: all 2s linear;";
+		styleRule += "transform: translateX(-50%); letter-spacing: .5px; filter: drop-shadow(2px 2px 6px rgba(0, 0, 0, .1))";
+		notification.setAttribute("style", styleRule);
+
+		notification.className= "PageRefreshedClass";
+		
+		document.body.appendChild(notification);
+
+		setTimeout(function() {
+			notification.style.opacity = "0";
+			notification.style.filter = "drop-shadow( 0px 0px 0px rgba(0,0,0, .5))";
+			setTimeout(function() {
+				notification.parentNode.removeChild(notification);
+			}, duration)
+		}, duration);
+
+		document.cookie = encodeURIComponent(self.pageRefreshedName) + "=; max-age=1; path=/";
+	}
+
+	/**
+	 * Get the last modified date from the header 
+	 * or file object after request has been received
+	 **/
+	self.getLastModified = function(request) {
+		var date;
+
+		// file protocol - FILE object with last modified property
+		if (request.response && request.response.lastModified) {
+			date = request.response.lastModified;
+		}
+		
+		// http protocol - check headers
+		if (date==null) {
+			date = request.getResponseHeader("Last-Modified");
+		}
+
+		return date;
+	}
+
+	self.updateLastModifiedLabel = function() {
+		var labelValue = "";
+		
+		if (self.lastModifiedLabel==null) {
+			self.lastModifiedLabel = document.getElementById("LastModifiedLabel");
+		}
+
+		if (self.lastModifiedLabel) {
+			var seconds = parseInt(((new Date().getTime() - Date.parse(document.lastModified)) / 1000 / 60) * 100 + "");
+			var minutes = 0;
+			var hours = 0;
+
+			if (seconds < 60) {
+				seconds = Math.floor(seconds/10)*10;
+				labelValue = seconds + " seconds";
+			}
+			else {
+				minutes = parseInt((seconds/60) + "");
+
+				if (minutes>60) {
+					hours = parseInt((seconds/60/60) +"");
+					labelValue += hours==1 ? " hour" : " hours";
+				}
+				else {
+					labelValue = minutes+"";
+					labelValue += minutes==1 ? " minute" : " minutes";
+				}
+			}
+			
+			if (seconds<10) {
+				labelValue = "Updated now";
+			}
+			else {
+				labelValue = "Updated " + labelValue + " ago";
+			}
+
+			if (self.lastModifiedLabel.firstElementChild) {
+				self.lastModifiedLabel.firstElementChild.textContent = labelValue;
+
+			}
+			else if ("textContent" in self.lastModifiedLabel) {
+				self.lastModifiedLabel.textContent = labelValue;
+			}
+		}
+	}
+
+	self.getShortString = function(string, length) {
+		if (length==null) length = 30;
+		string = string!=null ? string.substr(0, length).replace(/\n/g, "") : "[String is null]";
+		return string;
+	}
+
+	self.getShortNumber = function(value, places) {
+		if (places==null || places<1) places = 4;
+		value = Math.round(value * Math.pow(10,places)) / Math.pow(10, places);
+		return value;
+	}
+
+	///////////////////////////////////////
+	// NAVIGATION CONTROLS
+	///////////////////////////////////////
+
+	self.updateViewLabel = function() {
+		var viewNavigationLabel = document.getElementById("ViewNavigationLabel");
+		var view = self.getVisibleView();
+		var viewIndex = view ? self.getViewIndex(view) : -1;
+		var viewName = view ? self.getViewPreferenceValue(view, self.prefix + "view-name") : null;
+		var viewId = view ? view.id : null;
+
+		if (viewNavigationLabel && view) {
+			if (viewName && viewName.indexOf('"')!=-1) {
+				viewName = viewName.replace(/"/g, "");
+			}
+
+			if (self.showViewName) {
+				viewNavigationLabel.textContent = viewName;
+				self.setTooltip(viewNavigationLabel, viewIndex + 1 + " of " + self.numberOfViews);
+			}
+			else {
+				viewNavigationLabel.textContent = viewIndex + 1 + " of " + self.numberOfViews;
+				self.setTooltip(viewNavigationLabel, viewName);
+			}
+
+		}
+	}
+
+	self.updateURL = function(view) {
+		view = view == null ? self.getVisibleView() : view;
+		var viewId = view ? view.id : null
+		var viewFragment = view ? "#"+ viewId : null;
+
+		if (viewId && self.viewIds.length>1 && self.enableDeepLinking) {
+
+			if (self.supportsPopState==false) {
+				self.setFragment(viewId);
+			}
+			else {
+				if (viewFragment!=window.location.hash) {
+
+					if (window.location.hash==null) {
+						window.history.replaceState({name:viewId}, null, viewFragment);
+					}
+					else {
+						window.history.pushState({name:viewId}, null, viewFragment);
+					}
+				}
+			}
+		}
+	}
+
+	self.updateURLState = function(view, stateName) {
+		stateName = view && (stateName=="" || stateName==null) ? self.getStateNameByViewId(view.id) : stateName;
+
+		if (self.supportsPopState==false) {
+			self.setFragment(stateName);
+		}
+		else {
+			if (stateName!=window.location.hash) {
+
+				if (window.location.hash==null) {
+					window.history.replaceState({name:view.viewId}, null, stateName);
+				}
+				else {
+					window.history.pushState({name:view.viewId}, null, stateName);
+				}
+			}
+		}
+	}
+
+	self.setFragment = function(value) {
+		window.location.hash = "#" + value;
+	}
+
+	self.setTooltip = function(element, value) {
+		// setting the tooltip in edge causes a page crash on hover
+		if (/Edge/.test(navigator.userAgent)) { return; }
+
+		if ("title" in element) {
+			element.title = value;
+		}
+	}
+
+	self.getStylesheetRules = function(styleSheet) {
+		try {
+			if (styleSheet) return styleSheet.cssRules || styleSheet.rules;
+	
+			return document.styleSheets[0]["cssRules"] || document.styleSheets[0]["rules"];
+		}
+		catch (error) {
+			// ERRORS:
+			// SecurityError: The operation is insecure.
+			// Errors happen when script loads before stylesheet or loading an external css locally
+
+			// InvalidAccessError: A parameter or an operation is not supported by the underlying object
+			// Place script after stylesheet
+
+			console.log(error);
+			if (error.toString().indexOf("The operation is insecure")!=-1) {
+				console.log("Load the stylesheet before the script or load the stylesheet inline until it can be loaded on a server")
+			}
+			return [];
+		}
+	}
+
+	/**
+	 * If single page application hide all of the views. 
+	 * @param {Number} selectedIndex if provided shows the view at index provided
+	 **/
+	self.hideViews = function(selectedIndex, animation) {
+		var rules = self.getStylesheetRules();
+		var queryIndex = 0;
+		var numberOfRules = rules!=null ? rules.length : 0;
+
+		// loop through rules and hide media queries except selected
+		for (var i=0;i<numberOfRules;i++) {
+			var rule = rules[i];
+
+			if (rule.media!=null) {
+
+				if (queryIndex==selectedIndex) {
+					self.currentQuery.mediaText = rule.conditionText;
+					self.currentQuery.index = selectedIndex;
+					self.currentQuery.rule = rule;
+					self.enableMediaQuery(rule);
+				}
+				else {
+					if (animation) {
+						self.fadeOut(rule)
+					}
+					else {
+						self.disableMediaQuery(rule);
+					}
+				}
+				
+				queryIndex++;
+			}
+		}
+
+		self.numberOfViews = queryIndex;
+		self.updateViewLabel();
+		self.updateURL();
+
+		self.dispatchViewChange();
+
+		var view = self.getVisibleView();
+		var viewIndex = view ? self.getViewIndex(view) : -1;
+
+		return viewIndex==selectedIndex ? view : null;
+	}
+
+	/**
+	 * Hide view
+	 * @param {Object} view element to hide
+	 **/
+	self.hideView = function(view) {
+		var rule = view ? self.mediaQueryDictionary[view.id] : null;
+
+		if (rule) {
+			self.disableMediaQuery(rule);
+		}
+	}
+
+	/**
+	 * Hide overlay
+	 * @param {Object} overlay element to hide
+	 **/
+	self.hideOverlay = function(overlay) {
+		var rule = overlay ? self.mediaQueryDictionary[overlay.id] : null;
+
+		if (rule) {
+			self.disableMediaQuery(rule);
+
+			//if (self.showByMediaQuery) {
+				overlay.style.display = "none";
+			//}
+		}
+	}
+
+	/**
+	 * Show the view by media query. Does not hide current views
+	 * Sets view options by default
+	 * @param {Object} view element to show
+	 * @param {Boolean} setViewOptions sets view options if null or true
+	 */
+	self.showViewByMediaQuery = function(view, setViewOptions) {
+		var id = view ? view.id : null;
+		var query = id ? self.mediaQueryDictionary[id] : null;
+		var isOverlay = view ? self.isOverlay(view) : false;
+		setViewOptions = setViewOptions==null ? true : setViewOptions;
+
+		if (query) {
+			self.enableMediaQuery(query);
+
+			if (isOverlay && view && setViewOptions) {
+				self.setViewVariables(null, view);
+			}
+			else {
+				if (view && setViewOptions) self.setViewOptions(view);
+				if (view && setViewOptions) self.setViewVariables(view);
+			}
+		}
+	}
+
+	/**
+	 * Show the view. Does not hide current views
+	 */
+	self.showView = function(view, setViewOptions) {
+		var id = view ? view.id : null;
+		var query = id ? self.mediaQueryDictionary[id] : null;
+		var display = null;
+		setViewOptions = setViewOptions==null ? true : setViewOptions;
+
+		if (query) {
+			self.enableMediaQuery(query);
+			if (view==null) view =self.getVisibleView();
+			if (view && setViewOptions) self.setViewOptions(view);
+		}
+		else if (id) {
+			display = window.getComputedStyle(view).getPropertyValue("display");
+			if (display=="" || display=="none") {
+				view.style.display = "block";
+			}
+		}
+
+		if (view) {
+			if (self.currentView!=null) {
+				self.lastView = self.currentView;
+			}
+
+			self.currentView = view;
+		}
+	}
+
+	self.showViewById = function(id, setViewOptions) {
+		var view = id ? self.getViewById(id) : null;
+
+		if (view) {
+			self.showView(view);
+			return;
+		}
+
+		self.log("View not found '" + id + "'");
+	}
+
+	self.getElementView = function(element) {
+		var view = element;
+		var viewFound = false;
+
+		while (viewFound==false || view==null) {
+			if (view && self.viewsDictionary[view.id]) {
+				return view;
+			}
+			view = view.parentNode;
+		}
+	}
+
+	/**
+	 * Show overlay over view
+	 * @param {Event | HTMLElement} event event or html element with styles applied
+	 * @param {String} id id of view or view reference
+	 * @param {Number} x x location
+	 * @param {Number} y y location
+	 */
+	self.showOverlay = function(event, id, x, y) {
+		var overlay = id && typeof id === 'string' ? self.getViewById(id) : id ? id : null;
+		var query = overlay ? self.mediaQueryDictionary[overlay.id] : null;
+		var centerHorizontally = false;
+		var centerVertically = false;
+		var anchorLeft = false;
+		var anchorTop = false;
+		var anchorRight = false;
+		var anchorBottom = false;
+		var display = null;
+		var reparent = true;
+		var view = null;
+		
+		if (overlay==null || overlay==false) {
+			self.log("Overlay not found, '"+ id + "'");
+			return;
+		}
+
+		// get enter animation - event target must have css variables declared
+		if (event) {
+			var button = event.currentTarget || event; // can be event or htmlelement
+			var buttonComputedStyles = getComputedStyle(button);
+			var actionTargetValue = buttonComputedStyles.getPropertyValue(self.prefix+"action-target").trim();
+			var animation = buttonComputedStyles.getPropertyValue(self.prefix+"animation").trim();
+			var isAnimated = animation!="";
+			var targetType = buttonComputedStyles.getPropertyValue(self.prefix+"action-type").trim();
+			var actionTarget = self.application ? null : self.getElement(actionTargetValue);
+			var actionTargetStyles = actionTarget ? actionTarget.style : null;
+
+			if (actionTargetStyles) {
+				actionTargetStyles.setProperty("animation", animation);
+			}
+
+			if ("stopImmediatePropagation" in event) {
+				event.stopImmediatePropagation();
+			}
+		}
+		
+		if (self.application==false || targetType=="page") {
+			document.location.href = "./" + actionTargetValue;
+			return;
+		}
+
+		// remove any current overlays
+		if (self.currentOverlay) {
+
+			// act as switch if same button
+			if (self.currentOverlay==actionTarget || self.currentOverlay==null) {
+				if (self.lastTrigger==button) {
+					self.removeOverlay(isAnimated);
+					return;
+				}
+			}
+			else {
+				self.removeOverlay(isAnimated);
+			}
+		}
+
+		if (reparent) {
+			view = self.getElementView(button);
+			if (view) {
+				view.appendChild(overlay);
+			}
+		}
+
+		if (query) {
+			//self.setElementAnimation(overlay, null);
+			//overlay.style.animation = animation;
+			self.enableMediaQuery(query);
+			
+			var display = overlay && overlay.style.display;
+			
+			if (overlay && display=="" || display=="none") {
+				overlay.style.display = "block";
+				//self.setViewOptions(overlay);
+			}
+
+			// add animation defined in event target style declaration
+			if (animation && self.supportAnimations) {
+				self.fadeIn(overlay, false, animation);
+			}
+		}
+		else if (id) {
+
+			display = window.getComputedStyle(overlay).getPropertyValue("display");
+
+			if (display=="" || display=="none") {
+				overlay.style.display = "block";
+			}
+
+			// add animation defined in event target style declaration
+			if (animation && self.supportAnimations) {
+				self.fadeIn(overlay, false, animation);
+			}
+		}
+
+		// do not set x or y position if centering
+		var horizontal = self.prefix + "center-horizontally";
+		var vertical = self.prefix + "center-vertically";
+		var style = overlay.style;
+		var transform = [];
+
+		centerHorizontally = self.getIsStyleDefined(id, horizontal) ? self.getViewPreferenceBoolean(overlay, horizontal) : false;
+		centerVertically = self.getIsStyleDefined(id, vertical) ? self.getViewPreferenceBoolean(overlay, vertical) : false;
+		anchorLeft = self.getIsStyleDefined(id, "left");
+		anchorRight = self.getIsStyleDefined(id, "right");
+		anchorTop = self.getIsStyleDefined(id, "top");
+		anchorBottom = self.getIsStyleDefined(id, "bottom");
+
+		
+		if (self.viewsDictionary[overlay.id] && self.viewsDictionary[overlay.id].styleDeclaration) {
+			style = self.viewsDictionary[overlay.id].styleDeclaration.style;
+		}
+		
+		if (centerHorizontally) {
+			style.left = "50%";
+			style.transformOrigin = "0 0";
+			transform.push("translateX(-50%)");
+		}
+		else if (anchorRight && anchorLeft) {
+			style.left = x + "px";
+		}
+		else if (anchorRight) {
+			//style.right = x + "px";
+		}
+		else {
+			style.left = x + "px";
+		}
+		
+		if (centerVertically) {
+			style.top = "50%";
+			transform.push("translateY(-50%)");
+			style.transformOrigin = "0 0";
+		}
+		else if (anchorTop && anchorBottom) {
+			style.top = y + "px";
+		}
+		else if (anchorBottom) {
+			//style.bottom = y + "px";
+		}
+		else {
+			style.top = y + "px";
+		}
+
+		if (transform.length) {
+			style.transform = transform.join(" ");
+		}
+
+		self.currentOverlay = overlay;
+		self.lastTrigger = button;
+	}
+
+	self.goBack = function() {
+		if (self.currentOverlay) {
+			self.removeOverlay();
+		}
+		else if (self.lastView) {
+			self.goToView(self.lastView.id);
+		}
+	}
+
+	self.removeOverlay = function(animate) {
+		var overlay = self.currentOverlay;
+		animate = animate===false ? false : true;
+
+		if (overlay) {
+			var style = overlay.style;
+			
+			if (style.animation && self.supportAnimations && animate) {
+				self.reverseAnimation(overlay, true);
+
+				var duration = self.getAnimationDuration(style.animation, true);
+		
+				setTimeout(function() {
+					self.setElementAnimation(overlay, null);
+					self.hideOverlay(overlay);
+					self.currentOverlay = null;
+				}, duration);
+			}
+			else {
+				self.setElementAnimation(overlay, null);
+				self.hideOverlay(overlay);
+				self.currentOverlay = null;
+			}
+		}
+	}
+
+	/**
+	 * Reverse the animation and hide after
+	 * @param {Object} target element with animation
+	 * @param {Boolean} hide hide after animation ends
+	 */
+	self.reverseAnimation = function(target, hide) {
+		var lastAnimation = null;
+		var style = target.style;
+
+		style.animationPlayState = "paused";
+		lastAnimation = style.animation;
+		style.animation = null;
+		style.animationPlayState = "paused";
+
+		if (hide) {
+			//target.addEventListener("animationend", self.animationEndHideHandler);
+	
+			var duration = self.getAnimationDuration(lastAnimation, true);
+			var isOverlay = self.isOverlay(target);
+	
+			setTimeout(function() {
+				self.setElementAnimation(target, null);
+
+				if (isOverlay) {
+					self.hideOverlay(target);
+				}
+				else {
+					self.hideView(target);
+				}
+			}, duration);
+		}
+
+		setTimeout(function() {
+			style.animation = lastAnimation;
+			style.animationPlayState = "paused";
+			style.animationDirection = "reverse";
+			style.animationPlayState = "running";
+		}, 30);
+	}
+
+	self.animationEndHandler = function(event) {
+		var target = event.currentTarget;
+		self.dispatchEvent(new Event(event.type));
+	}
+
+	self.isOverlay = function(view) {
+		var result = view ? self.getViewPreferenceBoolean(view, self.prefix + "is-overlay") : false;
+
+		return result;
+	}
+
+	self.animationEndHideHandler = function(event) {
+		var target = event.currentTarget;
+		self.setViewVariables(null, target);
+		self.hideView(target);
+		target.removeEventListener("animationend", self.animationEndHideHandler);
+	}
+
+	self.animationEndShowHandler = function(event) {
+		var target = event.currentTarget;
+		target.removeEventListener("animationend", self.animationEndShowHandler);
+	}
+
+	self.setViewOptions = function(view) {
+
+		if (view) {
+			self.minimumScale = self.getViewPreferenceValue(view, self.prefix + "minimum-scale");
+			self.maximumScale = self.getViewPreferenceValue(view, self.prefix + "maximum-scale");
+			self.scaleViewsToFit = self.getViewPreferenceBoolean(view, self.prefix + "scale-to-fit");
+			self.scaleToFitType = self.getViewPreferenceValue(view, self.prefix + "scale-to-fit-type");
+			self.scaleToFitOnDoubleClick = self.getViewPreferenceBoolean(view, self.prefix + "scale-on-double-click");
+			self.actualSizeOnDoubleClick = self.getViewPreferenceBoolean(view, self.prefix + "actual-size-on-double-click");
+			self.scaleViewsOnResize = self.getViewPreferenceBoolean(view, self.prefix + "scale-on-resize");
+			self.enableScaleUp = self.getViewPreferenceBoolean(view, self.prefix + "enable-scale-up");
+			self.centerHorizontally = self.getViewPreferenceBoolean(view, self.prefix + "center-horizontally");
+			self.centerVertically = self.getViewPreferenceBoolean(view, self.prefix + "center-vertically");
+			self.navigationOnKeypress = self.getViewPreferenceBoolean(view, self.prefix + "navigate-on-keypress");
+			self.showViewName = self.getViewPreferenceBoolean(view, self.prefix + "show-view-name");
+			self.refreshPageForChanges = self.getViewPreferenceBoolean(view, self.prefix + "refresh-for-changes");
+			self.refreshPageForChangesInterval = self.getViewPreferenceValue(view, self.prefix + "refresh-interval");
+			self.showNavigationControls = self.getViewPreferenceBoolean(view, self.prefix + "show-navigation-controls");
+			self.scaleViewSlider = self.getViewPreferenceBoolean(view, self.prefix + "show-scale-controls");
+			self.enableDeepLinking = self.getViewPreferenceBoolean(view, self.prefix + "enable-deep-linking");
+			self.singlePageApplication = self.getViewPreferenceBoolean(view, self.prefix + "application");
+			self.showByMediaQuery = self.getViewPreferenceBoolean(view, self.prefix + "show-by-media-query");
+			self.showUpdateNotification = document.cookie!="" ? document.cookie.indexOf(self.pageRefreshedName)!=-1 : false;
+			self.imageComparisonDuration = self.getViewPreferenceValue(view, self.prefix + "image-comparison-duration");
+			self.supportAnimations = self.getViewPreferenceBoolean(view, self.prefix + "enable-animations", true);
+
+			if (self.scaleViewsToFit) {
+				var newScaleValue = self.scaleViewToFit(view);
+				
+				if (newScaleValue<0) {
+					setTimeout(self.scaleViewToFit, 500, view);
+				}
+			}
+			else {
+				self.viewScale = self.getViewScaleValue(view);
+				self.viewToFitWidthScale = self.getViewFitToViewportWidthScale(view, self.enableScaleUp)
+				self.viewToFitHeightScale = self.getViewFitToViewportScale(view, self.enableScaleUp);
+				self.updateSliderValue(self.viewScale);
+			}
+
+			if (self.imageComparisonDuration!=null) {
+				// todo
+			}
+
+			if (self.refreshPageForChangesInterval!=null) {
+				self.refreshDuration = Number(self.refreshPageForChangesInterval);
+			}
+		}
+	}
+
+	self.previousView = function(event) {
+		var rules = self.getStylesheetRules();
+		var view = self.getVisibleView()
+		var index = view ? self.getViewIndex(view) : -1;
+		var prevQueryIndex = index!=-1 ? index-1 : self.currentQuery.index-1;
+		var queryIndex = 0;
+		var numberOfRules = rules!=null ? rules.length : 0;
+
+		if (event) {
+			event.stopImmediatePropagation();
+		}
+
+		if (prevQueryIndex<0) {
+			return;
+		}
+
+		// loop through rules and hide media queries except selected
+		for (var i=0;i<numberOfRules;i++) {
+			var rule = rules[i];
+			
+			if (rule.media!=null) {
+
+				if (queryIndex==prevQueryIndex) {
+					self.currentQuery.mediaText = rule.conditionText;
+					self.currentQuery.index = prevQueryIndex;
+					self.currentQuery.rule = rule;
+					self.enableMediaQuery(rule);
+					self.updateViewLabel();
+					self.updateURL();
+					self.dispatchViewChange();
+				}
+				else {
+					self.disableMediaQuery(rule);
+				}
+
+				queryIndex++;
+			}
+		}
+	}
+
+	self.nextView = function(event) {
+		var rules = self.getStylesheetRules();
+		var view = self.getVisibleView();
+		var index = view ? self.getViewIndex(view) : -1;
+		var nextQueryIndex = index!=-1 ? index+1 : self.currentQuery.index+1;
+		var queryIndex = 0;
+		var numberOfRules = rules!=null ? rules.length : 0;
+		var numberOfMediaQueries = self.getNumberOfMediaRules();
+
+		if (event) {
+			event.stopImmediatePropagation();
+		}
+
+		if (nextQueryIndex>=numberOfMediaQueries) {
+			return;
+		}
+
+		// loop through rules and hide media queries except selected
+		for (var i=0;i<numberOfRules;i++) {
+			var rule = rules[i];
+			
+			if (rule.media!=null) {
+
+				if (queryIndex==nextQueryIndex) {
+					self.currentQuery.mediaText = rule.conditionText;
+					self.currentQuery.index = nextQueryIndex;
+					self.currentQuery.rule = rule;
+					self.enableMediaQuery(rule);
+					self.updateViewLabel();
+					self.updateURL();
+					self.dispatchViewChange();
+				}
+				else {
+					self.disableMediaQuery(rule);
+				}
+
+				queryIndex++;
+			}
+		}
+	}
+
+	/**
+	 * Enables a view via media query
+	 */
+	self.enableMediaQuery = function(rule) {
+
+		try {
+			rule.media.mediaText = self.inclusionQuery;
+		}
+		catch(error) {
+			//self.log(error);
+			rule.conditionText = self.inclusionQuery;
+		}
+	}
+
+	self.disableMediaQuery = function(rule) {
+
+		try {
+			rule.media.mediaText = self.exclusionQuery;
+		}
+		catch(error) {
+			rule.conditionText = self.exclusionQuery;
+		}
+	}
+
+	self.dispatchViewChange = function() {
+		try {
+			var event = new Event(self.NAVIGATION_CHANGE);
+			window.dispatchEvent(event);
+		}
+		catch (error) {
+			// In IE 11: Object doesn't support this action
+		}
+	}
+
+	self.getNumberOfMediaRules = function() {
+		var rules = self.getStylesheetRules();
+		var numberOfRules = rules ? rules.length : 0;
+		var numberOfQueries = 0;
+
+		for (var i=0;i<numberOfRules;i++) {
+			if (rules[i].media!=null) { numberOfQueries++; }
+		}
+		
+		return numberOfQueries;
+	}
+
+	/////////////////////////////////////////
+	// VIEW SCALE 
+	/////////////////////////////////////////
+
+	self.sliderChangeHandler = function(event) {
+		var value = self.getShortNumber(event.currentTarget.value/100);
+		var view = self.getVisibleView();
+		self.setViewScaleValue(view, false, value, true);
+	}
+
+	self.updateSliderValue = function(scale) {
+		var slider = document.getElementById(self.viewScaleSliderId);
+		var tooltip = parseInt(scale * 100 + "") + "%";
+		var inputType;
+		var inputValue;
+		
+		if (slider) {
+			inputValue = self.getShortNumber(scale * 100);
+			if (inputValue!=slider["value"]) {
+				slider["value"] = inputValue;
+			}
+			inputType = slider.getAttributeNS(null, "type");
+
+			if (inputType!="range") {
+				// input range is not supported
+				slider.style.display = "none";
+			}
+
+			self.setTooltip(slider, tooltip);
+		}
+	}
+
+	self.viewChangeHandler = function(event) {
+		var view = self.getVisibleView();
+		var matrix = view ? getComputedStyle(view).transform : null;
+		
+		if (matrix) {
+			self.viewScale = self.getViewScaleValue(view);
+			
+			var scaleNeededToFit = self.getViewFitToViewportScale(view);
+			var isViewLargerThanViewport = scaleNeededToFit<1;
+			
+			// scale large view to fit if scale to fit is enabled
+			if (self.scaleViewsToFit) {
+				self.scaleViewToFit(view);
+			}
+			else {
+				self.updateSliderValue(self.viewScale);
+			}
+		}
+	}
+
+	self.getViewScaleValue = function(view) {
+		var matrix = getComputedStyle(view).transform;
+
+		if (matrix) {
+			var matrixArray = matrix.replace("matrix(", "").split(",");
+			var scaleX = parseFloat(matrixArray[0]);
+			var scaleY = parseFloat(matrixArray[3]);
+			var scale = Math.min(scaleX, scaleY);
+		}
+
+		return scale;
+	}
+
+	/**
+	 * Scales view to scale. 
+	 * @param {Object} view view to scale. views are in views array
+	 * @param {Boolean} scaleToFit set to true to scale to fit. set false to use desired scale value
+	 * @param {Number} desiredScale scale to define. not used if scale to fit is false
+	 * @param {Boolean} isSliderChange indicates if slider is callee
+	 */
+	self.setViewScaleValue = function(view, scaleToFit, desiredScale, isSliderChange) {
+		var enableScaleUp = self.enableScaleUp;
+		var scaleToFitType = self.scaleToFitType;
+		var minimumScale = self.minimumScale;
+		var maximumScale = self.maximumScale;
+		var hasMinimumScale = !isNaN(minimumScale) && minimumScale!="";
+		var hasMaximumScale = !isNaN(maximumScale) && maximumScale!="";
+		var scaleNeededToFit = self.getViewFitToViewportScale(view, enableScaleUp);
+		var scaleNeededToFitWidth = self.getViewFitToViewportWidthScale(view, enableScaleUp);
+		var scaleNeededToFitHeight = self.getViewFitToViewportHeightScale(view, enableScaleUp);
+		var scaleToFitFull = self.getViewFitToViewportScale(view, true);
+		var scaleToFitFullWidth = self.getViewFitToViewportWidthScale(view, true);
+		var scaleToFitFullHeight = self.getViewFitToViewportHeightScale(view, true);
+		var scaleToWidth = scaleToFitType=="width";
+		var scaleToHeight = scaleToFitType=="height";
+		var shrunkToFit = false;
+		var topPosition = null;
+		var leftPosition = null;
+		var translateY = null;
+		var translateX = null;
+		var transformValue = "";
+		var canCenterVertically = true;
+		var canCenterHorizontally = true;
+		var style = view.style;
+
+		if (view && self.viewsDictionary[view.id] && self.viewsDictionary[view.id].styleDeclaration) {
+			style = self.viewsDictionary[view.id].styleDeclaration.style;
+		}
+
+		if (scaleToFit && isSliderChange!=true) {
+			if (scaleToFitType=="fit" || scaleToFitType=="") {
+				desiredScale = scaleNeededToFit;
+			}
+			else if (scaleToFitType=="width") {
+				desiredScale = scaleNeededToFitWidth;
+			}
+			else if (scaleToFitType=="height") {
+				desiredScale = scaleNeededToFitHeight;
+			}
+		}
+		else {
+			if (isNaN(desiredScale)) {
+				desiredScale = 1;
+			}
+		}
+
+		self.updateSliderValue(desiredScale);
+		
+		// scale to fit width
+		if (scaleToWidth && scaleToHeight==false) {
+			canCenterVertically = scaleNeededToFitHeight>=scaleNeededToFitWidth;
+			canCenterHorizontally = scaleNeededToFitWidth>=1 && enableScaleUp==false;
+
+			if (isSliderChange) {
+				canCenterHorizontally = desiredScale<scaleToFitFullWidth;
+			}
+			else if (scaleToFit) {
+				desiredScale = scaleNeededToFitWidth;
+			}
+
+			if (hasMinimumScale) {
+				desiredScale = Math.max(desiredScale, Number(minimumScale));
+			}
+
+			if (hasMaximumScale) {
+				desiredScale = Math.min(desiredScale, Number(maximumScale));
+			}
+
+			desiredScale = self.getShortNumber(desiredScale);
+
+			canCenterHorizontally = self.canCenterHorizontally(view, "width", enableScaleUp, desiredScale, minimumScale, maximumScale);
+			canCenterVertically = self.canCenterVertically(view, "width", enableScaleUp, desiredScale, minimumScale, maximumScale);
+
+			if (desiredScale>1 && (enableScaleUp || isSliderChange)) {
+				transformValue = "scale(" + desiredScale + ")";
+			}
+			else if (desiredScale>=1 && enableScaleUp==false) {
+				transformValue = "scale(" + 1 + ")";
+			}
+			else {
+				transformValue = "scale(" + desiredScale + ")";
+			}
+
+			if (self.centerVertically) {
+				if (canCenterVertically) {
+					translateY = "-50%";
+					topPosition = "50%";
+				}
+				else {
+					translateY = "0";
+					topPosition = "0";
+				}
+				
+				if (style.top != topPosition) {
+					style.top = topPosition + "";
+				}
+
+				if (canCenterVertically) {
+					transformValue += " translateY(" + translateY+ ")";
+				}
+			}
+
+			if (self.centerHorizontally) {
+				if (canCenterHorizontally) {
+					translateX = "-50%";
+					leftPosition = "50%";
+				}
+				else {
+					translateX = "0";
+					leftPosition = "0";
+				}
+
+				if (style.left != leftPosition) {
+					style.left = leftPosition + "";
+				}
+
+				if (canCenterHorizontally) {
+					transformValue += " translateX(" + translateX+ ")";
+				}
+			}
+
+			style.transformOrigin = "0 0";
+			style.transform = transformValue;
+
+			self.viewScale = desiredScale;
+			self.viewToFitWidthScale = scaleNeededToFitWidth;
+			self.viewToFitHeightScale = scaleNeededToFitHeight;
+			self.viewLeft = leftPosition;
+			self.viewTop = topPosition;
+
+			return desiredScale;
+		}
+
+		// scale to fit height
+		if (scaleToHeight && scaleToWidth==false) {
+			//canCenterVertically = scaleNeededToFitHeight>=scaleNeededToFitWidth;
+			//canCenterHorizontally = scaleNeededToFitHeight<=scaleNeededToFitWidth && enableScaleUp==false;
+			canCenterVertically = scaleNeededToFitHeight>=scaleNeededToFitWidth;
+			canCenterHorizontally = scaleNeededToFitWidth>=1 && enableScaleUp==false;
+			
+			if (isSliderChange) {
+				canCenterHorizontally = desiredScale<scaleToFitFullHeight;
+			}
+			else if (scaleToFit) {
+				desiredScale = scaleNeededToFitHeight;
+			}
+
+			if (hasMinimumScale) {
+				desiredScale = Math.max(desiredScale, Number(minimumScale));
+			}
+
+			if (hasMaximumScale) {
+				desiredScale = Math.min(desiredScale, Number(maximumScale));
+				//canCenterVertically = desiredScale>=scaleNeededToFitHeight && enableScaleUp==false;
+			}
+
+			desiredScale = self.getShortNumber(desiredScale);
+
+			canCenterHorizontally = self.canCenterHorizontally(view, "height", enableScaleUp, desiredScale, minimumScale, maximumScale);
+			canCenterVertically = self.canCenterVertically(view, "height", enableScaleUp, desiredScale, minimumScale, maximumScale);
+
+			if (desiredScale>1 && (enableScaleUp || isSliderChange)) {
+				transformValue = "scale(" + desiredScale + ")";
+			}
+			else if (desiredScale>=1 && enableScaleUp==false) {
+				transformValue = "scale(" + 1 + ")";
+			}
+			else {
+				transformValue = "scale(" + desiredScale + ")";
+			}
+
+			if (self.centerHorizontally) {
+				if (canCenterHorizontally) {
+					translateX = "-50%";
+					leftPosition = "50%";
+				}
+				else {
+					translateX = "0";
+					leftPosition = "0";
+				}
+
+				if (style.left != leftPosition) {
+					style.left = leftPosition + "";
+				}
+
+				if (canCenterHorizontally) {
+					transformValue += " translateX(" + translateX+ ")";
+				}
+			}
+
+			if (self.centerVertically) {
+				if (canCenterVertically) {
+					translateY = "-50%";
+					topPosition = "50%";
+				}
+				else {
+					translateY = "0";
+					topPosition = "0";
+				}
+				
+				if (style.top != topPosition) {
+					style.top = topPosition + "";
+				}
+
+				if (canCenterVertically) {
+					transformValue += " translateY(" + translateY+ ")";
+				}
+			}
+
+			style.transformOrigin = "0 0";
+			style.transform = transformValue;
+
+			self.viewScale = desiredScale;
+			self.viewToFitWidthScale = scaleNeededToFitWidth;
+			self.viewToFitHeightScale = scaleNeededToFitHeight;
+			self.viewLeft = leftPosition;
+			self.viewTop = topPosition;
+
+			return scaleNeededToFitHeight;
+		}
+
+		if (scaleToFitType=="fit") {
+			//canCenterVertically = scaleNeededToFitHeight>=scaleNeededToFitWidth;
+			//canCenterHorizontally = scaleNeededToFitWidth>=scaleNeededToFitHeight;
+			canCenterVertically = scaleNeededToFitHeight>=scaleNeededToFit;
+			canCenterHorizontally = scaleNeededToFitWidth>=scaleNeededToFit;
+
+			if (hasMinimumScale) {
+				desiredScale = Math.max(desiredScale, Number(minimumScale));
+			}
+
+			desiredScale = self.getShortNumber(desiredScale);
+
+			if (isSliderChange || scaleToFit==false) {
+				canCenterVertically = scaleToFitFullHeight>=desiredScale;
+				canCenterHorizontally = desiredScale<scaleToFitFullWidth;
+			}
+			else if (scaleToFit) {
+				desiredScale = scaleNeededToFit;
+			}
+
+			transformValue = "scale(" + desiredScale + ")";
+
+			//canCenterHorizontally = self.canCenterHorizontally(view, "fit", false, desiredScale);
+			//canCenterVertically = self.canCenterVertically(view, "fit", false, desiredScale);
+			
+			if (self.centerVertically) {
+				if (canCenterVertically) {
+					translateY = "-50%";
+					topPosition = "50%";
+				}
+				else {
+					translateY = "0";
+					topPosition = "0";
+				}
+				
+				if (style.top != topPosition) {
+					style.top = topPosition + "";
+				}
+
+				if (canCenterVertically) {
+					transformValue += " translateY(" + translateY+ ")";
+				}
+			}
+
+			if (self.centerHorizontally) {
+				if (canCenterHorizontally) {
+					translateX = "-50%";
+					leftPosition = "50%";
+				}
+				else {
+					translateX = "0";
+					leftPosition = "0";
+				}
+
+				if (style.left != leftPosition) {
+					style.left = leftPosition + "";
+				}
+
+				if (canCenterHorizontally) {
+					transformValue += " translateX(" + translateX+ ")";
+				}
+			}
+
+			style.transformOrigin = "0 0";
+			style.transform = transformValue;
+
+			self.viewScale = desiredScale;
+			self.viewToFitWidthScale = scaleNeededToFitWidth;
+			self.viewToFitHeightScale = scaleNeededToFitHeight;
+			self.viewLeft = leftPosition;
+			self.viewTop = topPosition;
+
+			self.updateSliderValue(desiredScale);
+			
+			return desiredScale;
+		}
+
+		if (scaleToFitType=="default" || scaleToFitType=="") {
+			desiredScale = 1;
+
+			if (hasMinimumScale) {
+				desiredScale = Math.max(desiredScale, Number(minimumScale));
+			}
+			if (hasMaximumScale) {
+				desiredScale = Math.min(desiredScale, Number(maximumScale));
+			}
+
+			canCenterHorizontally = self.canCenterHorizontally(view, "none", false, desiredScale, minimumScale, maximumScale);
+			canCenterVertically = self.canCenterVertically(view, "none", false, desiredScale, minimumScale, maximumScale);
+
+			if (self.centerVertically) {
+				if (canCenterVertically) {
+					translateY = "-50%";
+					topPosition = "50%";
+				}
+				else {
+					translateY = "0";
+					topPosition = "0";
+				}
+				
+				if (style.top != topPosition) {
+					style.top = topPosition + "";
+				}
+
+				if (canCenterVertically) {
+					transformValue += " translateY(" + translateY+ ")";
+				}
+			}
+
+			if (self.centerHorizontally) {
+				if (canCenterHorizontally) {
+					translateX = "-50%";
+					leftPosition = "50%";
+				}
+				else {
+					translateX = "0";
+					leftPosition = "0";
+				}
+
+				if (style.left != leftPosition) {
+					style.left = leftPosition + "";
+				}
+
+				if (canCenterHorizontally) {
+					transformValue += " translateX(" + translateX+ ")";
+				}
+				else {
+					transformValue += " translateX(" + 0 + ")";
+				}
+			}
+
+			style.transformOrigin = "0 0";
+			style.transform = transformValue;
+
+
+			self.viewScale = desiredScale;
+			self.viewToFitWidthScale = scaleNeededToFitWidth;
+			self.viewToFitHeightScale = scaleNeededToFitHeight;
+			self.viewLeft = leftPosition;
+			self.viewTop = topPosition;
+
+			self.updateSliderValue(desiredScale);
+			
+			return desiredScale;
+		}
+	}
+
+	/**
+	 * Returns true if view can be centered horizontally
+	 * @param {HTMLElement} view view
+	 * @param {String} type type of scaling - width, height, all, none
+	 * @param {Boolean} scaleUp if scale up enabled 
+	 * @param {Number} scale target scale value 
+	 */
+	self.canCenterHorizontally = function(view, type, scaleUp, scale, minimumScale, maximumScale) {
+		var scaleNeededToFit = self.getViewFitToViewportScale(view, scaleUp);
+		var scaleNeededToFitHeight = self.getViewFitToViewportHeightScale(view, scaleUp);
+		var scaleNeededToFitWidth = self.getViewFitToViewportWidthScale(view, scaleUp);
+		var canCenter = false;
+		var minScale;
+
+		type = type==null ? "none" : type;
+		scale = scale==null ? scale : scaleNeededToFitWidth;
+		scaleUp = scaleUp == null ? false : scaleUp;
+
+		if (type=="width") {
+	
+			if (scaleUp && maximumScale==null) {
+				canCenter = false;
+			}
+			else if (scaleNeededToFitWidth>=1) {
+				canCenter = true;
+			}
+		}
+		else if (type=="height") {
+			minScale = Math.min(1, scaleNeededToFitHeight);
+			if (minimumScale!="" && maximumScale!="") {
+				minScale = Math.max(minimumScale, Math.min(maximumScale, scaleNeededToFitHeight));
+			}
+			else {
+				if (minimumScale!="") {
+					minScale = Math.max(minimumScale, scaleNeededToFitHeight);
+				}
+				if (maximumScale!="") {
+					minScale = Math.max(minimumScale, Math.min(maximumScale, scaleNeededToFitHeight));
+				}
+			}
+	
+			if (scaleUp && maximumScale=="") {
+				canCenter = false;
+			}
+			else if (scaleNeededToFitWidth>=minScale) {
+				canCenter = true;
+			}
+		}
+		else if (type=="fit") {
+			canCenter = scaleNeededToFitWidth>=scaleNeededToFit;
+		}
+		else {
+			if (scaleUp) {
+				canCenter = false;
+			}
+			else if (scaleNeededToFitWidth>=1) {
+				canCenter = true;
+			}
+		}
+
+		self.horizontalScrollbarsNeeded = canCenter;
+		
+		return canCenter;
+	}
+
+	/**
+	 * Returns true if view can be centered horizontally
+	 * @param {HTMLElement} view view to scale
+	 * @param {String} type type of scaling
+	 * @param {Boolean} scaleUp if scale up enabled 
+	 * @param {Number} scale target scale value 
+	 */
+	self.canCenterVertically = function(view, type, scaleUp, scale, minimumScale, maximumScale) {
+		var scaleNeededToFit = self.getViewFitToViewportScale(view, scaleUp);
+		var scaleNeededToFitWidth = self.getViewFitToViewportWidthScale(view, scaleUp);
+		var scaleNeededToFitHeight = self.getViewFitToViewportHeightScale(view, scaleUp);
+		var canCenter = false;
+		var minScale;
+
+		type = type==null ? "none" : type;
+		scale = scale==null ? 1 : scale;
+		scaleUp = scaleUp == null ? false : scaleUp;
+	
+		if (type=="width") {
+			canCenter = scaleNeededToFitHeight>=scaleNeededToFitWidth;
+		}
+		else if (type=="height") {
+			minScale = Math.max(minimumScale, Math.min(maximumScale, scaleNeededToFit));
+			canCenter = scaleNeededToFitHeight>=minScale;
+		}
+		else if (type=="fit") {
+			canCenter = scaleNeededToFitHeight>=scaleNeededToFit;
+		}
+		else {
+			if (scaleUp) {
+				canCenter = false;
+			}
+			else if (scaleNeededToFitHeight>=1) {
+				canCenter = true;
+			}
+		}
+
+		self.verticalScrollbarsNeeded = canCenter;
+		
+		return canCenter;
+	}
+
+	self.getViewFitToViewportScale = function(view, scaleUp) {
+		var enableScaleUp = scaleUp;
+		var availableWidth = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+		var availableHeight = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
+		var elementWidth = parseFloat(getComputedStyle(view, "style").width);
+		var elementHeight = parseFloat(getComputedStyle(view, "style").height);
+		var newScale = 1;
+
+		// if element is not added to the document computed values are NaN
+		if (isNaN(elementWidth) || isNaN(elementHeight)) {
+			return newScale;
+		}
+
+		availableWidth -= self.horizontalPadding;
+		availableHeight -= self.verticalPadding;
+
+		if (enableScaleUp) {
+			newScale = Math.min(availableHeight/elementHeight, availableWidth/elementWidth);
+		}
+		else if (elementWidth > availableWidth || elementHeight > availableHeight) {
+			newScale = Math.min(availableHeight/elementHeight, availableWidth/elementWidth);
+		}
+		
+		return newScale;
+	}
+
+	self.getViewFitToViewportWidthScale = function(view, scaleUp) {
+		// need to get browser viewport width when element
+		var isParentWindow = view && view.parentNode && view.parentNode===document.body;
+		var enableScaleUp = scaleUp;
+		var availableWidth = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+		var elementWidth = parseFloat(getComputedStyle(view, "style").width);
+		var newScale = 1;
+
+		// if element is not added to the document computed values are NaN
+		if (isNaN(elementWidth)) {
+			return newScale;
+		}
+
+		availableWidth -= self.horizontalPadding;
+
+		if (enableScaleUp) {
+			newScale = availableWidth/elementWidth;
+		}
+		else if (elementWidth > availableWidth) {
+			newScale = availableWidth/elementWidth;
+		}
+		
+		return newScale;
+	}
+
+	self.getViewFitToViewportHeightScale = function(view, scaleUp) {
+		var enableScaleUp = scaleUp;
+		var availableHeight = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
+		var elementHeight = parseFloat(getComputedStyle(view, "style").height);
+		var newScale = 1;
+
+		// if element is not added to the document computed values are NaN
+		if (isNaN(elementHeight)) {
+			return newScale;
+		}
+
+		availableHeight -= self.verticalPadding;
+
+		if (enableScaleUp) {
+			newScale = availableHeight/elementHeight;
+		}
+		else if (elementHeight > availableHeight) {
+			newScale = availableHeight/elementHeight;
+		}
+		
+		return newScale;
+	}
+
+	self.keypressHandler = function(event) {
+		var rightKey = 39;
+		var leftKey = 37;
+		
+		// listen for both events 
+		if (event.type=="keypress") {
+			window.removeEventListener("keyup", self.keypressHandler);
+		}
+		else {
+			window.removeEventListener("keypress", self.keypressHandler);
+		}
+		
+		if (self.showNavigationControls) {
+			if (self.navigationOnKeypress) {
+				if (event.keyCode==rightKey) {
+					self.nextView();
+				}
+				if (event.keyCode==leftKey) {
+					self.previousView();
+				}
+			}
+		}
+		else if (self.navigationOnKeypress) {
+			if (event.keyCode==rightKey) {
+				self.nextView();
+			}
+			if (event.keyCode==leftKey) {
+				self.previousView();
+			}
+		}
+	}
+
+	///////////////////////////////////
+	// GENERAL FUNCTIONS
+	///////////////////////////////////
+
+	self.getViewById = function(id) {
+		id = id ? id.replace("#", "") : "";
+		var view = self.viewIds.indexOf(id)!=-1 && self.getElement(id);
+		return view;
+	}
+
+	self.getViewIds = function() {
+		var viewIds = self.getViewPreferenceValue(document.body, self.prefix + "view-ids");
+		var viewId = null;
+
+		viewIds = viewIds!=null && viewIds!="" ? viewIds.split(",") : [];
+
+		if (viewIds.length==0) {
+			viewId = self.getViewPreferenceValue(document.body, self.prefix + "view-id");
+			viewIds = viewId ? [viewId] : [];
+		}
+
+		return viewIds;
+	}
+
+	self.getInitialViewId = function() {
+		var viewId = self.getViewPreferenceValue(document.body, self.prefix + "view-id");
+		return viewId;
+	}
+
+	self.getApplicationStylesheet = function() {
+		var stylesheetId = self.getViewPreferenceValue(document.body, self.prefix + "stylesheet-id");
+		self.applicationStylesheet = document.getElementById("applicationStylesheet");
+		return self.applicationStylesheet.sheet;
+	}
+
+	self.getVisibleView = function() {
+		var viewIds = self.getViewIds();
+		
+		for (var i=0;i<viewIds.length;i++) {
+			var viewId = viewIds[i].replace(/[\#?\.?](.*)/, "$" + "1");
+			var view = self.getElement(viewId);
+			var postName = "_Class";
+
+			if (view==null && viewId && viewId.lastIndexOf(postName)!=-1) {
+				view = self.getElement(viewId.replace(postName, ""));
+			}
+			
+			if (view) {
+				var display = getComputedStyle(view).display;
+		
+				if (display=="block" || display=="flex") {
+					return view;
+				}
+			}
+		}
+
+		return null;
+	}
+
+	self.getVisibleViews = function() {
+		var viewIds = self.getViewIds();
+		var views = [];
+		
+		for (var i=0;i<viewIds.length;i++) {
+			var viewId = viewIds[i].replace(/[\#?\.?](.*)/, "$" + "1");
+			var view = self.getElement(viewId);
+			var postName = "_Class";
+
+			if (view==null && viewId && viewId.lastIndexOf(postName)!=-1) {
+				view = self.getElement(viewId.replace(postName, ""));
+			}
+			
+			if (view) {
+				var display = getComputedStyle(view).display;
+				
+				if (display=="none") {
+					continue;
+				}
+
+				if (display=="block" || display=="flex") {
+					views.push(view);
+				}
+			}
+		}
+
+		return views;
+	}
+
+	self.getStateNameByViewId = function(id) {
+		var state = self.viewsDictionary[id];
+		return state && state.stateName;
+	}
+
+	self.getMatchingViews = function(ids) {
+		var views = self.addedViews.slice(0);
+		var matchingViews = [];
+
+		if (self.showByMediaQuery) {
+			for (let index = 0; index < views.length; index++) {
+				var viewId = views[index];
+				var state = self.viewsDictionary[viewId];
+				var rule = state && state.rule; 
+				var matchResults = window.matchMedia(rule.conditionText);
+				var view = self.views[viewId];
+				
+				if (matchResults.matches) {
+					if (ids==true) {
+						matchingViews.push(viewId);
+					}
+					else {
+						matchingViews.push(view);
+					}
+				}
+			}
+		}
+
+		return matchingViews;
+	}
+
+	self.ruleMatchesQuery = function(rule) {
+		var result = window.matchMedia(rule.conditionText);
+		return result.matches;
+	}
+
+	self.getViewsByStateName = function(stateName, matchQuery) {
+		var views = self.addedViews.slice(0);
+		var matchingViews = [];
+
+		if (self.showByMediaQuery) {
+
+			// find state name
+			for (let index = 0; index < views.length; index++) {
+				var viewId = views[index];
+				var state = self.viewsDictionary[viewId];
+				var rule = state.rule;
+				var mediaRule = state.mediaRule;
+				var view = self.views[viewId];
+				var viewStateName = self.getStyleRuleValue(mediaRule, self.STATE_NAME, state);
+				var stateFoundAtt = view.getAttribute(self.STATE_NAME)==state;
+				var matchesResults = false;
+				
+				if (viewStateName==stateName) {
+					if (matchQuery) {
+						matchesResults = self.ruleMatchesQuery(rule);
+
+						if (matchesResults) {
+							matchingViews.push(view);
+						}
+					}
+					else {
+						matchingViews.push(view);
+					}
+				}
+			}
+		}
+
+		return matchingViews;
+	}
+
+	self.getInitialView = function() {
+		var viewId = self.getInitialViewId();
+		viewId = viewId.replace(/[\#?\.?](.*)/, "$" + "1");
+		var view = self.getElement(viewId);
+		var postName = "_Class";
+
+		if (view==null && viewId && viewId.lastIndexOf(postName)!=-1) {
+			view = self.getElement(viewId.replace(postName, ""));
+		}
+
+		return view;
+	}
+
+	self.getViewIndex = function(view) {
+		var viewIds = self.getViewIds();
+		var id = view ? view.id : null;
+		var index = id && viewIds ? viewIds.indexOf(id) : -1;
+
+		return index;
+	}
+
+	self.syncronizeViewToURL = function() {
+		var fragment = self.getHashFragment();
+
+		if (self.showByMediaQuery) {
+			var stateName = fragment;
+			
+			if (stateName==null || stateName=="") {
+				var initialView = self.getInitialView();
+				stateName = initialView ? self.getStateNameByViewId(initialView.id) : null;
+			}
+			
+			self.showMediaQueryViewsByState(stateName);
+			return;
+		}
+
+		var view = self.getViewById(fragment);
+		var index = view ? self.getViewIndex(view) : 0;
+		if (index==-1) index = 0;
+		var currentView = self.hideViews(index);
+
+		if (self.supportsPopState && currentView) {
+
+			if (fragment==null) {
+				window.history.replaceState({name:currentView.id}, null, "#"+ currentView.id);
+			}
+			else {
+				window.history.pushState({name:currentView.id}, null, "#"+ currentView.id);
+			}
+		}
+		
+		self.setViewVariables(view);
+		return view;
+	}
+
+	/**
+	 * Set the currentView or currentOverlay properties and set the lastView or lastOverlay properties
+	 */
+	self.setViewVariables = function(view, overlay, parentView) {
+		if (view) {
+			if (self.currentView) {
+				self.lastView = self.currentView;
+			}
+			self.currentView = view;
+		}
+
+		if (overlay) {
+			if (self.currentOverlay) {
+				self.lastOverlay = self.currentOverlay;
+			}
+			self.currentOverlay = overlay;
+		}
+	}
+
+	self.getViewPreferenceBoolean = function(view, property, altValue) {
+		var computedStyle = window.getComputedStyle(view);
+		var value = computedStyle.getPropertyValue(property);
+		var type = typeof value;
+		
+		if (value=="true" || (type=="string" && value.indexOf("true")!=-1)) {
+			return true;
+		}
+		else if (value=="" && arguments.length==3) {
+			return altValue;
+		}
+
+		return false;
+	}
+
+	self.getViewPreferenceValue = function(view, property, defaultValue) {
+		var value = window.getComputedStyle(view).getPropertyValue(property);
+
+		if (value===undefined) {
+			return defaultValue;
+		}
+		
+		value = value.replace(/^[\s\"]*/, "");
+		value = value.replace(/[\s\"]*$/, "");
+		value = value.replace(/^[\s"]*(.*?)[\s"]*$/, function (match, capture) { 
+			return capture;
+		});
+
+		return value;
+	}
+
+	self.getStyleRuleValue = function(cssRule, property) {
+		var value = cssRule ? cssRule.style.getPropertyValue(property) : null;
+
+		if (value===undefined) {
+			return null;
+		}
+		
+		value = value.replace(/^[\s\"]*/, "");
+		value = value.replace(/[\s\"]*$/, "");
+		value = value.replace(/^[\s"]*(.*?)[\s"]*$/, function (match, capture) { 
+			return capture;
+		});
+
+		return value;
+	}
+
+	/**
+	 * Get the first defined value of property. Returns empty string if not defined
+	 * @param {String} id id of element
+	 * @param {String} property 
+	 */
+	self.getCSSPropertyValueForElement = function(id, property) {
+		var styleSheets = document.styleSheets;
+		var numOfStylesheets = styleSheets.length;
+		var values = [];
+		var selectorIDText = "#" + id;
+		var selectorClassText = "." + id + "_Class";
+		var value;
+
+		for(var i=0;i<numOfStylesheets;i++) {
+			var styleSheet = styleSheets[i];
+			var cssRules = self.getStylesheetRules(styleSheet);
+			var numOfCSSRules = cssRules.length;
+			var cssRule;
+			
+			for (var j=0;j<numOfCSSRules;j++) {
+				cssRule = cssRules[j];
+				
+				if (cssRule.media) {
+					var mediaRules = cssRule.cssRules;
+					var numOfMediaRules = mediaRules ? mediaRules.length : 0;
+					
+					for(var k=0;k<numOfMediaRules;k++) {
+						var mediaRule = mediaRules[k];
+						
+						if (mediaRule.selectorText==selectorIDText || mediaRule.selectorText==selectorClassText) {
+							
+							if (mediaRule.style && mediaRule.style.getPropertyValue(property)!="") {
+								value = mediaRule.style.getPropertyValue(property);
+								values.push(value);
+							}
+						}
+					}
+				}
+				else {
+
+					if (cssRule.selectorText==selectorIDText || cssRule.selectorText==selectorClassText) {
+						if (cssRule.style && cssRule.style.getPropertyValue(property)!="") {
+							value = cssRule.style.getPropertyValue(property);
+							values.push(value);
+						}
+					}
+				}
+			}
+		}
+
+		return values.pop();
+	}
+
+	self.getIsStyleDefined = function(id, property) {
+		var value = self.getCSSPropertyValueForElement(id, property);
+		return value!==undefined && value!="";
+	}
+
+	self.collectViews = function() {
+		var viewIds = self.getViewIds();
+
+		for (let index = 0; index < viewIds.length; index++) {
+			const id = viewIds[index];
+			const view = self.getElement(id);
+			self.views[id] = view;
+		}
+		
+		self.viewIds = viewIds;
+	}
+
+	self.collectOverlays = function() {
+		var viewIds = self.getViewIds();
+		var ids = [];
+
+		for (let index = 0; index < viewIds.length; index++) {
+			const id = viewIds[index];
+			const view = self.getViewById(id);
+			const isOverlay = view && self.isOverlay(view);
+			
+			if (isOverlay) {
+				ids.push(id);
+				self.overlays[id] = view;
+			}
+		}
+		
+		self.overlayIds = ids;
+	}
+
+	self.collectMediaQueries = function() {
+		var viewIds = self.getViewIds();
+		var styleSheet = self.getApplicationStylesheet();
+		var cssRules = self.getStylesheetRules(styleSheet);
+		var numOfCSSRules = cssRules ? cssRules.length : 0;
+		var cssRule;
+		var id = viewIds.length ? viewIds[0]: ""; // single view
+		var selectorIDText = "#" + id;
+		var selectorClassText = "." + id + "_Class";
+		var viewsNotFound = viewIds.slice();
+		var viewsFound = [];
+		var selectorText = null;
+		var property = self.prefix + "view-id";
+		var stateName = self.prefix + "state";
+		var stateValue;
+		
+		for (var j=0;j<numOfCSSRules;j++) {
+			cssRule = cssRules[j];
+			
+			if (cssRule.media) {
+				var mediaRules = cssRule.cssRules;
+				var numOfMediaRules = mediaRules ? mediaRules.length : 0;
+				var mediaViewInfoFound = false;
+				var mediaId = null;
+				
+				for(var k=0;k<numOfMediaRules;k++) {
+					var mediaRule = mediaRules[k];
+
+					selectorText = mediaRule.selectorText;
+					
+					if (selectorText==".mediaViewInfo" && mediaViewInfoFound==false) {
+
+						mediaId = self.getStyleRuleValue(mediaRule, property);
+						stateValue = self.getStyleRuleValue(mediaRule, stateName);
+
+						selectorIDText = "#" + mediaId;
+						selectorClassText = "." + mediaId + "_Class";
+						
+						// prevent duplicates from load and domcontentloaded events
+						if (self.addedViews.indexOf(mediaId)==-1) {
+							self.addView(mediaId, cssRule, mediaRule, stateValue);
+						}
+
+						viewsFound.push(mediaId);
+
+						if (viewsNotFound.indexOf(mediaId)!=-1) {
+							viewsNotFound.splice(viewsNotFound.indexOf(mediaId));
+						}
+
+						mediaViewInfoFound = true;
+					}
+
+					if (selectorIDText==selectorText || selectorClassText==selectorText) {
+						var styleObject = self.viewsDictionary[mediaId];
+						if (styleObject) {
+							styleObject.styleDeclaration = mediaRule;
+						}
+						break;
+					}
+				}
+			}
+			else {
+				selectorText = cssRule.selectorText;
+				
+				if (selectorText==null) continue;
+
+				selectorText = selectorText.replace(/[#|\s|*]?/g, "");
+
+				if (viewIds.indexOf(selectorText)!=-1) {
+					self.addView(selectorText, cssRule, null, stateValue);
+
+					if (viewsNotFound.indexOf(selectorText)!=-1) {
+						viewsNotFound.splice(viewsNotFound.indexOf(selectorText));
+					}
+
+					break;
+				}
+			}
+		}
+
+		if (viewsNotFound.length) {
+			console.log("Could not find the following views:" + viewsNotFound.join(",") + "");
+			console.log("Views found:" + viewsFound.join(",") + "");
+		}
+	}
+
+	/**
+	 * Adds a view. A view object contains the id of the view and the style rule
+	 * Use enableMediaQuery(rule) to enable
+	 * An array of view names are in self.addedViews array
+	 */
+	self.addView = function(viewId, cssRule, mediaRule, stateName) {
+		var state = {name:viewId, rule:cssRule, id:viewId, mediaRule:mediaRule, stateName:stateName};
+		self.addedViews.push(viewId);
+		self.viewsDictionary[viewId] = state;
+		self.mediaQueryDictionary[viewId] = cssRule;
+	}
+
+	self.hasView = function(name) {
+
+		if (self.addedViews.indexOf(name)!=-1) {
+			return true;
+		}
+		return false;
+	}
+
+	/**
+	 * Go to view by id. Views are added in addView()
+	 * @param {String} id id of view in current
+	 * @param {Boolean} maintainPreviousState if true then do not hide other views
+	 * @param {String} parent id of parent view
+	 */
+	self.goToView = function(id, maintainPreviousState, parent) {
+		var state = self.viewsDictionary[id];
+
+		if (state) {
+			if (maintainPreviousState==false || maintainPreviousState==null) {
+				self.hideViews();
+			}
+			self.enableMediaQuery(state.rule);
+			self.updateViewLabel();
+			self.updateURL();
+		}
+		else {
+			var event = new Event(self.STATE_NOT_FOUND);
+			self.stateName = id;
+			window.dispatchEvent(event);
+		}
+	}
+
+	/**
+	 * Go to the view in the event targets CSS variable
+	 */
+	self.goToTargetView = function(event) {
+		var button = event.currentTarget;
+		var buttonComputedStyles = getComputedStyle(button);
+		var actionTargetValue = buttonComputedStyles.getPropertyValue(self.prefix+"action-target").trim();
+		var animation = buttonComputedStyles.getPropertyValue(self.prefix+"animation").trim();
+		var targetType = buttonComputedStyles.getPropertyValue(self.prefix+"action-type").trim();
+		var targetView = self.application ? null : self.getElement(actionTargetValue);
+		var targetState = targetView ? self.getStateNameByViewId(targetView.id) : null;
+		var actionTargetStyles = targetView ? targetView.style : null;
+		var state = self.viewsDictionary[actionTargetValue];
+		
+		// navigate to page
+		if (self.application==false || targetType=="page") {
+			document.location.href = "./" + actionTargetValue;
+			return;
+		}
+
+		// if view is found
+		if (targetView) {
+
+			if (self.currentOverlay) {
+				self.removeOverlay(false);
+			}
+
+			if (self.showByMediaQuery) {
+				var stateName = targetState;
+				
+				if (stateName==null || stateName=="") {
+					var initialView = self.getInitialView();
+					stateName = initialView ? self.getStateNameByViewId(initialView.id) : null;
+				}
+				self.showMediaQueryViewsByState(stateName, event);
+				return;
+			}
+
+			// add animation set in event target style declaration
+			if (animation && self.supportAnimations) {
+				self.crossFade(self.currentView, targetView, false, animation);
+			}
+			else {
+				self.setViewVariables(self.currentView);
+				self.hideViews();
+				self.enableMediaQuery(state.rule);
+				self.scaleViewIfNeeded(targetView);
+				self.centerView(targetView);
+				self.updateViewLabel();
+				self.updateURL();
+			}
+		}
+		else {
+			var stateEvent = new Event(self.STATE_NOT_FOUND);
+			self.stateName = name;
+			window.dispatchEvent(stateEvent);
+		}
+
+		event.stopImmediatePropagation();
+	}
+
+	/**
+	 * Cross fade between views
+	 **/
+	self.crossFade = function(from, to, update, animation) {
+		var targetIndex = to.parentNode
+		var fromIndex = Array.prototype.slice.call(from.parentElement.children).indexOf(from);
+		var toIndex = Array.prototype.slice.call(to.parentElement.children).indexOf(to);
+
+		if (from.parentNode==to.parentNode) {
+			var reverse = self.getReverseAnimation(animation);
+			var duration = self.getAnimationDuration(animation, true);
+
+			// if target view is above (higher index)
+			// then fade in target view 
+			// and after fade in then hide previous view instantly
+			if (fromIndex<toIndex) {
+				self.setElementAnimation(from, null);
+				self.setElementAnimation(to, null);
+				self.showViewByMediaQuery(to);
+				self.fadeIn(to, update, animation);
+
+				setTimeout(function() {
+					self.setElementAnimation(to, null);
+					self.setElementAnimation(from, null);
+					self.hideView(from);
+					self.updateURL();
+					self.setViewVariables(to);
+					self.updateViewLabel();
+				}, duration)
+			}
+			// if target view is on bottom
+			// then show target view instantly 
+			// and fade out current view
+			else if (fromIndex>toIndex) {
+				self.setElementAnimation(to, null);
+				self.setElementAnimation(from, null);
+				self.showViewByMediaQuery(to);
+				self.fadeOut(from, update, reverse);
+
+				setTimeout(function() {
+					self.setElementAnimation(to, null);
+					self.setElementAnimation(from, null);
+					self.hideView(from);
+					self.updateURL();
+					self.setViewVariables(to);
+				}, duration)
+			}
+		}
+	}
+
+	self.fadeIn = function(element, update, animation) {
+		self.showViewByMediaQuery(element);
+
+		if (update) {
+			self.updateURL(element);
+
+			element.addEventListener("animationend", function(event) {
+				element.style.animation = null;
+				self.setViewVariables(element);
+				self.updateViewLabel();
+				element.removeEventListener("animationend", arguments.callee);
+			});
+		}
+
+		self.setElementAnimation(element, null);
+		
+		element.style.animation = animation;
+	}
+
+	self.fadeOutCurrentView = function(animation, update) {
+		if (self.currentView) {
+			self.fadeOut(self.currentView, update, animation);
+		}
+		if (self.currentOverlay) {
+			self.fadeOut(self.currentOverlay, update, animation);
+		}
+	}
+
+	self.fadeOut = function(element, update, animation) {
+		if (update) {
+			element.addEventListener("animationend", function(event) {
+				element.style.animation = null;
+				self.hideView(element);
+				element.removeEventListener("animationend", arguments.callee);
+			});
+		}
+
+		element.style.animationPlayState = "paused";
+		element.style.animation = animation;
+		element.style.animationPlayState = "running";
+	}
+
+	self.getReverseAnimation = function(animation) {
+		if (animation && animation.indexOf("reverse")==-1) {
+			animation += " reverse";
+		}
+
+		return animation;
+	}
+
+	/**
+	 * Get duration in animation string
+	 * @param {String} animation animation value
+	 * @param {Boolean} inMilliseconds length in milliseconds if true
+	 */
+	self.getAnimationDuration = function(animation, inMilliseconds) {
+		var duration = 0;
+		var expression = /.+(\d\.\d)s.+/;
+
+		if (animation && animation.match(expression)) {
+			duration = parseFloat(animation.replace(expression, "$" + "1"));
+			if (duration && inMilliseconds) duration = duration * 1000;
+		}
+
+		return duration;
+	}
+
+	self.setElementAnimation = function(element, animation, priority) {
+		element.style.setProperty("animation", animation, "important");
+	}
+
+	self.getElement = function(id) {
+		var elementId = id ? id.trim() : id;
+		var element = elementId ? document.getElementById(elementId) : null;
+
+		return element;
+	}
+
+	self.getElementByClass = function(className) {
+		className = className ? className.trim() : className;
+		var elements = document.getElementsByClassName(className);
+
+		return elements.length ? elements[0] : null;
+	}
+
+	self.resizeHandler = function(event) {
+		
+		if (self.showByMediaQuery) {
+			if (self.enableDeepLinking) {
+				var stateName = self.getHashFragment();
+
+				if (stateName==null || stateName=="") {
+					var initialView = self.getInitialView();
+					stateName = initialView ? self.getStateNameByViewId(initialView.id) : null;
+				}
+				self.showMediaQueryViewsByState(stateName, event);
+			}
+		}
+		else {
+			var visibleViews = self.getVisibleViews();
+
+			for (let index = 0; index < visibleViews.length; index++) {	
+				var view = visibleViews[index];
+				self.scaleViewIfNeeded(view);
+			}
+		}
+
+		window.dispatchEvent(new Event(self.APPLICATION_RESIZE));
+	}
+
+	self.scaleViewIfNeeded = function(view) {
+
+		if (self.scaleViewsOnResize) {
+			if (view==null) {
+				view = self.getVisibleView();
+			}
+
+			var isViewScaled = view.getAttributeNS(null, self.SIZE_STATE_NAME)=="false" ? false : true;
+
+			if (isViewScaled) {
+				self.scaleViewToFit(view, true);
+			}
+			else {
+				self.scaleViewToActualSize(view);
+			}
+		}
+		else if (view) {
+			self.centerView(view);
+		}
+	}
+
+	self.centerView = function(view) {
+
+		if (self.scaleViewsToFit) {
+			self.scaleViewToFit(view, true);
+		}
+		else {
+			self.scaleViewToActualSize(view);  // for centering support for now
+		}
+	}
+
+	self.preventDoubleClick = function(event) {
+		event.stopImmediatePropagation();
+	}
+
+	self.getHashFragment = function() {
+		var value = window.location.hash ? window.location.hash.replace("#", "") : "";
+		return value;
+	}
+
+	self.showBlockElement = function(view) {
+		view.style.display = "block";
+	}
+
+	self.hideElement = function(view) {
+		view.style.display = "none";
+	}
+
+	self.showStateFunction = null;
+
+	self.showMediaQueryViewsByState = function(state, event) {
+		// browser will hide and show by media query (small, medium, large)
+		// but if multiple views exists at same size user may want specific view
+		// if showStateFunction is defined that is called with state fragment and user can show or hide each media matching view by returning true or false
+		// if showStateFunction is not defined and state is defined and view has a defined state that matches then show that and hide other matching views
+		// if no state is defined show view 
+		// an viewChanging event is dispatched before views are shown or hidden that can be prevented 
+
+		// get all matched queries
+		// if state name is specified then show that view and hide other views
+		// if no state name is defined then show
+		var matchedViews = self.getMatchingViews();
+		var matchMediaQuery = true;
+		var foundViews = self.getViewsByStateName(state, matchMediaQuery);
+		var showViews = [];
+		var hideViews = [];
+
+		// loop views that match media query 
+		for (let index = 0; index < matchedViews.length; index++) {
+			var view = matchedViews[index];
+			
+			// let user determine visible view
+			if (self.showStateFunction!=null) {
+				if (self.showStateFunction(view, state)) {
+					showViews.push(view);
+				}
+				else {
+					hideViews.push(view);
+				}
+			}
+			// state was defined so check if view matches state
+			else if (foundViews.length) {
+
+				if (foundViews.indexOf(view)!=-1) {
+					showViews.push(view);
+				}
+				else {
+					hideViews.push(view);
+				}
+			}
+			// if no state names are defined show view (define unused state name to exclude)
+			else if (state==null || state=="") {
+				showViews.push(view);
+			}
+		}
+
+		if (showViews.length) {
+			var viewChangingEvent = new Event(self.VIEW_CHANGING);
+			viewChangingEvent.showViews = showViews;
+			viewChangingEvent.hideViews = hideViews;
+			window.dispatchEvent(viewChangingEvent);
+
+			if (viewChangingEvent.defaultPrevented==false) {
+				for (var index = 0; index < hideViews.length; index++) {
+					var view = hideViews[index];
+
+					if (self.isOverlay(view)) {
+						self.removeOverlay(view);
+					}
+					else {
+						self.hideElement(view);
+					}
+				}
+
+				for (var index = 0; index < showViews.length; index++) {
+					var view = showViews[index];
+
+					if (index==showViews.length-1) {
+						self.clearDisplay(view);
+						self.setViewOptions(view);
+						self.setViewVariables(view);
+						self.centerView(view);
+						self.updateURLState(view, state);
+					}
+				}
+			}
+
+			var viewChangeEvent = new Event(self.VIEW_CHANGE);
+			viewChangeEvent.showViews = showViews;
+			viewChangeEvent.hideViews = hideViews;
+			window.dispatchEvent(viewChangeEvent);
+		}
+		
+	}
+
+	self.clearDisplay = function(view) {
+		view.style.setProperty("display", null);
+	}
+
+	self.hashChangeHandler = function(event) {
+		var fragment = self.getHashFragment();
+		var view = self.getViewById(fragment);
+
+		if (self.showByMediaQuery) {
+			var stateName = fragment;
+
+			if (stateName==null || stateName=="") {
+				var initialView = self.getInitialView();
+				stateName = initialView ? self.getStateNameByViewId(initialView.id) : null;
+			}
+			self.showMediaQueryViewsByState(stateName);
+		}
+		else {
+			if (view) {
+				self.hideViews();
+				self.showView(view);
+				self.setViewVariables(view);
+				self.updateViewLabel();
+				
+				window.dispatchEvent(new Event(self.VIEW_CHANGE));
+			}
+			else {
+				window.dispatchEvent(new Event(self.VIEW_NOT_FOUND));
+			}
+		}
+	}
+
+	self.popStateHandler = function(event) {
+		var state = event.state;
+		var fragment = state ? state.name : window.location.hash;
+		var view = self.getViewById(fragment);
+
+		if (view) {
+			self.hideViews();
+			self.showView(view);
+			self.updateViewLabel();
+		}
+		else {
+			window.dispatchEvent(new Event(self.VIEW_NOT_FOUND));
+		}
+	}
+
+	self.doubleClickHandler = function(event) {
+		var view = self.getVisibleView();
+		var scaleValue = view ? self.getViewScaleValue(view) : 1;
+		var scaleNeededToFit = view ? self.getViewFitToViewportScale(view) : 1;
+		var scaleNeededToFitWidth = view ? self.getViewFitToViewportWidthScale(view) : 1;
+		var scaleNeededToFitHeight = view ? self.getViewFitToViewportHeightScale(view) : 1;
+		var scaleToFitType = self.scaleToFitType;
+
+		// Three scenarios
+		// - scale to fit on double click
+		// - set scale to actual size on double click
+		// - switch between scale to fit and actual page size
+
+		if (scaleToFitType=="width") {
+			scaleNeededToFit = scaleNeededToFitWidth;
+		}
+		else if (scaleToFitType=="height") {
+			scaleNeededToFit = scaleNeededToFitHeight;
+		}
+
+		// if scale and actual size enabled then switch between
+		if (self.scaleToFitOnDoubleClick && self.actualSizeOnDoubleClick) {
+			var isViewScaled = view.getAttributeNS(null, self.SIZE_STATE_NAME);
+			var isScaled = false;
+			
+			// if scale is not 1 then view needs scaling
+			if (scaleNeededToFit!=1) {
+
+				// if current scale is at 1 it is at actual size
+				// scale it to fit
+				if (scaleValue==1) {
+					self.scaleViewToFit(view);
+					isScaled = true;
+				}
+				else {
+					// scale is not at 1 so switch to actual size
+					self.scaleViewToActualSize(view);
+					isScaled = false;
+				}
+			}
+			else {
+				// view is smaller than viewport 
+				// so scale to fit() is scale actual size
+				// actual size and scaled size are the same
+				// but call scale to fit to retain centering
+				self.scaleViewToFit(view);
+				isScaled = false;
+			}
+			
+			view.setAttributeNS(null, self.SIZE_STATE_NAME, isScaled+"");
+			isViewScaled = view.getAttributeNS(null, self.SIZE_STATE_NAME);
+		}
+		else if (self.scaleToFitOnDoubleClick) {
+			self.scaleViewToFit(view);
+		}
+		else if (self.actualSizeOnDoubleClick) {
+			self.scaleViewToActualSize(view);
+		}
+
+	}
+
+	self.scaleViewToFit = function(view) {
+		return self.setViewScaleValue(view, true);
+	}
+
+	self.scaleViewToActualSize = function(view) {
+		self.setViewScaleValue(view, false, 1);
+	}
+
+	self.onloadHandler = function(event) {
+		self.initialize();
+	}
+
+	self.setElementHTML = function(id, value) {
+		var element = self.getElement(id);
+		element.innerHTML = value;
+	}
+
+	self.getStackArray = function(error) {
+		var value = "";
+		
+		if (error==null) {
+		  try {
+			 error = new Error("Stack");
+		  }
+		  catch (e) {
+			 
+		  }
+		}
+		
+		if ("stack" in error) {
+		  value = error.stack;
+		  var methods = value.split(/\n/g);
+	 
+		  var newArray = methods ? methods.map(function (value, index, array) {
+			 value = value.replace(/\@.*/,"");
+			 return value;
+		  }) : null;
+	 
+		  if (newArray && newArray[0].includes("getStackTrace")) {
+			 newArray.shift();
+		  }
+		  if (newArray && newArray[0].includes("getStackArray")) {
+			 newArray.shift();
+		  }
+		  if (newArray && newArray[0]=="") {
+			 newArray.shift();
+		  }
+	 
+			return newArray;
+		}
+		
+		return null;
+	}
+
+	self.log = function(value) {
+		console.log.apply(this, [value]);
+	}
+	
+	// initialize on load
+	// sometimes the body size is 0 so we call this now and again later
+	window.addEventListener("load", self.onloadHandler);
+	window.document.addEventListener("DOMContentLoaded", self.onloadHandler);
+}
+
+window.application = new Application();
+</script>
+</head>
+<body>
+<div id="Text-Classification">
+	<svg class="background">
+		<rect id="background" rx="0" ry="0" x="0" y="0" width="1920" height="632">
+		</rect>
+	</svg>
+	<div id="navi">
+		<div id="head_navi_logo">
+			<div id="home">
+				<svg class="_53" viewBox="261.129 306.617 77.906 27.372">
+					<path id="_53" d="M 261.1290283203125 333.9893188476562 L 300.4328308105469 306.6170043945312 L 339.0347900390625 333.9893188476562 L 326.8693237304688 333.9893188476562 L 300.0819091796875 316.208984375 L 274.2302856445312 333.9893188476562 L 261.1290283203125 333.9893188476562 Z">
+					</path>
+				</svg>
+				<svg class="_54" viewBox="338.347 336.485 7.019 28.99">
+					<path id="_54" d="M 345.3651123046875 341.1434936523438 L 345.3651123046875 365.4744262695312 L 338.3465576171875 361.4972534179688 L 338.3465576171875 336.4848937988281">
+					</path>
+				</svg>
+				<svg class="_55" viewBox="331.886 311.232 6.24 11.2">
+					<path id="_55" d="M 338.1256408691406 322.4320678710938 L 338.1256408691406 311.2315979003906 L 331.8861083984375 311.2315979003906 L 331.8861083984375 318.0076904296875">
+					</path>
+				</svg>
+				<svg class="_56" viewBox="259.916 365.564 89.911 17.373">
+					<path id="_56" d="M 259.9159851074219 379.7839965820312 C 264.6605834960938 375.1131591796875 274.3649291992188 367.1198425292969 287.9485168457031 365.7677307128906 C 299.6993103027344 364.59814453125 310.3679809570312 368.7959289550781 312.729248046875 369.7693176269531 C 322.3880004882812 373.752685546875 323.948486328125 377.7679748535156 331.9592895507812 378.2424926757812 C 338.6217651367188 378.6364440917969 345.618896484375 376.3557739257812 348.6387329101562 373.3367004394531 C 352.9833068847656 368.9913940429688 344.0135498046875 378.5223693847656 344.0135498046875 378.5223693847656 C 344.0135498046875 378.5223693847656 334.6536560058594 384.4091796875 326.5789489746094 382.5870971679688 C 318.5035095214844 380.7650146484375 311.6356811523438 375.1109008789062 307.9914855957031 374.2941589355469 C 307.9914855957031 374.2941589355469 296.9616088867188 371.3320922851562 286.5461730957031 373.3367004394531 C 284.9606018066406 373.6416625976562 283.142333984375 374.0538330078125 283.142333984375 374.0538330078125 C 281.9331665039062 374.328369140625 281.0343017578125 374.5527038574219 280.7255249023438 374.6294860839844 C 278.5969543457031 375.1603393554688 270.7146911621094 377.1109313964844 259.9159851074219 379.7839965820312 Z">
+					</path>
+				</svg>
+				<svg class="_57" viewBox="278.357 335.628 7.72 25.664">
+					<path id="_57" d="M 278.3568420410156 340.9383544921875 L 278.3568420410156 361.2920837402344 L 286.0772094726562 356.8470153808594 L 286.0772094726562 335.6283874511719">
+					</path>
+				</svg>
+				<svg class="_53_t">
+					<rect id="_53_t" rx="0" ry="0" x="0" y="0" width="11.131" height="12.324">
+					</rect>
+				</svg>
+				<div id="Home_u">
+					<span>Home</span>
+				</div>
+			</div>
+			<div id="info">
+				<svg class="_23">
+					<ellipse id="_23" rx="6.975595474243164" ry="6.975595474243164" cx="6.975595474243164" cy="6.975595474243164">
+					</ellipse>
+				</svg>
+				<svg class="_59" viewBox="208.33 296.496 26.508 43.89">
+					<path id="_59" d="M 208.3299865722656 296.4960021972656 L 229.9544372558594 296.4960021972656 L 229.9544372558594 329.5118103027344 L 234.8376159667969 329.5118103027344 C 234.1100463867188 333.0818176269531 233.3831176757812 336.6517944335938 232.6562194824219 340.2217712402344 L 212.2872314453125 340.3855285644531 C 210.9685974121094 336.9344177246094 209.6492919921875 333.4839782714844 208.3299865722656 330.0328674316406 L 214.0854797363281 330.0328674316406 L 214.0854797363281 307.0959167480469 L 208.3299865722656 307.0959167480469 L 208.3299865722656 296.4960021972656 Z">
+					</path>
+				</svg>
+				<div id="Info_y">
+					<span>Info</span>
+				</div>
+			</div>
+			<div id="About_us">
+				<svg class="_24">
+					<ellipse id="_24" rx="12.200071334838867" ry="11.8514986038208" cx="12.200071334838867" cy="11.8514986038208">
+					</ellipse>
+				</svg>
+				<svg class="_25">
+					<ellipse id="_25" rx="11.8514986038208" ry="12.200071334838867" cx="11.8514986038208" cy="12.200071334838867">
+					</ellipse>
+				</svg>
+				<svg class="_60" viewBox="1680.243 621.217 27.58 18.635">
+					<path id="_60" d="M 1683.210571289062 621.217041015625 C 1683.210571289062 621.217041015625 1687.559936523438 624.2723999023438 1689.514282226562 624.2926635742188 C 1691.468505859375 624.31298828125 1696.141479492188 624.439208984375 1697.3330078125 623.5999145507812 C 1698.5244140625 622.760498046875 1699.43701171875 622.7120971679688 1700.10107421875 621.9130859375 C 1700.76513671875 621.1141357421875 1701.79150390625 621.8314208984375 1703.588134765625 623.5999145507812 C 1705.384643554688 625.368408203125 1707.211181640625 627.4969482421875 1707.25927734375 629.4541625976562 C 1707.307495117188 631.4114379882812 1708.778686523438 635.1167602539062 1706.762451171875 636.3359985351562 C 1704.746337890625 637.5552368164062 1702.948364257812 639.0524291992188 1701.057495117188 639.2642211914062 C 1699.166625976562 639.4760131835938 1695.288452148438 639.852294921875 1695.288452148438 639.852294921875 L 1688.01806640625 639.852294921875 L 1680.24267578125 638.250732421875 C 1680.24267578125 638.250732421875 1681.722778320312 637.4697265625 1682.587280273438 634.278564453125 C 1683.451782226562 631.0874633789062 1683.571411132812 630.4039916992188 1683.210571289062 628.1583251953125 C 1682.849975585938 625.9127807617188 1681.00537109375 623.1102294921875 1681.00537109375 623.1102294921875 L 1683.210571289062 621.217041015625 Z">
+					</path>
+				</svg>
+				<svg class="_61" viewBox="1574.347 699.347 31.82 18.627">
+					<path id="_61" d="M 1581.631225585938 699.3486328125 C 1581.631225585938 699.3486328125 1585.733276367188 702.2735595703125 1588.685913085938 702.0827026367188 C 1591.638671875 701.891845703125 1594.092529296875 702.0982055664062 1596.121826171875 701.118896484375 C 1598.151000976562 700.1395263671875 1598.962646484375 699.4276123046875 1598.966796875 699.3486328125 C 1598.971069335938 699.2696533203125 1603.052368164062 701.7890014648438 1603.506469726562 702.8328857421875 C 1603.96044921875 703.8768920898438 1606.244384765625 706.8535766601562 1606.165771484375 709.3734130859375 C 1606.087036132812 711.8933715820312 1605.850463867188 713.2782592773438 1605.850463867188 713.2782592773438 C 1605.850463867188 713.2782592773438 1604.71826171875 715.7601928710938 1602.87890625 716.2445068359375 C 1601.039428710938 716.728759765625 1595.170288085938 718.0078735351562 1592.7421875 717.9732055664062 C 1590.314208984375 717.9384155273438 1582.605834960938 717.8277587890625 1581.631225585938 717.2351684570312 C 1580.656616210938 716.6426391601562 1578.195678710938 716.4706420898438 1576.980590820312 715.7093505859375 C 1575.765625 714.947998046875 1574.23486328125 713.3662109375 1574.35400390625 712.9002075195312 C 1574.473022460938 712.4341430664062 1574.457885742188 709.3626708984375 1574.732788085938 708.248046875 C 1575.007568359375 707.133544921875 1575.73193359375 704.102783203125 1576.980590820312 702.8328857421875 C 1578.229248046875 701.5631103515625 1581.631225585938 699.3486328125 1581.631225585938 699.3486328125 Z">
+					</path>
+				</svg>
+				<div id="About_Us_">
+					<span>About Us</span><br>
+				</div>
+			</div>
+			<div id="Navi_">
+				<svg class="TopBar" viewBox="3978.551 175.601 1920.061 96.041">
+					<path id="TopBar" d="M 3978.550537109375 175.6013336181641 L 5898.611328125 175.6013336181641 L 5898.611328125 271.6426391601562 C 5898.611328125 271.6426391601562 5429.451171875 266.82568359375 4949.435546875 266.82568359375 C 4469.4208984375 266.82568359375 3978.550537109375 271.6426391601562 3978.550537109375 271.6426391601562 L 3978.550537109375 175.6013336181641 Z">
+					</path>
+				</svg>
+			</div>
+		</div>
+		<div id="T_e_x_t___C_l_a_s_s_i_f_i_c_a_">
+			<span>T e x t   C l a s s i f i c a t i o n</span>
+		</div>
+		<div id="A_Demonstrator_for_AI_Procedur">
+			<span>A Demonstrator for AI Procedures for Document Classification</span>
+		</div>
+	</div>
+	<div id="dropfile">
+		<svg class="_56_ba">
+			<rect id="_56_ba" rx="0" ry="0" x="0" y="0" width="928" height="513">
+			</rect>
+		</svg>
+		<svg class="_62" viewBox="11.504 -55.391 87.081 59.279">
+			<path id="_62" d="M 67.55179595947266 -55.3909912109375 L 98.58503723144531 -28.99234008789062 L 67.55179595947266 -3.6517333984375 L 67.55179595947266 -17.84982299804688 C 67.55179595947266 -17.84982299804688 47.78436660766602 -16.999755859375 36.8245964050293 -12.39947509765625 C 25.86483001708984 -7.7991943359375 16.40008926391602 0.548614501953125 12.93380641937256 3.492034912109375 C 9.467524528503418 6.435455322265625 12.92235660552979 -7.833038330078125 16.71603775024414 -12.39947509765625 C 20.50971794128418 -16.96591186523438 25.16424369812012 -26.93887329101562 36.8245964050293 -31.26406860351562 C 48.48495483398438 -35.58926391601562 61.35990905761719 -39.58059692382812 64.45986938476562 -39.08120727539062 C 67.55982971191406 -38.58181762695312 67.55179595947266 -55.3909912109375 67.55179595947266 -55.3909912109375 Z">
+			</path>
+		</svg>
+		<div id="Drop_a_PDF_file_or_just_some_t">
+			<span>Drop a PDF file or just some texts here.</span>
+		</div>
+		<svg class="_1" viewBox="0 0 1 510">
+			<path id="_1" d="M 0 0 L 0 510">
+			</path>
+		</svg>
+		<div id="trash">
+			<div id="_2">
+				<svg class="_63" viewBox="0 0 24.429 28.338">
+					<path id="_63" d="M 24.42932319641113 4.416313648223877 C 24.4268741607666 3.604299545288086 23.76543617248535 2.946643590927124 22.94875717163086 2.944209098815918 L 16.28621292114258 2.944209098815918 L 16.28621292114258 1.840131044387817 C 16.28501129150391 0.8243399262428284 15.4571361541748 0.001197775476612151 14.43550968170166 0 L 9.993812561035156 0 C 8.972186088562012 0.001197775476612151 8.144312858581543 0.8243399262428284 8.143109321594238 1.840131044387817 L 8.143109321594238 2.944209098815918 L 1.480565071105957 2.944209098815918 C 0.6638839840888977 2.946643590927124 0.002448178362101316 3.604299545288086 0 4.416313648223877 L 0 6.624470233917236 L 1.498712778091431 6.624470233917236 L 2.520302534103394 26.59135055541992 C 2.570353746414185 27.5696964263916 3.382449865341187 28.33750915527344 4.367666721343994 28.33801460266113 L 20.06165313720703 28.33801460266113 C 21.04714584350586 28.33789825439453 21.85970878601074 27.56996917724609 21.90975952148438 26.59135055541992 L 22.93060684204102 6.624470233917236 L 24.42932319641113 6.624470233917236 L 24.42932319641113 4.416313648223877 Z M 8.883389472961426 1.840131044387817 C 8.883389472961426 1.230347275733948 9.380524635314941 0.7360524535179138 9.993812561035156 0.7360524535179138 L 14.43550968170166 0.7360524535179138 C 15.04879760742188 0.7360524535179138 15.54593181610107 1.230347275733948 15.54593181610107 1.840131044387817 L 15.54593181610107 2.944209098815918 L 8.883389472961426 2.944209098815918 L 8.883389472961426 1.840131044387817 Z M 21.16986274719238 26.55383110046387 C 21.13990592956543 27.14077949523926 20.65271377563477 27.60157585144043 20.06165313720703 27.60196495056152 L 4.367666721343994 27.60196495056152 C 3.775712966918945 27.60273361206055 3.287242889404297 27.14162635803223 3.257242441177368 26.55383110046387 L 2.240082979202271 6.624470233917236 L 22.19071578979492 6.624470233917236 L 21.16986274719238 26.55383110046387 Z M 23.68904113769531 5.88841724395752 L 0.7402822971343994 5.88841724395752 L 0.7402822971343994 4.416313648223877 C 0.7402822971343994 4.009806156158447 1.071719408035278 3.680262088775635 1.480565071105957 3.680262088775635 L 22.94875717163086 3.680262088775635 C 23.35760307312012 3.680262088775635 23.68904113769531 4.009806156158447 23.68904113769531 4.416313648223877 L 23.68904113769531 5.88841724395752 Z">
+					</path>
+				</svg>
+			</div>
+			<div id="_3">
+				<svg class="_64" viewBox="0 0 1.466 15.635">
+					<path id="_64" d="M 1.099084258079529 15.63479995727539 L 1.117385387420654 15.63479995727539 C 1.319386601448059 15.62498950958252 1.47517454624176 15.45446872711182 1.46533203125 15.25387191772461 C 1.465293526649475 15.25371837615967 1.465293526649475 15.25356769561768 1.465293526649475 15.25337600708008 L 0.7328751087188721 0.3458806574344635 C 0.7227636575698853 0.1450526863336563 0.5506355166435242 -0.009585955180227757 0.3483650982379913 0.0004535358166322112 C 0.1460946053266525 0.01049302518367767 -0.009654819965362549 0.1814315319061279 0.0004567823198158294 0.3822213113307953 L 0.7328751087188721 15.28971481323242 C 0.7428330183029175 15.48329162597656 0.9038879871368408 15.63502788543701 1.099084258079529 15.63479995727539 Z">
+					</path>
+				</svg>
+			</div>
+			<div id="_4">
+				<svg class="_65" viewBox="0 0 0.977 15.635">
+					<path id="_65" d="M 0.4885864555835724 15.63476657867432 C 0.758450448513031 15.63476657867432 0.9771729111671448 15.47199821472168 0.9771729111671448 15.27116584777832 L 0.9771729111671448 0.3635992407798767 C 0.9771729111671448 0.1627703011035919 0.758450448513031 0 0.4885864555835724 0 C 0.2187225669622421 0 0 0.1627703011035919 0 0.3635992407798767 L 0 15.27116584777832 C 0 15.47199821472168 0.2187225669622421 15.63476657867432 0.4885864555835724 15.63476657867432 Z">
+					</path>
+				</svg>
+			</div>
+			<div id="_5">
+				<svg class="_66" viewBox="0 0 1.466 15.635">
+					<path id="_66" d="M 0.348738431930542 15.63479995727539 L 0.3666927814483643 15.63479995727539 C 0.5621529221534729 15.6349925994873 0.723357617855072 15.4828405380249 0.7328923344612122 15.28900623321533 L 1.465291738510132 0.3822035193443298 C 1.475403070449829 0.181423082947731 1.319657325744629 0.01049249712377787 1.117392301559448 0.0004534756299108267 C 0.9151655435562134 -0.0095855463296175 0.743003785610199 0.1450459361076355 0.7328923344612122 0.3458645641803741 L 0.000493268424179405 15.25266647338867 C -0.01004097796976566 15.45318126678467 0.1451661139726639 15.62422847747803 0.3471237123012543 15.63472270965576 C 0.3476619720458984 15.63472270965576 0.3482001721858978 15.63476085662842 0.348738431930542 15.63479995727539 Z">
+					</path>
+				</svg>
+			</div>
+		</div>
+		<div id="file">
+			<div id="_6">
+				<svg class="_67" viewBox="0 0 27.294 19.562">
+					<path id="_67" d="M 0.6778026819229126 19.55241012573242 C 0.6900728344917297 19.55666351318359 0.7027472257614136 19.55981254577637 0.7156052589416504 19.56182861328125 L 22.39503288269043 19.56182861328125 L 27.15398216247559 9.361679077148438 C 27.4937629699707 8.653918266296387 27.19432067871094 7.805290699005127 26.48514366149902 7.4661865234375 C 26.34308052062988 7.398248672485352 26.19072914123535 7.354287624359131 26.03423500061035 7.336174964904785 L 24.49457168579102 7.336174964904785 L 24.49457168579102 4.193154811859131 C 24.49225616455078 3.422622680664062 23.8669548034668 2.798564434051514 23.09488105773926 2.796254396438599 L 12.69518756866455 2.796254396438599 C 12.63170528411865 2.796144485473633 12.56962013244629 2.777446031570435 12.51671886444092 2.742468357086182 L 8.748062133789062 0.2444390058517456 C 8.517864227294922 0.09594970941543579 8.252073287963867 0.01154916547238827 7.978232860565186 0 L 1.399689555168152 0 C 0.6276195049285889 0.002309832954779267 0.002314447658136487 0.6263678669929504 0 1.396898984909058 L 0 18.85604476928711 C 0.0009551691473461688 19.2325496673584 0.3007312715053558 19.54052734375 0.6778026819229126 19.55241012573242 Z M 25.99679565429688 8.033929824829102 C 26.39142799377441 8.103848457336426 26.654541015625 8.479799270629883 26.58448028564453 8.873644828796387 C 26.57368087768555 8.934359550476074 26.55516624450684 8.993462562561035 26.52937698364258 9.04944896697998 L 26.52482223510742 9.058173179626465 L 26.52096176147461 9.066937446594238 L 21.95099449157715 18.86128997802734 L 21.94783210754395 18.86338043212891 L 1.434700489044189 18.86338043212891 C 1.432753562927246 18.86334228515625 1.431210517883301 18.86176681518555 1.431246995925903 18.85982322692871 C 1.431246995925903 18.85934448242188 1.431357502937317 18.85890769958496 1.431540966033936 18.8585033416748 L 5.749233722686768 8.38593864440918 C 5.85011625289917 8.173656463623047 6.063230514526367 8.037083625793457 6.298604488372803 8.033929824829102 L 25.99679565429688 8.033929824829102 Z M 0.6998447775840759 1.396898984909058 C 0.6998447775840759 1.011156916618347 1.013177156448364 0.6984494924545288 1.399689555168152 0.6984494924545288 L 7.978232860565186 0.6984494924545288 C 8.12260913848877 0.7104384899139404 8.26151180267334 0.7590917944908142 8.381680488586426 0.8398991823196411 L 12.12936019897461 3.322529792785645 C 12.29706573486328 3.433621883392334 12.49386596679688 3.492907524108887 12.69518756866455 3.492944240570068 L 23.09488105773926 3.492944240570068 C 23.48139381408691 3.492944240570068 23.79472541809082 3.805652379989624 23.79472541809082 4.191394805908203 L 23.79472541809082 7.331630229949951 L 6.648528575897217 7.331630229949951 C 6.629976272583008 7.331630229949951 6.613552570343018 7.334781169891357 6.593936443328857 7.335477828979492 L 6.298604488372803 7.335477828979492 C 5.785787582397461 7.337971687316895 5.32131814956665 7.637958526611328 5.108867168426514 8.103775024414062 L 0.7064943909645081 18.78096008300781 C 0.7059065103530884 18.78279304504395 0.7038859128952026 18.78378295898438 0.7020857334136963 18.7831974029541 C 0.7010206580162048 18.78282928466797 0.7002123594284058 18.78202247619629 0.6998447775840759 18.78096008300781 L 0.6998447775840759 1.396898984909058 Z">
+					</path>
+				</svg>
+			</div>
+		</div>
+		<div id="Der__Raumwiderstand__fr__Grovg">
+			<span>Der  Raumwiderstand  für  Großvögel  zum  Beispiel  nimmt durch die Verdrahtung stetig zu.<br/>Es wäre sinnvoll die Maßnahme neben der Autobahntrasse im Sinne der Bündelung der Infrastrukturmaßnahmen vorzunehmen und nicht wieder quer unberührte, geschützte Landschaften zu durchschneiden.<br/>Diese Vorgaben, die notwendige Klimavorgaben ausser Acht lassen, sind deshalb inakzeptabel, deshalb lehnen wir den Netzentwicklungsplan 2030 (Version 2019) als völlig überzogen ab.<br/>Altheim Wir, die Wohnbevölkerung entlang der Wechselstrom-Bestandstrasse P53 („Juraleitung‘“), berufen uns beim Netzausbau auf die Fürsorgepflicht des Staates gegenüber der Gesundheit seiner Bürger.<br/><br/></span><br>
+		</div>
+		<div id="Process">
+			<svg class="_67_bs">
+				<rect id="_67_bs" rx="0" ry="0" x="0" y="0" width="211" height="47">
+				</rect>
+			</svg>
+		</div>
+		<div id="Process_bt">
+			<span>Process</span>
+		</div>
+	</div>
+	<div id="labels">
+		<div id="genrefilter">
+			<svg class="_109" viewBox="0 0 125 42">
+				<path id="_109" d="M 0 0 L 124.9999923706055 0 L 124.9999923706055 42 L 0 42 L 0 0 Z">
+				</path>
+			</svg>
+			<div id="Healthy">
+				<span>Healthy</span>
+			</div>
+		</div>
+		<div id="genrefilter_by">
+			<svg class="_58">
+				<rect id="_58" rx="0" ry="0" x="0" y="0" width="197" height="42">
+				</rect>
+			</svg>
+			<div id="Electromagnetic">
+				<span>Electromagnetic</span>
+			</div>
+		</div>
+		<div id="Economy">
+			<svg class="_58_b">
+				<rect id="_58_b" rx="0" ry="0" x="0" y="0" width="125" height="42">
+				</rect>
+			</svg>
+			<div id="Economy_b">
+				<span>Economy</span>
+			</div>
+		</div>
+		<div id="Life_Quality">
+			<svg class="_58_ca">
+				<rect id="_58_ca" rx="0" ry="0" x="0" y="0" width="142" height="42">
+				</rect>
+			</svg>
+			<div id="Life_Quality_b">
+				<span>Life Quality</span>
+			</div>
+		</div>
+		<div id="Ecology">
+			<svg class="_58_cb">
+				<rect id="_58_cb" rx="0" ry="0" x="0" y="0" width="125" height="42">
+				</rect>
+			</svg>
+			<div id="Ecology_b">
+				<span>Ecology</span>
+			</div>
+		</div>
+		<div id="biodiverstiy">
+			<svg class="_58_cc">
+				<rect id="_58_cc" rx="0" ry="0" x="0" y="0" width="145" height="42">
+				</rect>
+			</svg>
+			<div id="Biodiversity">
+				<span>Biodiversity</span>
+			</div>
+		</div>
+		<div id="Life_Quality_cd">
+			<svg class="_58_ce">
+				<rect id="_58_ce" rx="0" ry="0" x="0" y="0" width="142" height="42">
+				</rect>
+			</svg>
+			<div id="Efficiency">
+				<span>Efficiency</span>
+			</div>
+		</div>
+		<div id="Economy_cg">
+			<svg class="_58_ch">
+				<rect id="_58_ch" rx="0" ry="0" x="0" y="0" width="145" height="42">
+				</rect>
+			</svg>
+			<div id="Process_ci">
+				<span>Process</span>
+			</div>
+		</div>
+		<div id="Legal">
+			<svg class="_58_ck">
+				<rect id="_58_ck" rx="0" ry="0" x="0" y="0" width="142" height="42">
+				</rect>
+			</svg>
+			<div id="Legal_cl">
+				<span>Legal</span>
+			</div>
+		</div>
+		<div id="Economy_cm">
+			<svg class="_58_cn">
+				<rect id="_58_cn" rx="0" ry="0" x="0" y="0" width="145" height="42">
+				</rect>
+			</svg>
+			<div id="Social_">
+				<span>Social</span><br>
+			</div>
+		</div>
+		<div id="chooseall">
+			<svg class="_58_cq">
+				<rect id="_58_cq" rx="0" ry="0" x="0" y="0" width="197" height="42">
+				</rect>
+			</svg>
+			<div id="Choose_All">
+				<span>Choose All</span>
+			</div>
+		</div>
+		<div onclick="application.goToTargetView(event)" id="clearall">
+			<svg class="_58_ct">
+				<rect id="_58_ct" rx="0" ry="0" x="0" y="0" width="197" height="42">
+				</rect>
+			</svg>
+			<div id="Clear_All">
+				<span>Clear All</span>
+			</div>
+		</div>
+	</div>
+	<div id="Choosing_the_labels_you_want_t">
+		<span>Choosing the labels you want to mark the sentence.</span>
+	</div>
+	<div id="under_Titel">
+		<svg class="_66_cx">
+			<rect id="_66_cx" rx="0" ry="0" x="0" y="0" width="1920" height="130">
+			</rect>
+		</svg>
+		<div id="text">
+			<div id="Impressum_Address_here">
+				<span>Impressum:<br/>Address here</span>
+			</div>
+			<div id="Contact_xxxxxxxxxxxxx_xxxxxxxx">
+				<span>Contact<br/>xxxxxxxxxxxxx<br/>xxxxxxxxxxxxx<br/>xxxxxxxxxxxxx </span>
+			</div>
+			<div id="FAQ">
+				<span>FAQ</span>
+			</div>
+			<div id="AGB_Datenschutz">
+				<span>AGB<br/>Datenschutz</span>
+			</div>
+		</div>
+	</div>
+	<div id="Result">
+		<svg class="_68">
+			<rect id="_68" rx="0" ry="0" x="0" y="0" width="1920" height="103">
+			</rect>
+		</svg>
+		<div id="Result_c">
+			<span>Result</span>
+		</div>
+	</div>
+	<div id="resultlabel">
+		<div id="back">
+			<svg class="_56_c">
+				<rect id="_56_c" rx="0" ry="0" x="0" y="0" width="1507" height="475">
+				</rect>
+			</svg>
+			<svg class="_1_c" viewBox="0 0 1 473">
+				<path id="_1_c" d="M 0 0 L 0 473">
+				</path>
+			</svg>
+		</div>
+		<div id="mainbody">
+			<div id="bio">
+				<svg class="_70">
+					<rect id="_70" rx="0" ry="0" x="0" y="0" width="818" height="32">
+					</rect>
+				</svg>
+				<svg class="_71">
+					<rect id="_71" rx="0" ry="0" x="0" y="0" width="818" height="27">
+					</rect>
+				</svg>
+				<div id="Biodiversity_de">
+					<span>Biodiversity</span>
+				</div>
+			</div>
+			<div id="eco">
+				<svg class="_70_dg">
+					<rect id="_70_dg" rx="0" ry="0" x="0" y="0" width="1427" height="60">
+					</rect>
+				</svg>
+				<svg class="_113" viewBox="0 0 1427 27">
+					<path id="_113" d="M 0 0 L 1427 0 L 1427 27 L 0 27 L 0 0 Z">
+					</path>
+				</svg>
+				<div id="Ecology_di">
+					<span>Ecology</span>
+				</div>
+			</div>
+			<div id="legal">
+				<svg class="_70_dk">
+					<rect id="_70_dk" rx="0" ry="0" x="0" y="0" width="1428" height="63">
+					</rect>
+				</svg>
+				<svg class="_71_dl">
+					<rect id="_71_dl" rx="0" ry="0" x="0" y="0" width="1428" height="27">
+					</rect>
+				</svg>
+				<div id="Legal_">
+					<span>Legal</span><br>
+				</div>
+			</div>
+			<div id="ele">
+				<svg class="_70_do">
+					<rect id="_70_do" rx="0" ry="0" x="0" y="0" width="1426" height="69">
+					</rect>
+				</svg>
+				<svg class="_71_dp">
+					<rect id="_71_dp" rx="0" ry="0" x="0" y="0" width="1426" height="27">
+					</rect>
+				</svg>
+				<div id="Electromagnetic_dq">
+					<span>Electromagnetic</span>
+				</div>
+			</div>
+			<div id="Der__Raumwiderstand__fr__Grovg_dr">
+				<span>Der  Raumwiderstand  für  Großvögel  zum  Beispiel  nimmt durch die Verdrahtung stetig zu.<br/><br/>Es wäre sinnvoll die Maßnahme neben der Autobahntrasse im Sinne der Bündelung der Infrastrukturmaßnahmen vorzunehmen und nicht wieder quer unberührte, geschützte Landschaften zu durchschneiden.<br/><br/>Diese Vorgaben, die notwendige Klimavorgaben ausser Acht lassen, sind deshalb inakzeptabel, deshalb lehnen wir den Netzentwicklungsplan 2030 (Version 2019) als völlig überzogen ab.<br/><br/>Altheim Wir, die Wohnbevölkerung entlang der Wechselstrom-Bestandstrasse P53 („Juraleitung‘“), berufen uns beim Netzausbau auf die Fürsorgepflicht des Staates gegenüber der Gesundheit seiner Bürger.<br/><br/></span><br>
+			</div>
+		</div>
+		<div id="leftside">
+			<svg class="_69">
+				<rect id="_69" rx="0" ry="0" x="0" y="0" width="285" height="476">
+				</rect>
+			</svg>
+			<div id="Process1">
+				<span>Process1</span>
+			</div>
+			<div id="download">
+				<svg class="_110" viewBox="8 -48 30 39">
+					<path id="_110" d="M 38 -27 L 28.85370063781738 -27 L 28.85370063781738 -48 L 17.1463794708252 -48 L 17.1463794708252 -27 L 8 -27 L 23.00004005432129 -9 L 38 -27 Z">
+					</path>
+				</svg>
+				<svg class="_111" viewBox="0 -18 46 18">
+					<path id="_111" d="M 41.54838943481445 -18 L 41.54838943481445 -4.5 L 4.451612949371338 -4.5 L 4.451612949371338 -18 L 0 -18 L 0 0 L 46 0 L 46 -18 L 41.54838943481445 -18 Z">
+					</path>
+				</svg>
+				<div id="Download_dy">
+					<span>Download</span>
+				</div>
+			</div>
+			<div id="cancle">
+				<svg class="_112" viewBox="0 -53 53 53">
+					<path id="_112" d="M 53 -46.63697052001953 L 46.63705062866211 -53 L 26.5 -32.86294937133789 L 6.363032817840576 -53 L 0 -46.63697052001953 L 20.13705062866211 -26.5 L 0 -6.36295223236084 L 6.363032817840576 0 L 26.5 -20.13697052001953 L 46.63705062866211 0 L 53 -6.36295223236084 L 32.86302947998047 -26.5 L 53 -46.63697052001953 Z">
+					</path>
+				</svg>
+				<div id="Delete">
+					<span>Delete</span>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+</body>
+</html>
