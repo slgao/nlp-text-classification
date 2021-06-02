@@ -11,19 +11,36 @@
 #
 # ================================================================
 
-import streamlit as st
-
 # from streamlit_ace import st_ace
 import sys
 from pathlib import Path
+
+import streamlit as st
+
 import utils
 
 sys.path.insert(0, Path('../../').resolve().as_posix())
-from model.linear import WordEmbeddingSVMClassifier, WESEnsemble
+from model.linear import WESEnsemble, WordEmbeddingSVMClassifier
 from PIL import Image
+
 model_path = Path('../../models/ds-downsampled-rbf/').resolve()
 embeddings_path = Path('../../models/ds-downsampled.vec').resolve()
-clf = WESEnsemble(classifier_dir=model_path, embeddings_path=embeddings_path)
+
+
+# load model once, using the python default hash function instead of streamlit's
+@st.cache(persist=True, hash_funcs={WESEnsemble: hash})
+def load_model(model_path: Path = None, embeddings_path: Path = None):
+    if model_path is None or embeddings_path is None:
+        raise RuntimeError
+    clf = WESEnsemble(classifier_dir=model_path,
+                      embeddings_path=embeddings_path)
+    return clf
+
+
+# recognize the model
+@st.cache(hash_funcs={WESEnsemble: hash})
+def predict(clf, text):
+    return clf.predict(text)
 
 
 def main():
@@ -39,9 +56,10 @@ def main():
 
     text = st.text_area('Text Input', utils.test_texts[0], height=500)
 
+    clf = load_model(model_path, embeddings_path)
     # do the classification using our model
     if st.button('Classify'):
-        result = [labels[2] for labels in clf.predict(text)]
+        result = [labels[2] for labels in predict(clf, text)]
         st.success(f'Text was classified as {result}')
 
 
