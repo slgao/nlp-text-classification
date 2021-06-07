@@ -24,3 +24,4 @@ models/ds-downsampled-rbf/human/clf.joblib filter=lfs diff=lfs merge=lfs -text
 models/ds-downsampled-rbf/human/clf-meta.joblib filter=lfs diff=lfs merge=lfs -text
 models/ds-downsampled-rbf/lifequality/clf.joblib filter=lfs diff=lfs merge=lfs -text
 models/ds-downsampled-rbf/lifequality/clf-meta.joblib filter=lfs diff=lfs merge=lfs -text
+*.joblib filter=lfs diff=lfs merge=lfs -text

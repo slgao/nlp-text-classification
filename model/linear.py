@@ -39,7 +39,7 @@ class WordEmbeddingSVMClassifier:
         self.embeddings = embeddings if embeddings else self.load_embeddings(embeddings_path)
         self.normalize_tokens = normalize_tokens
 
-        self.clf = SVC(kernel=kernel, probability=True)
+        self.clf = SVC(kernel=kernel, probability=True, class_weight='balanced')
         self.threshold = .5
 
     @classmethod
