@@ -1,7 +1,7 @@
 import './App.css';
 import Prediction from './Prediction';
 import {useState, useCallback} from 'react';
-import ModelComboBox from './components/ComboBox'
+import ModelComboBox, {cBox} from './components/ComboBox'
 import ky from 'ky';
 
 function App() {
@@ -15,31 +15,30 @@ function App() {
 
 
     const classify = useCallback(async () => {
-        const response = await ky.post('/prediction', {
-            json: {
-                'text': text,
-            }
-        }).json();
-
-        documents.push(text);
-        setDocuments(documents);
-        predictions.push(response['labels']);
-        setPredictions(predictions);
-        setText('');
+      const response = await ky.post('/prediction', {
+	json: {
+          'text': text,
+	}
+      }).json();
+      documents.push(text);
+      setDocuments(documents);
+      predictions.push(response['labels']);
+      setPredictions(predictions);
+      setText('');
     }, [setText, text, setDocuments, documents, setPredictions, predictions]);
-
-    return (
+  return (
         <div className="app">
-            <h1 className="app-header">NEP Text Classification Demo</h1>
+            <h1 className="app-header">NEP Text Classification Demo123</h1>
             <div className="input-panel">
               <textarea className="nep-text-area" value={text} onChange={updateText}/>
-	      {/* add components */}
+      {/* add components */}
 	      <ModelComboBox/>
               <button className="submit-btn" onClick={classify}>Classify</button>
             </div>
             <div className="output-panel">
                 {documents.slice().reverse().map((doc, index) => {
-                    return <Prediction doc={doc} labels={predictions[documents.length - index - 1]} nth={documents.length - index} />
+                    return <Prediction doc={doc} labels={predictions[documents.length - index - 1]} 
+                    nth={documents.length - index} modelType={cBox.selectedOption} />
                 })}
             </div>
         </div>
