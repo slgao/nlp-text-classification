@@ -2,6 +2,7 @@ import './App.css';
 import Prediction from './Prediction';
 import {useState, useCallback} from 'react';
 import ModelComboBox, {cBox} from './components/ComboBox'
+import Dropzone from "./components/Dropzone";
 import ky from 'ky';
 
 function App() {
@@ -27,22 +28,23 @@ function App() {
       setText('');
     }, [setText, text, setDocuments, documents, setPredictions, predictions]);
   return (
-        <div className="app">
-            <h1 className="app-header">NEP Text Classification Demo123</h1>
-            <div className="input-panel">
-              <textarea className="nep-text-area" value={text} onChange={updateText}/>
-      {/* add components */}
-	      <ModelComboBox/>
-              <button className="submit-btn" onClick={classify}>Classify</button>
-            </div>
-            <div className="output-panel">
-                {documents.slice().reverse().map((doc, index) => {
-                    return <Prediction doc={doc} labels={predictions[documents.length - index - 1]} 
-                    nth={documents.length - index} modelType={cBox.selectedOption} />
-                })}
-            </div>
-        </div>
-    );
+    <div className="app">
+      <h1 className="app-header">NEP Text Classification Demo</h1>
+      <div className="input-panel">
+        <textarea className="nep-text-area" value={text} onChange={updateText}/>
+	{/* add components */}
+        <Dropzone />
+	<ModelComboBox/>
+        <button className="submit-btn" onClick={classify}>Classify</button>
+      </div>
+      <div className="output-panel">
+        {documents.slice().reverse().map((doc, index) => {
+          return <Prediction doc={doc} labels={predictions[documents.length - index - 1]} 
+			     nth={documents.length - index} modelType={cBox.selectedOption} />
+        })}
+      </div>
+    </div>
+  );
 }
 
 export default App;
