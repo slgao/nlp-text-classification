@@ -2,9 +2,18 @@ import './ComboBox.css'
 import {useState} from 'react';
 import ComboBox from 'react-responsive-combo-box';
 
+let cBox = {};
+
 const ModelComboBox = () => {
     const [selectedOption, setSelectedOption] = useState("");
     const modelOptions = ['Embedding Linear SVM', 'Embedding RBF SVM', 'Key-Phrase SVM'];
+    if (selectedOption.length >0){
+      cBox.selectedOption = selectedOption;
+    }
+    else{
+      cBox.selectedOption = modelOptions[0];
+    }
+    //cBox.selectedOption = selectedOption.length > 0 ? selectedOption : modelOptions[0];
     return (
       <div class="modelDiv">
         <p style={{color: "#ffff"}}>
@@ -28,7 +37,7 @@ const ModelComboBox = () => {
 	    renderOptions={(option) => (
               <div className="comboBoxOption">{option}</div>
             )}
-	  onSelect={(option) => setSelectedOption(option)}
+	    onSelect={(option) => setSelectedOption(option)}
             onChange={(event) => console.log(event.target.value)}
             enableAutocomplete
 	  />
@@ -38,4 +47,5 @@ const ModelComboBox = () => {
 }
 
 export default ModelComboBox
+export {cBox}
 
