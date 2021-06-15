@@ -37,8 +37,6 @@ def send_prediction():
 
 @app.route('/extract', methods=['POST'])
 def extract_pdf_files():
-    import pdb
-    pdb.set_trace()
     debug = True
     print(f'{request.files["file"]}')
     pdf_file = request.files['file'].read()

@@ -46,6 +46,7 @@ const Dropzone = () => {
   }
 
   const fileDrop = (e) => {
+    /* TODO maybe allow only 1 pdf file processing at a time. */
     preventDefault(e);
     const files = e.dataTransfer.files;
     if (files.length) {
@@ -54,7 +55,6 @@ const Dropzone = () => {
   }
 
   const filesSelected = () => {
-    /* debugger; */
     if (fileInputRef.current.files.length) {
       handleFiles(fileInputRef.current.files);
     }
@@ -62,7 +62,6 @@ const Dropzone = () => {
 
   const fileInputClicked = () => {
     fileInputRef.current.click();
-    /* debugger; */
   }
 
   const handleFiles = (files) => {
@@ -79,8 +78,7 @@ const Dropzone = () => {
   }
 
   const validateFile = (file) => {
-    /* const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/x-icon']; */
-    const validTypes = ['application/pdf', 'image/jpg', 'image/jpeg'];
+    const validTypes = ['application/pdf'];
     if (validTypes.indexOf(file.type) === -1) {
       return false;
     }
@@ -136,7 +134,6 @@ const Dropzone = () => {
     for (let i = 0; i < validFiles.length; i++) {
       const formData = new FormData();
       formData.append('file', validFiles[i]);
-      /* formData.append('key', ''); */
       const response = await axios({
 	method: 'post',
 	url: '/extract',
@@ -145,7 +142,10 @@ const Dropzone = () => {
 	  'Content-Type': `multipart/form-data; boundary=${formData._boundary}`,
 	},
       }).json();
+      /* TODO: put extracted text to text area*/
     }
+
+    
     }
   
   const closeUploadModal = () => {
@@ -156,7 +156,7 @@ const Dropzone = () => {
   return (
     <>
       <div className="container">
-        {unsupportedFiles.length === 0 && validFiles.length ? <button className="file-upload-btn" onClick={() => uploadFiles()}>Upload Files</button> : ''} 
+        {unsupportedFiles.length === 0 && validFiles.length ? <button className="file-upload-btn" onClick={() => uploadFiles()}>Extract Text</button> : ''} 
         {unsupportedFiles.length ? <p>Please remove all unsupported files.</p> : ''}
         <div className="drop-container"
              onDragOver={dragOver}
