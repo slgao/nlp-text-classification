@@ -144,3 +144,7 @@ cython_debug/
 .DS_Store
 
 .idea/
+
+**/ds-downsampled.bin
+**/ds-downsampled.vec
+**/ds-downsampled.zip

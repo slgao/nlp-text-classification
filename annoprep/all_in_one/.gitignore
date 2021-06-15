@@ -1,6 +1,8 @@
 ./_nep-2019_filled.csv
-./history/*
+history/*
 .vscode
 .pytest_cache
 .ipynb_checkpoints
 __pycache__
+# exception
+!history/.gitkeep
