@@ -40,11 +40,11 @@ def send_prediction():
 def extract_pdf_files():
     debug = True
     print(f'{request.files["file"]}')
-    pdf_file = request.files['file'].read()
+    # pdf_file = request.files['file'].read()
     # TODO: extract the pdf here
     
     if debug:
-        text = utils.test_texts[0]
+        text = utils.read_txt()
         return jsonify({'text': text})
 
 

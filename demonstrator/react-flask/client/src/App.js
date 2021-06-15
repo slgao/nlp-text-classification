@@ -6,35 +6,34 @@ import Dropzone from "./components/Dropzone";
 import ky from 'ky';
 
 function App() {
-    const [documents, setDocuments] = useState([]);
-    const [predictions, setPredictions] = useState([]);
-    const [text, setText] = useState('');
+  const [documents, setDocuments] = useState([]);
+  const [predictions, setPredictions] = useState([]);
+  const [text, setText] = useState('');
 
-    const updateText = useCallback((event) => {
-        setText(event.target.value);
-    }, [setText]);
-
-
-    const classify = useCallback(async () => {
-      const response = await ky.post('/prediction', {
-	json: {
-          'text': text,
-	  'selected_model': cBox.selectedOption
-	}
-      }).json();
-      documents.push(text);
-      setDocuments(documents);
-      predictions.push(response['labels']);
-      setPredictions(predictions);
-      setText('');
-    }, [setText, text, setDocuments, documents, setPredictions, predictions]);
+  const updateText = useCallback((event) => {
+    setText(event.target.value);
+  }, [setText]);
+  
+  const classify = useCallback(async () => {
+    const response = await ky.post('/prediction', {
+      json: {
+        'text': text,
+	'selected_model': cBox.selectedOption
+      }
+    }).json();
+    documents.push(text);
+    setDocuments(documents);
+    predictions.push(response['labels']);
+    setPredictions(predictions);
+    setText('');
+  }, [setText, text, setDocuments, documents, setPredictions, predictions]);
   return (
     <div className="app">
       <h1 className="app-header">NEP Text Classification Demo</h1>
       <div className="input-panel">
         <textarea className="nep-text-area" value={text} onChange={updateText}/>
 	{/* add components */}
-        <Dropzone />
+        <Dropzone setText={setText} />
 	<ModelComboBox/>
         <button className="submit-btn" onClick={classify}>Classify</button>
       </div>

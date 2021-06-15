@@ -3,7 +3,8 @@ import axios from 'axios';
 import ky from 'ky';
 import './Dropzone.css';
 
-const Dropzone = () => {
+
+function Dropzone(props) {
   const fileInputRef = useRef();
   const modalImageRef = useRef();
   const modalRef = useRef();
@@ -128,21 +129,35 @@ const Dropzone = () => {
     modalImageRef.current.style.backgroundImage = 'none';
   }
 
-  const uploadFiles = async () => {
+  const extractFiles = async () => {
     uploadModalRef.current.style.display = 'block';
-    uploadRef.current.innerHTML = 'File(s) Uploading...';
+    uploadRef.current.innerHTML = 'File(s) Extracting...';
     for (let i = 0; i < validFiles.length; i++) {
       const formData = new FormData();
       formData.append('file', validFiles[i]);
-      const response = await axios({
-	method: 'post',
-	url: '/extract',
-	data: formData,
-	headers: {
-	  'Content-Type': `multipart/form-data; boundary=${formData._boundary}`,
+
+      
+      const response = await axios.post('/extract', formData, {
+	onUploadProgress: (progressEvent) => {
+	  const uploadPercentage = Math.floor((progressEvent.loaded / progressEvent.total) * 100);
+	  progressRef.current.innerHTML = `${uploadPercentage}%`;
+	  progressRef.current.style.width = `${uploadPercentage}%`;
+
+	  if (uploadPercentage === 100) {
+	    uploadRef.current.innerHTML = 'File(s) Extracted';
+	    validFiles.length = 0;
+	    setValidFiles([...validFiles]);
+	    setSelectedFiles([...validFiles]);
+	    setUnsupportedFiles([...validFiles]);
+	  }
 	},
-      }).json();
-      /* TODO: put extracted text to text area*/
+      })
+				  .catch(() => {
+				    uploadRef.current.innerHTML = `<span class="error">Error Uploading File(s)</span>`;
+				    progressRef.current.style.backgroundColor = 'red';
+				  })
+      let text = await response.data.text;
+      props.setText(text)
     }
 
     
@@ -156,7 +171,7 @@ const Dropzone = () => {
   return (
     <>
       <div className="container">
-        {unsupportedFiles.length === 0 && validFiles.length ? <button className="file-upload-btn" onClick={() => uploadFiles()}>Extract Text</button> : ''} 
+        {unsupportedFiles.length === 0 && validFiles.length ? <button className="file-upload-btn" onClick={() => extractFiles()}>Extract Text</button> : ''} 
         {unsupportedFiles.length ? <p>Please remove all unsupported files.</p> : ''}
         <div className="drop-container"
              onDragOver={dragOver}
