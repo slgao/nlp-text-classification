@@ -4,6 +4,7 @@ from flask_cors import CORS
 from flask import Flask, send_from_directory, jsonify, request
 from dotenv import load_dotenv
 from pathlib import Path
+import utils
 
 
 BASE_DIR = Path(__file__).parent
@@ -33,6 +34,19 @@ def send_prediction():
     y = clf.predict(text)
     print(f'y={y}')
     return jsonify(dict(labels=y))
+
+@app.route('/extract', methods=['POST'])
+def extract_pdf_files():
+    import pdb
+    pdb.set_trace()
+    debug = True
+    print(f'{request.files["file"]}')
+    pdf_file = request.files['file'].read()
+    # TODO: extract the pdf here
+    
+    if debug:
+        text = utils.test_texts[0]
+        return jsonify({'text': text})
 
 
 if __name__ == '__main__':

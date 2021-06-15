@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
-/* import axios from 'axios'; */
-
+import axios from 'axios';
+import ky from 'ky';
 import './Dropzone.css';
 
 const Dropzone = () => {
@@ -54,6 +54,7 @@ const Dropzone = () => {
   }
 
   const filesSelected = () => {
+    /* debugger; */
     if (fileInputRef.current.files.length) {
       handleFiles(fileInputRef.current.files);
     }
@@ -61,6 +62,7 @@ const Dropzone = () => {
 
   const fileInputClicked = () => {
     fileInputRef.current.click();
+    /* debugger; */
   }
 
   const handleFiles = (files) => {
@@ -78,7 +80,7 @@ const Dropzone = () => {
 
   const validateFile = (file) => {
     /* const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/x-icon']; */
-    const validTypes = ['application/pdf'];
+    const validTypes = ['application/pdf', 'image/jpg', 'image/jpeg'];
     if (validTypes.indexOf(file.type) === -1) {
       return false;
     }
@@ -128,36 +130,24 @@ const Dropzone = () => {
     modalImageRef.current.style.backgroundImage = 'none';
   }
 
-  /* const uploadFiles = async () => {
-   *   uploadModalRef.current.style.display = 'block';
-   *   uploadRef.current.innerHTML = 'File(s) Uploading...';
-   *   for (let i = 0; i < validFiles.length; i++) {
-   *     const formData = new FormData();
-   *     formData.append('image', validFiles[i]);
-   *     formData.append('key', '');
-
-   *     axios.post('https://api.imgbb.com/1/upload', formData, {
-     onUploadProgress: (progressEvent) => {
-   *         const uploadPercentage = Math.floor((progressEvent.loaded / progressEvent.total) * 100);
-   *         progressRef.current.innerHTML = `${uploadPercentage}%`;
-   *         progressRef.current.style.width = `${uploadPercentage}%`;
-
-   *         if (uploadPercentage === 100) {
-   *           uploadRef.current.innerHTML = 'File(s) Uploaded';
-   *           validFiles.length = 0;
-   *           setValidFiles([...validFiles]);
-   *           setSelectedFiles([...validFiles]);
-   *           setUnsupportedFiles([...validFiles]);
-   *         }
-     },
-   *     })
-     .catch(() => {
-     uploadRef.current.innerHTML = `<span class="error">Error Uploading File(s)</span>`;
-     progressRef.current.style.backgroundColor = 'red';
-     })
-   *   }
-   * }
-   */
+  const uploadFiles = async () => {
+    uploadModalRef.current.style.display = 'block';
+    uploadRef.current.innerHTML = 'File(s) Uploading...';
+    for (let i = 0; i < validFiles.length; i++) {
+      const formData = new FormData();
+      formData.append('file', validFiles[i]);
+      /* formData.append('key', ''); */
+      const response = await axios({
+	method: 'post',
+	url: '/extract',
+	data: formData,
+	headers: {
+	  'Content-Type': `multipart/form-data; boundary=${formData._boundary}`,
+	},
+      }).json();
+    }
+    }
+  
   const closeUploadModal = () => {
     uploadModalRef.current.style.display = 'none';
   }
@@ -166,7 +156,7 @@ const Dropzone = () => {
   return (
     <>
       <div className="container">
-        {/* {unsupportedFiles.length === 0 && validFiles.length ? <button className="file-upload-btn" onClick={() => uploadFiles()}>Upload Files</button> : ''}  */}
+        {unsupportedFiles.length === 0 && validFiles.length ? <button className="file-upload-btn" onClick={() => uploadFiles()}>Upload Files</button> : ''} 
         {unsupportedFiles.length ? <p>Please remove all unsupported files.</p> : ''}
         <div className="drop-container"
              onDragOver={dragOver}
