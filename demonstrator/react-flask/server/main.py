@@ -31,6 +31,7 @@ def send_client():
 def send_prediction():
     data = request.get_json()
     text = data['text']
+    print(f'using model {data["selected_model"]}')
     y = clf.predict(text)
     print(f'y={y}')
     return jsonify(dict(labels=y))

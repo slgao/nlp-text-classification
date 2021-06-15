@@ -19,6 +19,7 @@ function App() {
       const response = await ky.post('/prediction', {
 	json: {
           'text': text,
+	  'selected_model': cBox.selectedOption
 	}
       }).json();
       documents.push(text);
