@@ -1,11 +1,16 @@
 import os
 import sys
-from flask_cors import CORS
-from flask import Flask, send_from_directory, jsonify, request
-from dotenv import load_dotenv
+import tempfile
 from pathlib import Path
-import utils
 
+# pdf extraction
+import tika
+from dotenv import load_dotenv
+from flask import Flask, jsonify, request, send_from_directory
+from flask_cors import CORS
+
+import shut_down_server
+from extractor import extract_text
 
 BASE_DIR = Path(__file__).parent
 model_code_path = (BASE_DIR / '../../../model').resolve()
@@ -27,6 +32,23 @@ def send_client():
     return app.send_static_file('index.html')
 
 
+def shutdown_server():
+    func = request.environ.get('werkzeug.server.shutdown')
+    if func is None:
+        raise RuntimeError('Not running with the Werkzeug Server')
+    func()
+
+
+@app.route('/shutdown', methods=['POST'])
+def shutdown():
+    # shutdown flask server
+    shutdown_server()
+    # shutdown tika server
+    tika_proc = shut_down_server.get_tika_proc()
+    shut_down_server.shut_proc(tika_proc)
+    return 'Server shutting down...'
+
+
 @app.route('/prediction', methods=['POST'])
 def send_prediction():
     data = request.get_json()
@@ -36,17 +58,23 @@ def send_prediction():
     print(f'y={y}')
     return jsonify(dict(labels=y))
 
+
 @app.route('/extract', methods=['POST'])
 def extract_pdf_files():
-    debug = True
     print(f'{request.files["file"]}')
-    # pdf_file = request.files['file'].read()
-    # TODO: extract the pdf here
-    
-    if debug:
-        text = utils.read_txt()
-        return jsonify({'text': text})
+    pdf_stream = request.files['file'].read()
+    fp = tempfile.NamedTemporaryFile()
+    # write to temp PDF file
+    fp.write(pdf_stream)
+    try:
+        content, is_ocr = extract_text([Path(fp.name)])
+    except:
+        content = "Error occurred when extracting text from PDF"
+    # delete temp file after extracting.
+    fp.close()
+    return jsonify({'text': content})
 
 
 if __name__ == '__main__':
+    tika.initVM()
     app.run(debug=True, port=os.environ.get("APP_PORT"))
