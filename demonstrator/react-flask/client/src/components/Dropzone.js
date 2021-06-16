@@ -143,6 +143,7 @@ function Dropzone(props) {
 	  console.log(`${uploadPercentage}%`);
 	  progressRef.current.innerHTML = `${uploadPercentage}%`;
 	  progressRef.current.style.width = `${uploadPercentage}%`;
+	  progressRef.current.style.backgroundColor = '#4aa1f3';
 
 	  if (uploadPercentage === 100) {
 	    uploadRef.current.innerHTML = 'File(s) Uploaded';
