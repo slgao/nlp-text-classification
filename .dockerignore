@@ -1,0 +1,20 @@
+# IGNORE everything
+*
+
+# ALLOW
+
+# model code
+!/model/linear.py
+
+# trained models
+!/models/ds-downsampled-rbf/
+!/models/ds-downsampled.vec
+
+# backend
+!/demonstrator/react-flask/server/*
+
+# frontend
+!/demonstrator/react-flask/client/package.json
+!/demonstrator/react-flask/client/Dockerfile
+!/demonstrator/react-flask/client/nginx.conf
+!/demonstrator/react-flask/client/yarn.lock
