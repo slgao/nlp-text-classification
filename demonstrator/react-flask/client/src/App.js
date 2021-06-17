@@ -4,6 +4,12 @@ import {useState, useCallback} from 'react';
 import ModelComboBox, {cBox} from './components/ComboBox'
 import Dropzone from "./components/Dropzone";
 import ky from 'ky';
+import axios from 'axios';
+
+// Specify backend url prefix
+const BACKEND_PREFIX = '/api';
+const api = ky.create({ prefixUrl: BACKEND_PREFIX });
+axios.defaults.baseURL = BACKEND_PREFIX;
 
 function App() {
   const [documents, setDocuments] = useState([]);
@@ -15,7 +21,7 @@ function App() {
   }, [setText]);
   
   const classify = useCallback(async () => {
-    const response = await ky.post('/prediction', {
+    const response = await api.post('prediction', {
       json: {
         'text': text,
 	'selected_model': cBox.selectedOption
