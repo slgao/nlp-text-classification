@@ -4,12 +4,14 @@ import scipy.sparse as sparse
 from graph import IGraph
 from typing import Union, List
 from utils import optional_pbar
+from itertools import chain, combinations
 
 
 class PageRank:
-    def __init__(self, *, graph: IGraph = None, damping=1e-5, verbose=False):
+    def __init__(self, *, graph: IGraph = None, sequence_length=3, damping=1e-5, verbose=False):
         self.graph = graph
         self.damping = damping
+        self.sequence_length = sequence_length
         self.__transition_matrix = None
         self.__page_rank = None
         self.__computed = False
@@ -65,6 +67,11 @@ class PageRank:
 
         return pi
 
+    @classmethod
+    def __get_proper_subsets(cls, elements):
+        for subset in chain.from_iterable(combinations(elements, k) for k in range(2, len(elements))):
+            yield list(subset)
+
     def compute(self):
         # prepare a stochastic CSR transition matrix
         if self.verbose:
@@ -72,7 +79,6 @@ class PageRank:
         self.__transition_matrix = self.graph.as_csr_matrix()
 
         if self.verbose:
-            print(f'Using {self.__transition_matrix.shape[0]} tokens with sufficient frequency.')
             print('Converting transition rate matrix to a transition probability matrix...')
         self.__transition_matrix = self.__as_stochastic(self.__transition_matrix)
         # compute limiting distribution with default uniform prior probability
@@ -86,16 +92,40 @@ class PageRank:
                                'please execute the compute() method')
 
         if isinstance(item, list):
+            if len(item) == 1:
+                return self._get_node_rank(item[0])
             return self._get_node_sequence_rank(item)
 
         return self._get_node_rank(item)
 
     def _get_node_sequence_rank(self, sequence):
-        return np.sum([self._get_node_rank(node) for node in sequence])
+        """Computes the sequence rank as the probability of any transition sequence containing all the nodes
+         in sequence in the markov chain."""
+        N = len(sequence)
+        indices = [self.graph.get_node_index(node) for node in sequence]
+        inter_node_transition = self.__transition_matrix[indices][:, indices].todense()
+        limiting_node_distribution = self.__page_rank[indices]
+
+        # probability of any sequence containing some of the nodes in `sequence`
+        sequence_prob = np.sum(
+            limiting_node_distribution * np.linalg.matrix_power(inter_node_transition, self.sequence_length)
+        )
+
+        # subtract probability of any subsequence, or a sequence containing only some of the nodes in `sequence`
+        for subset in self.__get_proper_subsets(np.arange(N)):
+            subset_limit_dist = limiting_node_distribution[subset]
+            subset_inter_node_trans = inter_node_transition[subset][:, subset]
+            sequence_prob -= np.sum(
+                subset_limit_dist.dot(np.linalg.matrix_power(subset_inter_node_trans, self.sequence_length))
+            )
+
+        return sequence_prob
 
     def _get_node_rank(self, item):
         try:
-            return self.__page_rank[self.graph.get_node_index(item)]
+            return self.sequence_length * (
+                    self.__page_rank[self.graph.get_node_index(item)] ** self.sequence_length
+            )
         except KeyError:
             # unseen node
             return 0.

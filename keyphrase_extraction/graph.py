@@ -70,7 +70,7 @@ class BiDirectionalGraph(IGraph):
                 col.extend([ib, ia])
                 data.extend([self.edges[a][b]] * 2)
 
-        N = len(self.__node_index)
+        N = len(self.nodes)
         return csr_matrix((data, (row, col)), shape=(N, N))
 
     def freeze(self):
