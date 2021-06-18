@@ -20,3 +20,6 @@ dependencies:
   - pandas=1.1.3
   - pip:
       # pip dependencies, if any
+      # pdf extraction
+      - tika
+      - psutil
