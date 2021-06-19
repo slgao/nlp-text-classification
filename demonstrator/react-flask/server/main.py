@@ -9,6 +9,9 @@ from dotenv import load_dotenv
 from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 
+from werkzeug.exceptions import NotFound
+from werkzeug.middleware.dispatcher import DispatcherMiddleware
+
 import shut_down_server
 from extractor import extract_text
 
@@ -22,15 +25,16 @@ from linear import WESEnsemble
 
 load_dotenv()  # take environment variables from .env.
 
-app = Flask(__name__, static_folder='../client/build', static_url_path='/')
+def no_app(environ, start_response):
+    return NotFound()(environ, start_response)
+
+
+app = Flask(__name__) 
 CORS(app)
 clf = WESEnsemble(classifier_dir=model_path, embeddings_path=embeddings_path)
 
-
-@app.route('/', methods=['GET'])
-def send_client():
-    return app.send_static_file('index.html')
-
+# Set backend url prefix
+app.wsgi_app = DispatcherMiddleware(no_app, {"/api": app.wsgi_app})
 
 def shutdown_server():
     func = request.environ.get('werkzeug.server.shutdown')
