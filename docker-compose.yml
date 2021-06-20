@@ -9,7 +9,7 @@ services:
             - '80:80'
         volumes:
             - './demonstrator/react-flask/client:/usr/src/app'
-            - 'usr/src/app/node_modules'
+            - '/usr/src/app/node_modules'
         links:
             - backend
 
