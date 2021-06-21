@@ -15,6 +15,9 @@ from sklearn.metrics import precision_recall_fscore_support
 from sklearn.metrics import plot_precision_recall_curve
 import matplotlib.pyplot as plt
 
+# better sentence splitting
+from utils import set_custom_sentence_boundary_rules
+
 
 class WordEmbeddingSVMClassifier:
     def __init__(self,
@@ -125,6 +128,7 @@ class WordEmbeddingSVMClassifier:
 class WESEnsemble:
     def __init__(self, *, classifier_dir: Path, embeddings_path: Path = None):
         self.nlp = spacy.load('de_core_news_md', disable=['ner'])
+        self.nlp.add_pipe('set_custom_sentence_boundary_rules', before="parser")
         self.embeddings = WordEmbeddingSVMClassifier.load_embeddings(embeddings_path)
         self.classifiers = []
 
