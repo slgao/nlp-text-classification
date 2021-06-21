@@ -16,6 +16,8 @@ from sklearn.metrics import plot_precision_recall_curve
 import matplotlib.pyplot as plt
 
 # better sentence splitting
+# NOTE: this needs to be imported for the nlp.add_pipe in the ensemble to work.
+# Ignore your IDE's suggestions to remove it.
 from utils import set_custom_sentence_boundary_rules
 
 
@@ -30,6 +32,27 @@ class WordEmbeddingSVMClassifier:
                  embeddings=None,
                  **kwargs
                  ):
+        """
+        Parameters
+        ----------
+        topic
+            The topic this classifier should detect.
+        embeddings_path
+            Path to a .bin or .vec file containing trained word embeddings.
+        kernel
+            The kernel to be used by the Support Vector Classifer. See scikit-learn's documentation.
+        normalize_tokens
+            Whether to normalize each token by stemming it, lowercasing it and finally appending its part of speech.
+            Choose this option depending on the used word embedding model.
+        nlp
+            A spaCy nlp instance. If not provided, the german de_core_news_md will be loaded.
+        embeddings
+            A gensim instance of loaded word embeddings. If not provided, the embeddings will be loaded from
+            the embeddings_path.
+        kwargs
+            Further keyword arguments are ignored.
+        """
+
         assert topic is not None, 'No topic provided!'
         assert embeddings_path is not None, 'No embeddings provided!'
 
@@ -127,6 +150,17 @@ class WordEmbeddingSVMClassifier:
 
 class WESEnsemble:
     def __init__(self, *, classifier_dir: Path, embeddings_path: Path = None):
+        """
+        Parameters
+        ----------
+        classifier_dir
+            The directory containing all classifiers to be loaded in the ensemble,
+            as passed to WordEmbeddingSVMClassifier.store()
+        embeddings_path
+            The path to the word embeddings to be used. Note that all classifiers in
+            the ensemble need to be trained on these exact embeddings for everything to
+            work as expected.
+        """
         self.nlp = spacy.load('de_core_news_md', disable=['ner'])
         self.nlp.add_pipe('set_custom_sentence_boundary_rules', before="parser")
         self.embeddings = WordEmbeddingSVMClassifier.load_embeddings(embeddings_path)

@@ -16,6 +16,8 @@ from sklearn.metrics import plot_precision_recall_curve
 import matplotlib.pyplot as plt
 
 # better sentence splitting
+# NOTE: this needs to be imported for the nlp.add_pipe in the ensemble to work.
+# Ignore your IDE's suggestions to remove it.
 from utils import set_custom_sentence_boundary_rules
 
 
@@ -30,6 +32,25 @@ class KeyPhraseRandomForestClassifier:
                  classifier_kwargs: dict = None,
                  **kwargs
                  ):
+        """
+        Parameters
+        ----------
+        topic
+            The topic the classifier should detect.
+        keyphrase_path
+            Path to a csv file containing the keyphrases to be used. It should have a "keyphrase" column.
+        keyphrases
+            A list of keyphrases. If not provided, they will be loaded from keyphrase_path
+        normalize_tokens
+            hether to normalize each token by stemming it, lowercasing it and finally appending its part of speech.
+            Choose this parameter depending on the used keyphrases.
+        nlp
+            A spaCy nlp instance. If not provided, the german de_core_news_md will be loaded.
+        classifier_kwargs
+            Keyword arguments to be passed to scikit-learn's Random Forest Classifier.
+        kwargs
+            Further keyword arguments will be ignored.
+        """
         assert topic is not None, 'No topic provided!'
         assert keyphrase_path is not None, 'No keyphrases provided!'
 
@@ -145,6 +166,17 @@ class KeyPhraseRandomForestClassifier:
 
 class KPRFEnsemble:
     def __init__(self, *, classifier_dir: Path, keyphrase_path: Path):
+        """
+        Parameters
+        ----------
+        classifier_dir
+            The directory containing all classifiers to be loaded in the ensemble,
+            as passed to WordEmbeddingSVMClassifier.store()
+        keyphrase_path
+            The path to the keyphrases to be used. Note that all classifiers in
+            the ensemble need to be trained on these exact keyphrases for everything to
+            work as expected.
+        """
         self.nlp = spacy.load('de_core_news_md', disable=['ner'])
         self.nlp.add_pipe('set_custom_sentence_boundary_rules', before="parser")
         self.keyphrases = KeyPhraseRandomForestClassifier.load_keyphrases(keyphrase_path)

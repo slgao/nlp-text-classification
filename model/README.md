@@ -137,3 +137,43 @@ The function expects a `csv_path`, the path to a csv file containing a `sentence
 a `label` column, and a `topic`. All sentences from a row with a `label` equal to
 the provided topic will be marked as belonging to the positive class (`y[i] = 1.`), the
 others as to the negative.
+
+# Training notebooks and results
+
+* [train-topic-classifiers-v1.ipynb](train-topic-classifiers-v1.ipynb)
+    * training topic classifiers on the initial, "balanced", training data
+    * N annotated sentences for each topic as positive instances, N/2 belonging
+    to any other topic as negative, further N/2 belonging to no topic as negative
+    * See issue #12
+* [train-topic-classifiers-v2-imbalanced.ipynb](train-topic-classifiers-v2-imbalanced.ipynb)
+    * training topic classifiers on the entire dataset, 
+      using all sentences belonging to the current topic as positive,
+      all others (belonging to other or no topics) as negative
+* [train-topic-classifiers-v3-keyphrase.ipynb](train-topic-classifiers-v3-keyphrase.ipynb)
+    * training and evaluation of keyphrase based classifiers on the
+    entire dataset
+* [investigate-sentence-length-issues.ipynb](investigate-sentence-length-issues.ipynb)
+    * plots the sentence length of all types of predictions per topic - 
+      true positives, false negatives, true negatives, false positives
+    * used to investigate whether longer sentences are problematic for the
+    word embedding based approach
+* [results](results)
+    * A folder containing the evaluation results (precision, recall, f-score) 
+      of a 5-fold cross validation of each investigated model
+    * See the naming convention of models below
+    
+## Naming conventions
+
+For the word embedding based models, the following naming convention holds
+for the stored model names
+
+* < word embeddings name >-< SVC kernel name>
+    * These are word embedding based models trained on the "balanced" dataset (just one such model)
+    * [ds-downsampled-rbf](../models/ds-downsampled-rbf)
+        * This model is using the RBF kernel, and was trained using
+    the [ds-downsampled.bin](../models/ds-downsampled.bin) (see [../models/README.md](../models/README.md))
+* imbalanced-< word embeddings name >-< SVC kernel name>
+    * Word embedding based models trained on the entire dataset
+* random-forest-keyphrases--< keyphrases name >
+    * These are keyphrase based models, using the < keyphrases name > file
+    in [../keyphrase_extraction](../keyphrase_extraction) to extract keyphrases from 
