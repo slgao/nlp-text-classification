@@ -140,6 +140,17 @@ others as to the negative.
 
 # Training notebooks and results
 
+* [__deprecated_early_experiments](__deprecated_early_experiments)
+    * contains early experiments with different models and an investigation of different 
+      lemmatizers and stemming algorithms
+    * also contains dictionaries of 
+      
+      ```{"normalized form": ["inflection 1", "inflection 2"]}```
+    
+    for all evaluated stemming and lemmatization algorithms in [__deprecated_early_experiments/dicts](__deprecated_early_experiments/dicts) 
+* [evaluate-linear-model.ipynb](evaluate-linear-model.ipynb)
+    * An early experiment, evaluating different kernels and word embeddings
+    on the "balanced" dataset.
 * [train-topic-classifiers-v1.ipynb](train-topic-classifiers-v1.ipynb)
     * training topic classifiers on the initial, "balanced", training data
     * N annotated sentences for each topic as positive instances, N/2 belonging
