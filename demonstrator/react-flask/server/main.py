@@ -43,13 +43,7 @@ models = {
 }
 
 # Set backend url prefix
-# app.wsgi_app = DispatcherMiddleware(no_app, {"/api": app.wsgi_app})
-app = Flask(__name__, static_folder='../client/build', static_url_path='/')
-
-
-@app.route('/', methods=['GET'])
-def send_client():
-    return app.send_static_file('index.html')
+app.wsgi_app = DispatcherMiddleware(no_app, {"/api": app.wsgi_app})
 
 
 def shutdown_server():

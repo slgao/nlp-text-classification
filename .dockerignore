@@ -5,10 +5,16 @@
 
 # model code
 !/model/linear.py
+!/model/keyphrase.py
+!/model/utils.py
 
 # trained models
 !/models/ds-downsampled-rbf/
 !/models/ds-downsampled.vec
+!/models/imbalanced-ds-downsampled.bin-rbf
+!/models/imbalanced-ds-upsampled-unprocessed.bin-rbf
+!/models/random-forest-keyphrases--keyphrases-v2.csv
+!/keyphrase_extraction/keyphrases-v2.csv
 
 # backend
 !/demonstrator/react-flask/server/*

@@ -11,6 +11,7 @@ WORKDIR /demonstrator/react-flask/server
 COPY ./model /model
 COPY ./models /models
 COPY ./models/ds-downsampled-rbf /models/ds-downsampled-rbf
+COPY ./keyphrase_extraction /keyphrase_extraction
 
 # Install required python packages
 RUN pip3 install -r requirements.txt
