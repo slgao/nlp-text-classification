@@ -46,7 +46,6 @@ function Dropzone(props) {
   }
 
   const fileDrop = (e) => {
-    /* TODO maybe allow only 1 pdf file processing at a time. */
     preventDefault(e);
     const files = e.dataTransfer.files;
     if (files.length) {
@@ -131,40 +130,39 @@ function Dropzone(props) {
   const extractFiles = async () => {
     uploadModalRef.current.style.display = 'block';
     uploadRef.current.innerHTML = 'File(s) Extracting...';
+    const formData = new FormData();
     for (let i = 0; i < validFiles.length; i++) {
-      const formData = new FormData();
       formData.append('file', validFiles[i]);
 
-      
-      const response = await axios.post('/extract', formData, {
-	onUploadProgress: (progressEvent) => {
-	  const uploadPercentage = Math.floor((progressEvent.loaded / progressEvent.total) * 100);
-	  console.log(`${uploadPercentage}%`);
-	  progressRef.current.innerHTML = `${uploadPercentage}%`;
-	  progressRef.current.style.width = `${uploadPercentage}%`;
-	  progressRef.current.style.backgroundColor = '#4aa1f3';
+    }      
+    const response = await axios.post('/extract', formData, {
+      onUploadProgress: (progressEvent) => {
+	const uploadPercentage = Math.floor((progressEvent.loaded / progressEvent.total) * 100);
+	console.log(`${uploadPercentage}%`);
+	progressRef.current.innerHTML = `${uploadPercentage}%`;
+	progressRef.current.style.width = `${uploadPercentage}%`;
+	progressRef.current.style.backgroundColor = '#4aa1f3';
 
-	  if (uploadPercentage === 100) {
-	    uploadRef.current.innerHTML = 'File(s) Uploaded';
-	    validFiles.length = 0;
-	    setValidFiles([...validFiles]);
-	    setSelectedFiles([...validFiles]);
-	    setUnsupportedFiles([...validFiles]);
-	  }
-	},
-      }).catch(() => {
-	uploadRef.current.innerHTML = `<span class="error">Error Uploading File(s)</span>`;
-	progressRef.current.style.backgroundColor = 'red';
-      })
-      /* finished processing, and show message. No progressing */
-      uploadRef.current.innerHTML = 'File(s) Extracted';
-      progressRef.current.style.backgroundColor = 'green';
-      let text = await response.data.text;
-      props.setText(text)
-    }
+	if (uploadPercentage === 100) {
+	  uploadRef.current.innerHTML = 'File(s) Uploaded';
+	  validFiles.length = 0;
+	  setValidFiles([...validFiles]);
+	  setSelectedFiles([...validFiles]);
+	  setUnsupportedFiles([...validFiles]);
+	}
+      },
+    }).catch(() => {
+      uploadRef.current.innerHTML = `<span class="error">Error Uploading File(s)</span>`;
+      progressRef.current.style.backgroundColor = 'red';
+    })
+    /* finished processing, and show message. No progressing */
+    uploadRef.current.innerHTML = 'File(s) Extracted';
+    progressRef.current.style.backgroundColor = 'green';
+    let text = await response.data.text;
+    props.setText(text)
 
     
-    }
+  }
   
   const closeUploadModal = () => {
     uploadModalRef.current.style.display = 'none';

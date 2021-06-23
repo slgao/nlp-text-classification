@@ -6,7 +6,8 @@ let cBox = {};
 
 const ModelComboBox = () => {
   const [selectedOption, setSelectedOption] = useState("");
-  const modelOptions = ['Embedding Linear SVM', 'Embedding RBF SVM', 'Key-Phrase SVM'];
+  const modelOptions = ['Embedding RBF ds-downsampled classifier',
+			'Embedding RBF ds-upsampled classifier', 'Key-Phrase classifier'];
   if (selectedOption.length >0){
     cBox.selectedOption = selectedOption;
   }

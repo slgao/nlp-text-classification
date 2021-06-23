@@ -11,6 +11,8 @@
 #
 # ================================================================
 
+from pathlib import Path
+
 # Pandas chunksize setting
 chunksize = 1
 
@@ -39,3 +41,24 @@ verbose = False
 
 # Debug mode.
 debug = False
+
+# backend model settings
+BASE_DIR = Path(__file__).parent
+model_code_path = (BASE_DIR / '../../../model').resolve()
+embeddings_path = (BASE_DIR / '../../../models/ds-downsampled.vec').resolve()
+keyphrase_path = (
+    BASE_DIR / '../../../keyphrase_extraction/keyphrases-v2.csv/').resolve()
+
+embedding_linear_model_path = (
+    BASE_DIR /
+    '../../../models/imbalanced-ds-downsampled.bin-linear/').resolve()
+
+# model used in the front-end
+embedding_rbf_down_model_path = (
+    BASE_DIR / '../../../models/imbalanced-ds-downsampled.bin-rbf/').resolve()
+embedding_rbf_up_model_path = (
+    BASE_DIR /
+    '../../../models/imbalanced-ds-upsampled-unprocessed.bin-rbf').resolve()
+keyphrase_model_path = (
+    BASE_DIR /
+    '../../../models/random-forest-keyphrases--keyphrases-v2.csv/').resolve()

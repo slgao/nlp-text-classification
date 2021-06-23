@@ -7,7 +7,8 @@ import ky from 'ky';
 import axios from 'axios';
 
 // Specify backend url prefix
-const BACKEND_PREFIX = '/api';
+/* const BACKEND_PREFIX = '/api'; */
+const BACKEND_PREFIX = '';
 const api = ky.create({ prefixUrl: BACKEND_PREFIX });
 axios.defaults.baseURL = BACKEND_PREFIX;
 
