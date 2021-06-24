@@ -19,3 +19,17 @@ to [http://localhost:4000/](http://localhost:4000/) to use the app.
 1. Install the german spacy model with `(nep-demonstrator) $ python -m spacy download de_core_news_md`
 1. Start the server with `(nep-demonstrator) $ python main.py`
 1. Shut down the server with  `(nep-demonstrator) $ python shut_down_server.py`
+
+### Docker compose
+
+Follow the instructions to create docker images for our NEP demonstrator web app on localhost.
+
+1. Go to the project base directory  `(nep-demonstrator) $ cd ../../`
+1. Compose all the services at once and run `(nep-demonstrator) $ sudo docker-compose up`
+1. Navigate to [http://localhost/](http://localhost/) to use the app.
+
+To be noted: At the end we would deliver the docker services to the client, the above starting 
+the app service using python would not working stably, since some scripts need to be modified 
+to enable the docker compose.
+
+
