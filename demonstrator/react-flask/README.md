@@ -28,7 +28,7 @@ Follow the instructions to create docker images for our NEP demonstrator web app
 1. Install Compose on Linux
   - `(nep-demonstrator) $ sudo curl -L "https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose` 
   - `(nep-demonstrator) $ sudo chmod +x /usr/local/bin/docker-compose`
-1. Compose all the services at once and run `(nep-demonstrator) $ sudo docker-compose up`
+1. Compose all the services at once and run `(nep-demonstrator) $ sudo docker-compose -f docker-compose.prod.yml up`
 1. Navigate to [http://localhost/](http://localhost/) to use the app.
 
 
