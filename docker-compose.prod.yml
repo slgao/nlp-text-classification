@@ -1,0 +1,28 @@
+version: '3.7'
+
+services:
+
+    frontend:
+        container_name: frontend
+        build: 
+            context: ./demonstrator/react-flask/client
+            target: production-stage
+        ports:
+            - '80:80'
+        links:
+            - backend
+
+    backend:
+        container_name: backend
+        build:
+            context: .
+            dockerfile: ./demonstrator/react-flask/server/Dockerfile
+            target: production-stage
+        #command: python main.py
+        links:
+            - tika
+
+    tika:
+        image: apache/tika:latest-full
+        ports:
+            - "9998:9998"

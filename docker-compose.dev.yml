@@ -4,12 +4,13 @@ services:
 
     frontend:
         container_name: frontend
-        build: ./demonstrator/react-flask/client
+        build: 
+            context: ./demonstrator/react-flask/client
         ports:
             - '80:80'
         volumes:
-            - './demonstrator/react-flask/client:/usr/src/app'
-            - '/usr/src/app/node_modules'
+            - './demonstrator/react-flask/client:/app'
+            - 'usr/src/app/node_modules'
         links:
             - backend
 
@@ -18,11 +19,10 @@ services:
         build:
             context: .
             dockerfile: ./demonstrator/react-flask/server/Dockerfile
-        ports:
-            - 5000:5000
+            target: develop-stage
         command: python main.py
         volumes:
-            - ./demonstrator/react-flask/server/:/usr/src/app/
+            - ./demonstrator/react-flask/server/:/demonstrator/react-flask/server
         links:
             - tika
 
