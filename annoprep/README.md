@@ -1,10 +1,8 @@
-# Setup
+# Annotation Process
 
-```shell script
-# create the virtual environment with all dependencies
-$ conda env create -f environment.yml
-# activate it
-$ conda activate doccano-export
-# install the German spaCy model for text preprocessing 
-$ python -m spacy download de_core_news_md
-```
+This directory contains scripts to support the annotation process. Additionally we store
+the annotations and related data in the "./share_doccano_annotation" directory.
+
+The currently recommended annotation processing script is contained in
+the "./all_in_one" directory. Please refer to the README's in the subdirectories for 
+more details.

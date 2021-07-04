@@ -1,10 +1,7 @@
-### Folder to share annotations in group wise.
+### Folder to share annotations 
 
-Please add the latest annotation `.jsonl` file here.
-example ---
-
-- ./Raimi_Yanan/Economy.jsonl
-- ./Boyan_Zheng/Ecology.jsonl
-- ./Fang_Judy/Human.jsonl
-
-Please manage your jsonl file with your group member.
+We have 4 subdirectories:
+* raw: the data exported from the tika text extraction as jsonl
+* annotations: the annotations exported from doccano as jsonl for each topic
+* peerreview: the annotations peer reviewed
+* goldstandard: the curated dataset, ready for model training
