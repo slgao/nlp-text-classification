@@ -39,11 +39,9 @@ FROM build as develop-stage
 # (mount your source as volume)
 ENTRYPOINT [ "gunicorn", "-b", "0.0.0.0:5000", "--timeout", "900", "--workers", "1", "--access-logfile", "-", "--reload", "main:app" ]
 CMD [ "" ]
-RUN python main.py
 
 
 FROM build as production-stage
 #run without hot reload
 ENTRYPOINT [ "gunicorn", "-b", "0.0.0.0:5000", "--timeout", "900", "--workers", "1", "--access-logfile", "-" , "main:app" ]
 CMD [ "" ]
-RUN python main.py
