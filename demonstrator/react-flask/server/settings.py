@@ -45,9 +45,10 @@ debug = False
 # backend model settings
 BASE_DIR = Path(__file__).parent
 model_code_path = (BASE_DIR / '../../../model').resolve()
-embeddings_path = (BASE_DIR / '../../../models/ds-downsampled.vec').resolve()
+embeddings_downsampled_path = (BASE_DIR / '../../../models/ds-downsampled.vec').resolve()
+embeddings_upsampled_path = (BASE_DIR / '../../../models/ds-upsampled-unprocessed.vec').resolve()
 keyphrase_path = (
-    BASE_DIR / '../../../keyphrase_extraction/keyphrases-v2.csv/').resolve()
+    BASE_DIR / '../../../keyphrase_extraction/keyphrases-v5.csv/').resolve()
 
 embedding_linear_model_path = (
     BASE_DIR /
@@ -61,4 +62,4 @@ embedding_rbf_up_model_path = (
     '../../../models/imbalanced-ds-upsampled-unprocessed.bin-rbf').resolve()
 keyphrase_model_path = (
     BASE_DIR /
-    '../../../models/random-forest-keyphrases--keyphrases-v2.csv/').resolve()
+    '../../../models/random-forest-keyphrases--keyphrases-v5.csv/').resolve()

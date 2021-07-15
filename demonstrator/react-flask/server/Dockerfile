@@ -5,13 +5,12 @@ FROM python:3.7 as build
 # - pip install all libs you need
 # - run pip freeze and copy output into requirements.txt
 COPY ./demonstrator/react-flask/server/requirements.txt /demonstrator/react-flask/server/requirements.txt
-WORKDIR /demonstrator/react-flask/server
-
 # Copy models
-COPY ./model /model
-COPY ./models /models
-COPY ./models/ds-downsampled-rbf /models/ds-downsampled-rbf
-COPY ./keyphrase_extraction /keyphrase_extraction
+ADD ./model/ /model/
+ADD ./models/ /models/
+ADD ./keyphrase_extraction/ /keyphrase_extraction/
+
+WORKDIR /demonstrator/react-flask/server
 
 # Install required python packages
 RUN pip3 install -r requirements.txt

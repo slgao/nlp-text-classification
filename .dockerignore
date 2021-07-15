@@ -11,10 +11,12 @@
 # trained models
 !/models/ds-downsampled-rbf/
 !/models/ds-downsampled.vec
+!/models/ds-upsampled-unprocessed.vec
 !/models/imbalanced-ds-downsampled.bin-rbf
+!/models/imbalanced-ds-downsampled.bin-linear
 !/models/imbalanced-ds-upsampled-unprocessed.bin-rbf
-!/models/random-forest-keyphrases--keyphrases-v2.csv
-!/keyphrase_extraction/keyphrases-v2.csv
+!/models/random-forest-keyphrases--keyphrases-v5.csv
+!/keyphrase_extraction/keyphrases-v5.csv
 
 # backend
 !/demonstrator/react-flask/server/*

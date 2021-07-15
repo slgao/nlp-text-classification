@@ -14,7 +14,7 @@ from werkzeug.middleware.dispatcher import DispatcherMiddleware
 import shut_down_server
 from extractor import extract_text
 from settings import (embedding_rbf_down_model_path,
-                      embedding_rbf_up_model_path, embeddings_path,
+                      embedding_rbf_up_model_path, embeddings_downsampled_path, embeddings_upsampled_path,
                       keyphrase_model_path, keyphrase_path, model_code_path)
 
 sys.path.insert(0, str(model_code_path))
@@ -31,9 +31,9 @@ def no_app(environ, start_response):
 app = Flask(__name__)
 CORS(app)
 clf_WES_rbf_down = WESEnsemble(classifier_dir=embedding_rbf_down_model_path,
-                               embeddings_path=embeddings_path)
+                               embeddings_path=embeddings_downsampled_path)
 clf_WES_rbf_up = WESEnsemble(classifier_dir=embedding_rbf_up_model_path,
-                             embeddings_path=embeddings_path)
+                             embeddings_path=embeddings_upsampled_path)
 clf_KPRF = KPRFEnsemble(classifier_dir=keyphrase_model_path,
                         keyphrase_path=keyphrase_path)
 models = {

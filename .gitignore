@@ -148,3 +148,5 @@ cython_debug/
 **/ds-downsampled.bin
 **/ds-downsampled.vec
 **/ds-downsampled.zip
+models/ds-upsampled-unprocessed.bin
+models/ds-upsampled-unprocessed.vec
