@@ -5,7 +5,7 @@
 #
 #   Editor      : EMACS
 #   File name   : training_data_gen.py
-#   Author      : YT
+#   Author      : Shulin Gao
 #   Created date: So Mai 30 2021 19:29:30
 #   Description :
 #

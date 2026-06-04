@@ -5,7 +5,7 @@
 #
 #   Editor      : EMACS
 #   File name   : shut_down_server.py
-#   Author      : YT
+#   Author      : Shulin Gao
 #   Created date: Mi Jun 16 2021 15:36:03
 #   Description :
 #

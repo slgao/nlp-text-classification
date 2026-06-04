@@ -5,7 +5,7 @@
 #
 #   Editor      : EMACS
 #   File name   : lemmatizer.py
-#   Author      : YT
+#   Author      : Shulin Gao
 #   Created date: Do Mai 27 2021 19:35:37
 #   Description :
 #

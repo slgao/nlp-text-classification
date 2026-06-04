@@ -5,7 +5,7 @@
 #
 #   Editor      : EMACS
 #   File name   : test_lemmatizer.py
-#   Author      : YT
+#   Author      : Shulin Gao
 #   Created date: Do Mai 27 2021 22:09:35
 #   Description :
 #

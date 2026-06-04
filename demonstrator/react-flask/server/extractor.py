@@ -5,7 +5,7 @@
 #
 #   Editor      : EMACS
 #   File name   : extractor.py
-#   Author      : YT
+#   Author      : Shulin Gao
 #   Created date: So Mai 09 2021 20:07:24
 #   Description : This file contains function to extract text from PDF files.
 #

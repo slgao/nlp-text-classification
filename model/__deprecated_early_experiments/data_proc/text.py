@@ -5,7 +5,7 @@
 #
 #   Editor      : EMACS
 #   File name   : text.py
-#   Author      : YT
+#   Author      : Shulin Gao
 #   Created date: Do Mai 27 2021 23:22:01
 #   Description :
 #

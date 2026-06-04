@@ -5,7 +5,7 @@
 #
 #   Editor      : EMACS
 #   File name   : ptype.py
-#   Author      : YT
+#   Author      : Shulin Gao
 #   Created date: Mi Jun 02 2021 12:15:08
 #   Description :
 #

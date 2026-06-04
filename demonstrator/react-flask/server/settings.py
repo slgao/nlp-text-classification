@@ -5,7 +5,7 @@
 #
 #   Editor      : EMACS
 #   File name   : settings.py
-#   Author      : YT
+#   Author      : Shulin Gao
 #   Created date: So Mai 09 2021 19:46:40
 #   Description : settings
 #

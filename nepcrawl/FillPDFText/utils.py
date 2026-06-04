@@ -5,7 +5,7 @@
 #
 #   Editor      : EMACS
 #   File name   : utils.py
-#   Author      : YT
+#   Author      : Shulin Gao
 #   Created date: So Mai 09 2021 19:33:34
 #   Description : utils
 #

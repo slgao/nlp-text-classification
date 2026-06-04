@@ -5,7 +5,7 @@
 #
 #   Editor      : EMACS
 #   File name   : read_PDF.py
-#   Author      : YT
+#   Author      : Shulin Gao
 #   Created date: So Apr 25 2021 16:49:58
 #   Description : This file fills textual contents from PDF to csv files.
 #
